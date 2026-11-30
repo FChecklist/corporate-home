@@ -1,4 +1,4 @@
-// The language system, phase 1a (version 2.4.0). Run: node tests/language.mjs        (add --falsify to break a copy 14 ways; every break must turn a check red)
+// The language system, phase 1a (version 2.4.0). Run: node tests/language.mjs        (add --falsify to break a copy 15 ways; every break must turn a check red)
 // Part A (no browser): switch OFF = the built site is the source site, byte for byte, nothing of the language system in it; switch ON = only the language row, its two files and a privacy line are added;
 //   the country list (all 200 countries of the owner's csv) maps to a language; saved choice > country > English; a language that is not ready falls back to English; the Function reads no address and never redirects.
 // Part B (real Chromium, on the switched-ON build): the dropdown at the upper right, phone widths, saved choice, fallback, storage that throws, a missing country, crawlers, no outside request, no cookie, no inline script.

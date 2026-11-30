@@ -1,8 +1,8 @@
 {
- "when": "2026-11-30T05:13:18.173Z",
+ "when": "2026-11-30T06:04:07.595Z",
  "cases": 24,
  "checks": 2191,
- "failed": 79,
+ "failed": 0,
  "perCase": [
   {
    "id": "T01",
@@ -17,7 +17,7 @@
   {
    "id": "T03",
    "checks": 120,
-   "failed": 76
+   "failed": 0
   },
   {
    "id": "T04",
@@ -27,7 +27,7 @@
   {
    "id": "T05",
    "checks": 14,
-   "failed": 1
+   "failed": 0
   },
   {
    "id": "T06",
@@ -72,7 +72,7 @@
   {
    "id": "T14",
    "checks": 7,
-   "failed": 1
+   "failed": 0
   },
   {
    "id": "T15",
@@ -82,7 +82,7 @@
   {
    "id": "T16",
    "checks": 28,
-   "failed": 1
+   "failed": 0
   },
   {
    "id": "T17",

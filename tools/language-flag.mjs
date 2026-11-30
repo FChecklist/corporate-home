@@ -2,7 +2,7 @@
 // While it is off, the built site (dist/) is byte for byte the site without the language system: no language row, no i18n.js, i18n.css or lang/ folder in dist/, no extra request, no changed page.
 // Switch it on, either:
 //   - for a build:        LANG_ON=1 node tools/build.mjs        (Cloudflare Pages: Settings > Variables and secrets > add LANG_ON = 1 for Production, then redeploy)
-//   - or in the source:   set LANG_DEFAULT below to true.
+//   (LANG_DEFAULT below must stay false: the Function reads only the variable LANG_ON, so changing the default would turn on the pages but not the Function.)
 // The same variable LANG_ON also lets the Pages Function functions/lang-country.js answer (it runs at the edge and reads the variable there). Without it the Function steps aside.
 export const LANG_DEFAULT = false;
 
