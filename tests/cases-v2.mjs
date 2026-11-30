@@ -1,4 +1,4 @@
-// Cases T16 to T24: the Home v2.0.0 behaviours (T16-T21) and the 2.1.0 honesty fixes (T22 offline copy and privacy signal, T23 360 px) and the 2.2.0 staying-signed-in call (T24). Each one has a break-it-and-see-red run in tests/falsify.mjs.
+// Case T25 (2.4.1): llms.txt. Cases T16 to T24: the Home v2.0.0 behaviours (T16-T21) and the 2.1.0 honesty fixes (T22 offline copy and privacy signal, T23 360 px) and the 2.2.0 staying-signed-in call (T24). Each one has a break-it-and-see-red run in tests/falsify.mjs.
 //   T16 cookie choice   T17 one sign-in gate (first visit, repeat visit, hand-off)   T18 SEO   T19 pricing packs
 //   T20 the owner's wording rules (suite rules 1.1)   T21 version, footer, /changes
 import { readFileSync, existsSync, statSync, cpSync, mkdtempSync, rmSync, copyFileSync } from "node:fs";
@@ -6,6 +6,7 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { HIDDEN_GAMES } from "../tools/visible-games.mjs";
 import { PAGES, pageUrl, openPage, listFiles, read, startServer, LAYOUT_PROBE, ME_URL } from "./lib.mjs";
 
 const text = (html) => html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ").replace(/&middot;/g, "·").replace(/&rarr;/g, "→").replace(/&rsquo;/g, "\u2019").replace(/&ldquo;|&rdquo;/g, '"').replace(/&#8377;/g, "\u20B9").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/&copy;/g, "©").replace(/\s+/g, " ").trim();
@@ -549,5 +550,46 @@ export const CASES_V2 = [
       c.check(`signed in, ${scheme} ${w}: accessibility rules (name matches visible words, contrast, link names) pass`, res.length === 0, res.join(" | "));
       await o.close();
     }
+  } },
+
+  { id: "T25", name: "llms.txt (2.4.1): published, served as plain text, links are real pages, prices equal pricing.html, fairness line is the site's own, nothing invented or hidden", async run({ root, c }) {
+    const repo = join(root, "..");
+    c.check("dist has llms.txt, and it is the repo's file", existsSync(join(root, "llms.txt")) && read(root, "llms.txt") === readFileSync(join(repo, "llms.txt"), "utf8"), "missing or different");
+    if (!existsSync(join(root, "llms.txt"))) return;
+    const t = read(root, "llms.txt");
+    const heads = readFileSync(join(repo, "_headers"), "utf8").replace(/\r\n/g, "\n");
+    const rule = heads.split(/\n(?=\S)/).find((b) => b.startsWith("/llms.txt\n")) || "";
+    c.check("_headers serves /llms.txt as text/plain; charset=utf-8", /^\s+Content-Type: text\/plain; charset=utf-8$/m.test(rule), rule);
+    c.check("it starts with one H1 and a short quote line (the llms.txt shape)", /^# Corporate Games\n\n> /.test(t) && (t.match(/^# /gm) || []).length === 1, t.slice(0, 40));
+    // links: every address on the home host is a real built page that the sitemap lists; every other address is one the pages already carry
+    const urls = [...new Set([...t.matchAll(/https?:\/\/[^\s)\]>,]+/g)].map((m) => m[0].replace(/[.:;]+$/, "")))];
+    const sitemap = read(root, "sitemap.xml");
+    const pagesHtml = listFiles(root).map((f) => read(root, f)).join("\n");
+    for (const u of urls) {
+      if (u.startsWith("https://home.corporatetambola.com")) {
+        const p = new URL(u).pathname;
+        const file = p === "/" ? "index.html" : p.slice(1) + ".html";
+        c.check(`link ${u}: a real built page, listed in the sitemap`, existsSync(join(root, file)) && sitemap.includes("<loc>" + u + "</loc>"), file);
+      } else c.check(`link ${u}: an address the pages themselves link to`, pagesHtml.includes('href="' + u + '"'), u);
+    }
+    c.check("every main page is linked", INDEXED.every((p) => urls.includes("https://home.corporatetambola.com" + pathOf(p))), urls.join(" "));
+    c.check("no relative page link and no http:// address", !/\]\((?!https:\/\/)/.test(t) && !/http:\/\//.test(t), "relative or http link");
+    // prices: the same eight packs, in both currencies, as pricing.html shows them (read from the page, not typed here)
+    const rows = [...read(root, "pricing.html").matchAll(/<tr>[\s\S]*?<\/tr>/g)].map((m) => m[0].replace(/<[^>]+>/g, " ").replace(/&#8377;/g, "₹").replace(/\s+/g, " ").trim().match(/([\d,]+) credits\D*₹([\d,]+)\D*\$([\d,]+)/)).filter(Boolean).map((m) => [m[1], m[2], m[3]].join("|"));
+    const mine = [...t.matchAll(/^- ([\d,]+) credits: ₹([\d,]+) or \$([\d,]+)$/gm)].map((m) => [m[1], m[2], m[3]].join("|"));
+    c.check("pricing.html has the eight packs", rows.length === 8 && rows.length === PACKS.length, String(rows.length));
+    c.check("llms.txt lists exactly the packs and prices of pricing.html, same order", mine.length === rows.length && mine.every((r, i) => r === rows[i]), mine.join(" ") + " vs " + rows.join(" "));
+    c.check("every rupee or dollar amount in llms.txt is a pack price", [...t.matchAll(/[₹$]([\d,]+)/g)].every((m) => rows.some((r) => r.split("|").includes(m[1]))), "an amount that is no pack price");
+    // words the pages say
+    const home = text(read(root, "index.html")).replace(/\s+/g, " ");
+    const fair = "No one knows the next number: not the organizer, not the host, not even the software.";
+    c.check("the fairness line is word for word the site's own, and only claimed with Tambola and Bingo", home.includes("Tambola and Bingo. " + fair) && t.includes("Tambola and Bingo. " + fair) && t.split(fair).length === 2, "fairness wording");
+    c.check("Lucky Draw is coming soon with no price, as pricing.html says; no live-now claim", /Lucky Draw: [^\n]*Coming soon, with no price yet/.test(t) && /Lucky Draw is coming soon and has no price yet/.test(text(read(root, "pricing.html"))) && !/live now/i.test(t), "lucky draw");
+    c.check("no hidden game is named", !/tic[- ]?tac|snakes|ladders|luck by chance/i.test(t) && HIDDEN_GAMES.every((g) => !new RegExp("\\b" + g + "\\b", "i").test(t)), "hidden game");
+    c.check("statements the pages also make: 24 hours, ID only, no GST, Razorpay, players never pay", /erased within 24 hours after the game ends/.test(t) && /erased within 24 hours after the game ends/.test(home) && /ID only/.test(t) && /No GST is added/.test(t) && /only way to pay is Razorpay/.test(t) && /Players never pay/.test(t) && /Players never pay/.test(home), "statements");
+    c.check("the owner's wording: no 'your', no 'We do not', no 'we'", !/\byour\b/i.test(t) && !/we do not/i.test(t) && !/\bwe\b/i.test(t), (t.match(/\b(your|we do not|we)\b/i) || [""])[0]);
+    // nothing unpublished: every e-mail and phone number is one the pages already publish
+    const mails = /** @type {string[]} */ (t.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g) || []), phones = /** @type {string[]} */ (t.match(/\(\+\d+\) [\d ]+\d/g) || []);
+    c.check("only the published e-mail and phone number; no path, no secret", mails.length > 0 && mails.every((m) => pagesHtml.includes(m)) && phones.every((p) => pagesHtml.includes(p)) && !/[A-Za-z]:\\|\/Users\/|sk_|api[_-]?key|token/i.test(t), mails.concat(phones).join(" "));
   } },
 ];

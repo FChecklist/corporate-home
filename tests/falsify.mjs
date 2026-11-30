@@ -114,6 +114,14 @@ export const MUTATIONS = {
         { file: "gate.js", find: "if (signedIn) openConsole(a); else a.textContent", replace: "if (false) openConsole(a); else a.textContent", why: "the buttons never change to Open console" },
         { file: "privacy.html", find: "and Safari may close the door sooner", replace: "and nothing else changes it", why: "the privacy line no longer mentions Safari" },
         { file: "privacy.html", find: "one plain question to your console when a page opens: are you signed in? The answer only changes the Sign in button, and it is never saved on your device.", replace: "nothing.", why: "the privacy page hides that the question is asked" }],
+
+  // ---- 2.4.1: llms.txt (T25) ----
+  T25: [{ file: "llms.txt", find: "- 500 credits: ₹4,699 or $67", replace: "- 500 credits: ₹4,599 or $67", why: "a price in llms.txt differs from pricing.html" },
+        { file: "llms.txt", find: "https://home.corporatetambola.com/for-hr)", replace: "https://home.corporatetambola.com/for-managers)", why: "a link points at a page that does not exist" },
+        { file: "llms.txt", find: "not even the software.", replace: "not even the system.", why: "the fairness line is reworded" },
+        { file: "llms.txt", find: "Contact](", replace: "Contact, e-mail your team](", why: "the word your slips in" },
+        { file: "llms.txt", find: "- Corporate Lucky Draw:", replace: "- Corporate Snakes and Ladders: a board game.\n- Corporate Lucky Draw:", why: "a hidden game is named" },
+        { file: "_headers", find: "/llms.txt\n  Content-Type: text/plain; charset=utf-8\n", replace: "/llms.txt\n  Content-Type: text/html\n", why: "llms.txt is served as a web page, not plain text" }],
 };
 
 const hashDir = (d) => { const h = createHash("sha256"); const walk = (p) => { for (const f of readdirSync(p).sort()) { if (f === ".git" || f === "last-run.json" || f === "node_modules" || f === "dist") continue; const q = join(p, f); if (statSync(q).isDirectory()) walk(q); else h.update(f).update(readFileSync(q)); } }; walk(d); return h.digest("hex"); };

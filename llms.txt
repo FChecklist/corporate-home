@@ -1,0 +1,62 @@
+# Corporate Games
+
+> Online games for company events, for the people invited. Corporate Games is a product of IT Services by Rajat Agarwal. This site, https://home.corporatetambola.com/, is the home page of the games: it shows the games, how a game day works, the prices and the privacy facts. It takes no payment and has no sign-in; signing in and paying happen in the console.
+
+## Who it is for
+
+- HR teams and managers who plan online events and games for company employees and their extended families.
+- Good for annual days, town halls, festive days, welcome days for new joiners, team events and recognition evenings.
+- The organizer decides which game to play, the day, the time, how many people, who joins and which prizes are given. People are invited by ID only. Adult family members can come if the organizer allows it.
+
+## The games shown
+
+- Corporate Tambola: the classic number game, also called Housie. Every player gets a ticket on their phone, and the software finds every winner. Numbers 1 to 90 come from a public random source, so nobody can choose them. A free demo game for 10 people. https://housie.corporatetambola.com/
+- Corporate Bingo: numbers are called out loud. Every player gets a card on their phone, and the software finds every winner. Classic 75-number bingo on a 5 by 5 card. The organizer chooses the winning patterns: Line, Four Corners, X, Frame or Blackout. A free demo game for 10 people. https://bingo.corporatetambola.com/
+- Corporate Lucky Draw: a live draw that picks the winners in front of everyone. Coming soon, with no price yet.
+
+## How it works
+
+- Choose a game. Pick the day, the time and the size. Building a game is free.
+- Invite people. One link is shared by WhatsApp, e-mail or an intranet, only with the people invited. Each invitee opens the link and enters their ID.
+- Play together. Players open the link on their own phone. No app to install. Each ticket is unique. The software finds every winner.
+- After the game, the organizer gets a report by e-mail a few minutes after the game ends.
+- The game starts only when it is paid for. Payment is made inside the console, once for each game. There is no subscription and nothing to download.
+- Players never pay or stake money. The company gives the prizes directly to the winners. The service provides the software only.
+
+## Pricing
+
+Credits are bought in packs, and bigger packs cost less for each credit. Each price is shown in rupees and in US dollars. No GST is added. Building a game is free, and a free Tambola or Bingo demo for 10 people is available. Lucky Draw is coming soon and has no price yet. The only payee is IT Services by Rajat Agarwal, and the only way to pay is Razorpay. Details: https://home.corporatetambola.com/pricing
+
+- 100 credits: ₹2,399 or $34
+- 250 credits: ₹3,499 or $51
+- 500 credits: ₹4,699 or $67
+- 750 credits: ₹5,899 or $84
+- 1,000 credits: ₹7,099 or $101
+- 2,500 credits: ₹11,799 or $169
+- 5,000 credits: ₹17,699 or $253
+- 10,000 credits: ₹29,499 or $421
+
+## Fairness
+
+Tambola and Bingo. No one knows the next number: not the organizer, not the host, not even the software.
+
+## Privacy
+
+- Everything about the players, including invited IDs, is erased within 24 hours after the game ends. Billing data is kept for audit and tax reasons.
+- People are invited by ID only. No names, no mobile numbers and no personal details are needed.
+- Data is encrypted in transit and at rest.
+- No advertising trackers. Data is never sold. Players are never e-mailed.
+- A player can leave, ask what is held, or ask for it to be deleted. Answers come within 7 days. A named Grievance Officer answers privacy complaints.
+- Designed to follow US privacy laws, EU GDPR and India's DPDP.
+- This website uses no advertising cookies, no trackers and no visit counting. Nothing is stored on a device until a button is pressed or the cookie question is answered, and No, thanks is always fine.
+
+## Main pages
+
+- [Home](https://home.corporatetambola.com/): what Corporate Games offers
+- [The games](https://home.corporatetambola.com/games): Tambola, Bingo and Lucky Draw (coming soon)
+- [How it works](https://home.corporatetambola.com/how-it-works): three steps, from choosing a game to the report
+- [For HR teams](https://home.corporatetambola.com/for-hr): what the organizer decides, and what is easy for the people invited
+- [Pricing](https://home.corporatetambola.com/pricing): credit packs in rupees and US dollars
+- [Data and privacy](https://home.corporatetambola.com/privacy): what is kept, and for how long
+- [Contact](https://home.corporatetambola.com/contact): e-mail hello@corporatetambola.com, phone (+91) 96503 97480
+- [What's new](https://home.corporatetambola.com/changes): the latest changes to this website
