@@ -5,6 +5,7 @@
 //   3. puts vX.Y.Z in the footer of every page (between <!--ver--> and <!--/ver-->, links to /changes) and fills the /changes page with the last 10 changes
 //   4. makes sure every page loads the shared Corporate Games bar (gamesbar.css + gamesbar.js data-game="home"), adding the two tags if a page lacks them
 //   5. checks: version agrees in version.json, package.json and CHANGELOG.md; _redirects never touches /version.json or leaves the site; every page is in sitemap.xml (except 404 and offline); no obfuscated e-mail; docs/ and tests/ are not published
+//   5b. llms.txt (version 2.4.1): the short summary for AI assistants is copied to dist/llms.txt; the build FAILS if it is missing or empty
 //   6. language system (version 2.4.0): only when the switch in tools/language-flag.mjs is on (LANG_ON=1): adds the language row, i18n.js, i18n.css and lang/ to dist/; off = none of it is published
 // Cloudflare Pages: build command  node tools/build.mjs   build output directory  dist
 import { execFileSync } from "node:child_process";
@@ -98,6 +99,7 @@ for (const f of pages) {
   if (!sitemap.includes("<loc>" + loc + "</loc>")) fail("sitemap.xml does not list " + loc);
 }
 if (!statSync(join(out, "version.json")).size) fail("version.json is empty");
+if (!existsSync(join(out, "llms.txt")) || !statSync(join(out, "llms.txt")).size) fail("llms.txt is missing or empty in the output (the summary file for AI assistants)");
 for (const bad of ["docs", "tests", "tools", "functions", "KNOWLEDGE.md", "CHANGELOG.md", "node_modules"]) if (existsSync(join(out, bad))) fail(bad + " must not be published");
 if (!LANG_ON) for (const f of LANG_FILES) if (existsSync(join(out, f))) fail(f + " must not be published while the language switch is off");
 console.log("built " + pages.length + " pages -> dist/   version " + shortV + " (" + commit.slice(0, 7) + ")" + (dirty ? " (working copy has changes)" : "") + (LANG_ON ? "   LANGUAGE SWITCH ON" : "") + "   " + version.builtAt);
