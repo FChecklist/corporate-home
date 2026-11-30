@@ -95,13 +95,14 @@ async function stubMe(ctx, first) {
 /** consent: "answered" (default) = the cookie question is already answered No, so the banner does not sit on top of the layout checks; "ask" = a first visit, nothing stored. */
 /** me: what the console stub answers when the page asks "am I signed in?" (a key of ME_PRESETS, default "out" = signed out); o.me.set(...) changes it, o.me.seen lists the requests it got. */
 /** @param {any} browser @param {string} url @param {{ w: number, h?: number, scheme?: any, extraInit?: any, record?: { allow404?: boolean }, consent?: "answered" | "ask", me?: string, cookie?: boolean }} opts */
-export async function openPage(browser, url, { w, h, scheme = "light", extraInit, record, consent = "answered", me = "out", cookie = false }) {
+export async function openPage(browser, url, { w, h, scheme = "light", extraInit, record, consent = "answered", me = "out", cookie = false, setup }) {
   const mobile = w < 900;
   const ctx = await browser.newContext({ viewport: { width: w, height: h ?? heightFor(w) }, colorScheme: scheme, deviceScaleFactor: 1, ...(mobile ? { isMobile: true, hasTouch: true } : {}) });
   if (consent === "answered") await ctx.addInitScript(() => { try { if (!localStorage.getItem("ctz-consent")) localStorage.setItem("ctz-consent", JSON.stringify({ v: 1, comfort: false, on: "2026-11-20" })); } catch (e) { /* blocked */ } });
   if (extraInit) await ctx.addInitScript(extraInit);
   const meStub = await stubMe(ctx, me);
   if (cookie) await ctx.addCookies([{ name: "console_session", value: "opaque-test-value", domain: "console.corporatetambola.com", path: "/", secure: true, sameSite: "None" }]);
+  if (setup) await setup(ctx); // optional: routes or other set-up that must exist before the page opens (used by tests/language.mjs)
   const page = await ctx.newPage();
   const events = { console: [], requests: [], failed: [], bad: [] };
   page.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") events.console.push(m.type() + ": " + m.text()); });

@@ -5,20 +5,24 @@
 //   3. puts vX.Y.Z in the footer of every page (between <!--ver--> and <!--/ver-->, links to /changes) and fills the /changes page with the last 10 changes
 //   4. makes sure every page loads the shared Corporate Games bar (gamesbar.css + gamesbar.js data-game="home"), adding the two tags if a page lacks them
 //   5. checks: version agrees in version.json, package.json and CHANGELOG.md; _redirects never touches /version.json or leaves the site; every page is in sitemap.xml (except 404 and offline); no obfuscated e-mail; docs/ and tests/ are not published
+//   6. language system (version 2.4.0): only when the switch in tools/language-flag.mjs is on (LANG_ON=1): adds the language row, i18n.js, i18n.css and lang/ to dist/; off = none of it is published
 // Cloudflare Pages: build command  node tools/build.mjs   build output directory  dist
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync, statSync } from "node:fs";
 import { resolve, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { langOn, LANG_FILES, addLanguageToHtml, addLanguageToPrivacy, patchServiceWorker, patchHeaders } from "./language-flag.mjs";
 import { HIDDEN_GAMES, hideInHtml, hideInGamesBar, leftovers, TEXT_SWAPS } from "./visible-games.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "dist");
 const SKIP = new Set([".git", ".gitignore", ".github", "node_modules", "dist", "tests", "tools", "docs", "functions", "package.json", "package-lock.json", "README.md", "KNOWLEDGE-MAP.md", "CHANGELOG.md", "tsconfig.json", "tsconfig.tools.json", "types.d.ts", "version.json"]);
+const LANG_ON = langOn(); // the language switch (tools/language-flag.mjs): OFF by default; off means dist/ is the site without the language system, byte for byte
 const fail = (m) => { console.error("BUILD FAILED: " + m); process.exit(1); };
 const git = (...a) => { try { return execFileSync("git", a, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return null; } };
 
 // 1. copy
+if (!LANG_ON) for (const f of LANG_FILES) SKIP.add(f); // switch off: the language files are not published
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 for (const name of readdirSync(root)) if (!SKIP.has(name)) cpSync(join(root, name), join(out, name), { recursive: true });
@@ -37,11 +41,13 @@ const commit = process.env.CF_PAGES_COMMIT_SHA || git("rev-parse", "HEAD") || "u
 const status = git("status", "--porcelain", "--untracked-files=normal");
 const dirty = status === null ? true : status.split("\n").filter((l) => l && !/^\?\? (dist|node_modules)\/?$/.test(l)).length > 0;
 const epoch = process.env.SOURCE_DATE_EPOCH ? Number(process.env.SOURCE_DATE_EPOCH) * 1000 : Date.now();
-const version = { product: src.product, version: src.version, commit, dirty, builtAt: new Date(epoch).toISOString(), game: "corporate-games-home", changes: src.changes };
+const shown = src.changes.filter((c) => !c.onlyWhen || (c.onlyWhen === "LANG_ON" && LANG_ON)); // a change marked onlyWhen LANG_ON is told to visitors only while the language switch is on (off = what they see is unchanged)
+if (!shown.length) fail("version.json: no change is left to show");
+const version = { product: src.product, version: src.version, commit, dirty, builtAt: new Date(epoch).toISOString(), game: "corporate-games-home", changes: shown };
 writeFileSync(join(out, "version.json"), JSON.stringify(version, null, 2) + "\n");
 const shortV = "v" + src.version;
 const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const changesHtml = '<ul class="plainlist">' + src.changes.slice(0, 10).map((c) => "<li>" + esc(c.what) + "</li>").join("") + "</ul>";
+const changesHtml = '<ul class="plainlist">' + shown.slice(0, 10).map((c) => "<li>" + esc(c.what) + "</li>").join("") + "</ul>";
 
 // 2b. hidden games (boss decision 27 Nov 2026): tools/visible-games.mjs holds the one switch; the copy in dist/ loses the hidden games, the source pages stay whole
 const hidden = process.env.HOME_HIDDEN_GAMES === undefined ? HIDDEN_GAMES : process.env.HOME_HIDDEN_GAMES.split(",").map((x) => x.trim()).filter(Boolean); // the env value is for the test that builds both ways
@@ -62,8 +68,13 @@ for (const f of pages) {
   if (!/<link[^>]+href="\/gamesbar\.css[^"]*"/.test(s)) s = s.replace("</head>", '<link rel="stylesheet" href="/gamesbar.css">\n</head>');
   if (!/<script[^>]+src="\/gamesbar\.js[^"]*"[^>]*data-game="home"/.test(s)) s = s.replace("</body>", '<script src="/gamesbar.js" data-game="home" defer></script>\n</body>');
   if ((s.match(/src="\/gamesbar\.js/g) || []).length !== 1) fail(f + " must load gamesbar.js exactly once");
+  if (LANG_ON) { try { s = addLanguageToHtml(s, f); if (f === "privacy.html") s = addLanguageToPrivacy(s); } catch (e) { fail(e.message); } }
   if (/cdn-cgi\/l\/email-protection|data-cfemail/.test(s)) fail(f + " has an obfuscated e-mail");
   writeFileSync(join(out, f), s);
+}
+if (LANG_ON) { // language switch ON: the offline helper skips the country answer, the new files are never served stale; the content policy line is not touched
+  try { writeFileSync(join(out, "sw.js"), patchServiceWorker(readFileSync(join(out, "sw.js"), "utf8"))); writeFileSync(join(out, "_headers"), patchHeaders(readFileSync(join(out, "_headers"), "utf8"))); } catch (e) { fail(e.message); }
+  for (const f of ["i18n.js", "i18n.css", "lang/en.json"]) if (!existsSync(join(out, f))) fail(f + " is missing from the output");
 }
 for (const f of ["gamesbar.js", "gamesbar.css"]) if (!existsSync(join(out, f))) fail(f + " is missing from the output");
 
@@ -88,4 +99,5 @@ for (const f of pages) {
 }
 if (!statSync(join(out, "version.json")).size) fail("version.json is empty");
 for (const bad of ["docs", "tests", "tools", "functions", "KNOWLEDGE.md", "CHANGELOG.md", "node_modules"]) if (existsSync(join(out, bad))) fail(bad + " must not be published");
-console.log("built " + pages.length + " pages -> dist/   version " + shortV + " (" + commit.slice(0, 7) + ")" + (dirty ? " (working copy has changes)" : "") + "   " + version.builtAt);
+if (!LANG_ON) for (const f of LANG_FILES) if (existsSync(join(out, f))) fail(f + " must not be published while the language switch is off");
+console.log("built " + pages.length + " pages -> dist/   version " + shortV + " (" + commit.slice(0, 7) + ")" + (dirty ? " (working copy has changes)" : "") + (LANG_ON ? "   LANGUAGE SWITCH ON" : "") + "   " + version.builtAt);
