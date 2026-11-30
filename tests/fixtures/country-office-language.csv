@@ -1,0 +1,201 @@
+country,iso2,office_language,lang_code,confidence
+India,IN,English,en,high
+United States,US,English,en,high
+Canada,CA,English,en,high
+United Kingdom,GB,English,en,high
+Ireland,IE,English,en,high
+Australia,AU,English,en,high
+New Zealand,NZ,English,en,high
+South Africa,ZA,English,en,high
+Singapore,SG,English,en,high
+Pakistan,PK,English,en,default-english
+Philippines,PH,English,en,high
+Malaysia,MY,English,en,default-english
+Hong Kong,HK,English,en,default-english
+United Arab Emirates,AE,English,en,high
+Sri Lanka,LK,English,en,default-english
+Bangladesh,BD,English,en,default-english
+Nepal,NP,English,en,default-english
+Bhutan,BT,English,en,default-english
+Maldives,MV,English,en,default-english
+Brunei,BN,English,en,default-english
+Nigeria,NG,English,en,high
+Ghana,GH,English,en,high
+Kenya,KE,English,en,high
+Uganda,UG,English,en,high
+Tanzania,TZ,English,en,default-english
+Zambia,ZM,English,en,high
+Zimbabwe,ZW,English,en,high
+Malawi,MW,English,en,high
+Botswana,BW,English,en,high
+Namibia,NA,English,en,high
+Lesotho,LS,English,en,high
+Eswatini,SZ,English,en,high
+South Sudan,SS,English,en,high
+Sierra Leone,SL,English,en,high
+Liberia,LR,English,en,high
+Gambia,GM,English,en,high
+Mauritius,MU,English,en,high
+Seychelles,SC,English,en,high
+Rwanda,RW,English,en,default-english
+Ethiopia,ET,English,en,default-english
+Eritrea,ER,English,en,default-english
+Malta,MT,English,en,high
+Cyprus,CY,English,en,default-english
+Israel,IL,English,en,default-english
+Jamaica,JM,English,en,high
+Trinidad and Tobago,TT,English,en,high
+Barbados,BB,English,en,high
+Bahamas,BS,English,en,high
+Belize,BZ,English,en,high
+Guyana,GY,English,en,high
+Saint Lucia,LC,English,en,high
+Saint Vincent and the Grenadines,VC,English,en,high
+Grenada,GD,English,en,high
+Antigua and Barbuda,AG,English,en,high
+Dominica,DM,English,en,high
+Saint Kitts and Nevis,KN,English,en,high
+Fiji,FJ,English,en,high
+Papua New Guinea,PG,English,en,high
+Samoa,WS,English,en,high
+Tonga,TO,English,en,high
+Vanuatu,VU,English,en,high
+Solomon Islands,SB,English,en,high
+Kiribati,KI,English,en,high
+Tuvalu,TV,English,en,high
+Nauru,NR,English,en,high
+Palau,PW,English,en,high
+Marshall Islands,MH,English,en,high
+Micronesia,FM,English,en,high
+China,CN,Mandarin Chinese (Simplified),zh-CN,high
+Taiwan,TW,Mandarin Chinese (Traditional),zh-TW,high
+Macao,MO,English,en,default-english
+Japan,JP,Japanese,ja,high
+South Korea,KR,Korean,ko,high
+North Korea,KP,English,en,default-english
+Mongolia,MN,English,en,default-english
+Russia,RU,Russian,ru,high
+Belarus,BY,Russian,ru,high
+Kazakhstan,KZ,Russian,ru,high
+Kyrgyzstan,KG,Russian,ru,high
+Tajikistan,TJ,English,en,default-english
+Uzbekistan,UZ,English,en,default-english
+Turkmenistan,TM,English,en,default-english
+Germany,DE,German,de,high
+Austria,AT,German,de,high
+Liechtenstein,LI,German,de,high
+Switzerland,CH,English,en,default-english
+Spain,ES,Spanish,es,high
+Mexico,MX,Spanish,es,high
+Argentina,AR,Spanish,es,high
+Colombia,CO,Spanish,es,high
+Peru,PE,Spanish,es,high
+Venezuela,VE,Spanish,es,high
+Chile,CL,Spanish,es,high
+Ecuador,EC,Spanish,es,high
+Guatemala,GT,Spanish,es,high
+Cuba,CU,Spanish,es,high
+Bolivia,BO,Spanish,es,high
+Dominican Republic,DO,Spanish,es,high
+Honduras,HN,Spanish,es,high
+Paraguay,PY,Spanish,es,high
+El Salvador,SV,Spanish,es,high
+Nicaragua,NI,Spanish,es,high
+Costa Rica,CR,Spanish,es,high
+Panama,PA,Spanish,es,high
+Uruguay,UY,Spanish,es,high
+Equatorial Guinea,GQ,English,en,default-english
+Puerto Rico,PR,English,en,default-english
+Andorra,AD,English,en,default-english
+France,FR,French,fr,high
+Monaco,MC,French,fr,high
+Belgium,BE,English,en,default-english
+Luxembourg,LU,English,en,default-english
+DR Congo,CD,French,fr,high
+Republic of the Congo,CG,French,fr,high
+Gabon,GA,French,fr,high
+Cameroon,CM,English,en,default-english
+Ivory Coast,CI,French,fr,high
+Senegal,SN,French,fr,high
+Mali,ML,French,fr,high
+Burkina Faso,BF,French,fr,high
+Niger,NE,French,fr,high
+Togo,TG,French,fr,high
+Benin,BJ,French,fr,high
+Guinea,GN,French,fr,high
+Madagascar,MG,French,fr,high
+Djibouti,DJ,French,fr,high
+Haiti,HT,French,fr,high
+Comoros,KM,English,en,default-english
+Central African Republic,CF,French,fr,high
+Chad,TD,French,fr,high
+Burundi,BI,French,fr,high
+Tunisia,TN,English,en,default-english
+Algeria,DZ,English,en,default-english
+Morocco,MA,English,en,default-english
+Portugal,PT,Portuguese,pt,high
+Brazil,BR,Portuguese,pt,high
+Angola,AO,Portuguese,pt,high
+Mozambique,MZ,Portuguese,pt,high
+Cape Verde,CV,Portuguese,pt,high
+Guinea-Bissau,GW,Portuguese,pt,high
+Sao Tome and Principe,ST,Portuguese,pt,high
+Timor-Leste,TL,English,en,default-english
+Italy,IT,Italian,it,high
+San Marino,SM,Italian,it,high
+Vatican City,VA,Italian,it,high
+Netherlands,NL,Dutch,nl,high
+Suriname,SR,English,en,default-english
+Saudi Arabia,SA,Arabic,ar,high
+Qatar,QA,English,en,default-english
+Kuwait,KW,English,en,default-english
+Bahrain,BH,English,en,default-english
+Oman,OM,English,en,default-english
+Jordan,JO,Arabic,ar,high
+Iraq,IQ,Arabic,ar,high
+Syria,SY,Arabic,ar,high
+Yemen,YE,Arabic,ar,high
+Libya,LY,Arabic,ar,high
+Sudan,SD,Arabic,ar,high
+Egypt,EG,Arabic,ar,high
+Palestine,PS,Arabic,ar,high
+Mauritania,MR,Arabic,ar,high
+Lebanon,LB,English,en,default-english
+Somalia,SO,English,en,default-english
+Iran,IR,Persian,fa,high
+Afghanistan,AF,English,en,default-english
+Turkey,TR,Turkish,tr,high
+Greece,GR,Greek,el,high
+Armenia,AM,Armenian,hy,high
+Azerbaijan,AZ,Azerbaijani,az,high
+Georgia,GE,Georgian,ka,high
+Moldova,MD,English,en,default-english
+Romania,RO,Romanian,ro,high
+Ukraine,UA,Ukrainian,uk,high
+Poland,PL,Polish,pl,high
+Czech Republic,CZ,Czech,cs,high
+Slovakia,SK,Slovak,sk,high
+Hungary,HU,Hungarian,hu,high
+Bulgaria,BG,Bulgarian,bg,high
+Serbia,RS,Serbian,sr,high
+Montenegro,ME,English,en,default-english
+Croatia,HR,Croatian,hr,high
+Slovenia,SI,Slovenian,sl,high
+Bosnia and Herzegovina,BA,English,en,default-english
+North Macedonia,MK,Macedonian,mk,high
+Albania,AL,Albanian,sq,high
+Kosovo,XK,English,en,default-english
+Lithuania,LT,Lithuanian,lt,high
+Latvia,LV,Latvian,lv,high
+Estonia,EE,Estonian,et,high
+Finland,FI,Finnish,fi,high
+Sweden,SE,Swedish,sv,high
+Norway,NO,Norwegian,no,high
+Denmark,DK,Danish,da,high
+Iceland,IS,Icelandic,is,high
+Indonesia,ID,Indonesian,id,high
+Thailand,TH,Thai,th,high
+Vietnam,VN,Vietnamese,vi,high
+Myanmar,MM,English,en,default-english
+Cambodia,KH,Khmer,km,high
+Laos,LA,Lao,lo,high

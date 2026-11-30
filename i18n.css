@@ -1,0 +1,5 @@
+/* Corporate Games language picker v1.0: the slim row at the top right of a page. Copy unchanged to any Corporate Games site.
+   Uses the site's own colours when they exist (--ink, --bg, --line, --action, --gutter, --maxw), and plain fallbacks when they do not. */
+.ctz-langbar{box-sizing:border-box;display:flex;justify-content:flex-end;align-items:center;width:min(100% - 2*var(--gutter,16px),var(--maxw,1160px));margin-inline:auto;min-height:52px}
+.ctz-lang{box-sizing:border-box;min-height:44px;max-width:100%;padding:0 12px;border-radius:999px;border:1.5px solid var(--line,#cfc8e6);background:var(--bg,#fff);color:var(--ink,#1b1442);font:600 15px/1.2 var(--sans,Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif);cursor:pointer}
+.ctz-lang:focus-visible{outline:3px solid var(--action,#7a1022);outline-offset:2px}

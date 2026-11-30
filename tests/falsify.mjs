@@ -12,6 +12,9 @@ import { runCases } from "./run.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url)), SITE = resolve(HERE, "..");
 
+// the version the T21 breaks target is read from version.json, never typed here
+const VERSION = JSON.parse(readFileSync(join(SITE, "version.json"), "utf8")).version;
+
 export const MUTATIONS = {
   T01: [{ file: "index.html", find: 'href="/for-hr"', replace: 'href="/for-hr-gone"', why: "a menu link points at a page that does not exist" }],
   T02: [{ file: "index.html", find: '<article class="card g-draw">', replace: '<article class="card g-draw"><a href="https://luckydraw.corporatetambola.com/">x</a>', why: "Lucky Draw gets a link before it exists" },
@@ -76,8 +79,8 @@ export const MUTATIONS = {
         { file: "how-it-works.html", find: "<h2>Ready to start?</h2>", replace: "<h2>Ready to start?</h2><p>No one knows the next number: not the organizer, not the host, not even the software.</p>", why: "the fairness line is repeated on a page about games that draw no numbers" },
         { file: "privacy.html", find: "The winners record: who won which prize, by number</td>", replace: "Contact details a winner confirms to receive a prize</td>", why: "the 365-day prize-contact line is back" }],
   T21: [{ file: "tools/build.mjs", find: '"<!--ver-->" + shortV + "<!--/ver-->");\n  if (f === "changes.html")', replace: '"<!--ver-->v9.9.9<!--/ver-->");\n  if (f === "changes.html")', why: "the footer shows a different version than version.json" },
-        { file: "version.json", find: '"version": "2.2.1",', replace: '"version": "2.2.2",', why: "version bumped in version.json only (build must refuse)" },
-        { file: "CHANGELOG.md", find: "## 2.2.1 (27 Nov 2026)", replace: "## 1.9.9 (27 Nov 2026)", why: "no CHANGELOG entry for this version (build must refuse)" },
+        { file: "version.json", find: `"version": "${VERSION}",`, replace: `"version": "${VERSION.replace(/\d+$/, (n) => +n + 1)}",`, why: "version bumped in version.json only (build must refuse)" },
+        { file: "CHANGELOG.md", find: `## ${VERSION} (`, replace: "## 1.9.9 (", why: "no CHANGELOG entry for this version (build must refuse)" },
         { file: "_headers", find: "/version.json\n  Cache-Control: no-store", replace: "/version.json\n  Cache-Control: public, max-age=86400", why: "version.json may be cached for a day" },
         { file: "changes.html", find: "<!--changes-->", replace: "<!--changes-gone-->", why: "the /changes page loses its list marker (build must refuse)" },
         { file: "version.json", find: '"what": "If your browser sends a privacy signal', replace: '"what": "Fixed a CSP token leak in gate.js (commit 5df73d2a328e); If your browser sends a privacy signal', why: "internal details leak into the public What's new list" }],

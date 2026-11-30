@@ -16,6 +16,9 @@ node tools/build.mjs        # writes dist/ (pages, assets, version.json)
 node tools/contrast-pairs.mjs   # text contrast of every look x light/dark, from site.css
 ```
 
+## Language system (version 2.4.0, off by default)
+`i18n.js`, `i18n.css`, `lang/en.json` and `functions/lang-country.js` are a small module meant to be copied unchanged to other Corporate Games sites: a language dropdown at the top right of every page (saved choice, then visitor country, then English; only English is real so far). It is behind one switch that is OFF: `LANG_ON=1` (a Cloudflare Pages variable, or `LANG_ON=1 node tools/build.mjs`) switches it on; see `tools/language-flag.mjs` and `docs/KNOWLEDGE.md`. Test: `node tests/language.mjs` (and `--falsify`).
+
 ## Look at it
 ```
 node tests/serve.mjs 8788
