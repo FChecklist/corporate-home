@@ -152,11 +152,16 @@ function withSpanish(on) {
   return to;
 }
 const countryStub = (answer) => async (ctx) => { const seen = []; ctx.__country = seen; await ctx.route(/\/lang-country$/, (r) => { seen.push(r.request().url()); if (answer === "abort") return r.abort("failed"); if (answer === "500") return r.fulfill({ status: 500, body: "nope" }); if (answer === "garbage") return r.fulfill({ status: 200, contentType: "application/json", body: "<html>" }); return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(answer === undefined ? {} : { country: answer }) }); }); };
-const settled = (page) => page.waitForFunction(() => document.querySelector("[data-lang-box]")?.getAttribute("data-lang"), null, { timeout: 8000 });
+// i18n.js writes data-lang twice: at once (first guess, before the country answer and lang/<code>.json have arrived) and again when they have (the final state).
+// So "settled" = the second write. An init script on every context counts the writes; newContext is wrapped for the span of partB so no context (incl. the crawler ones) is missed.
+const COUNT_WRITES = () => { const set = Element.prototype.setAttribute; window.__langWrites = 0; Element.prototype.setAttribute = function (n, v) { if (n === "data-lang") window.__langWrites++; return set.call(this, n, v); }; };
+const settled = (page) => page.waitForFunction(() => window.__langWrites >= 2 && document.querySelector("[data-lang-box]")?.getAttribute("data-lang"), null, { timeout: 8000 });
 const pickInit = (obj) => `(() => { try { ${Object.entries(obj).map(([k, v]) => `localStorage.setItem(${JSON.stringify(k)}, ${JSON.stringify(v)});`).join(" ")} } catch (e) {} })()`;
 
 export async function partB(src, on, browser, c) {
   const es = withSpanish(on);
+  const newContext = browser.newContext;
+  browser.newContext = async function (...a) { const ctx = await newContext.apply(this, a); await ctx.addInitScript(COUNT_WRITES); return ctx; };
   const srvOn = await startServer(on), srvEs = await startServer(es);
   try {
     // --- default: the dropdown at the upper right, English
@@ -256,7 +261,7 @@ export async function partB(src, on, browser, c) {
     await kb.page.focus("#ctz-lang");
     c.check("the dropdown can be reached and shows a clear focus ring", (await kb.page.evaluate(() => { const s = getComputedStyle(document.querySelector("#ctz-lang")); return document.activeElement.id === "ctz-lang" && s.outlineStyle !== "none" && parseFloat(s.outlineWidth) >= 2; })), "no focus ring");
     await kb.close();
-  } finally { await srvOn.close(); await srvEs.close(); rmSync(es, { recursive: true, force: true }); }
+  } finally { browser.newContext = newContext; await srvOn.close(); await srvEs.close(); rmSync(es, { recursive: true, force: true }); }
 }
 
 /** runs all checks on a source tree (the real repo, or a broken copy of it) */
