@@ -55,6 +55,7 @@ npx playwright install chromium        # once
 npm run build                          # writes dist/ (refuses a wrong version, a missing page, a page missing from the sitemap)
 npm test                               # 24 cases, real Chromium, runs on dist/
 npm run falsify                        # breaks each behaviour on purpose; every one must go red
+node tests/falsify.mjs --shard 2/6 # CI runs "break it and see red" as 6 parallel shards of tests/falsify.mjs plus one language job (ci.yml); tests/shards.mjs proves every break runs exactly once
 npm run typecheck && npm run contrast && npm run links
 ```
 On the owner's laptop `tests/lib.mjs` still uses the lock file `C:/ct/chrome-console.lock` when `C:/ct` exists (heavy-job protocol). Elsewhere there is no lock.

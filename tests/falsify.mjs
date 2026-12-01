@@ -1,4 +1,6 @@
-// node tests/falsify.mjs [--only T05]
+// node tests/falsify.mjs [--only T05] [--shard 2/4]
+// --shard i/n runs only the pairs (case id, mutation) whose position in the full list (counted from 0) leaves remainder i-1 when divided by n.
+// The n shards together run every pair exactly once. A bad value (0/4, 5/4, text, missing) exits non-zero; so does a shard with no pair.
 // A test that cannot fail proves nothing. For each case this breaks a temporary COPY of the site in the exact way the case
 // is meant to catch, runs that one case, and passes only if the case goes RED. The real folder is never touched (checked at the end).
 import { execFileSync } from "node:child_process";
@@ -124,17 +126,34 @@ export const MUTATIONS = {
         { file: "_headers", find: "/llms.txt\n  Content-Type: text/plain; charset=utf-8\n", replace: "/llms.txt\n  Content-Type: text/html\n", why: "llms.txt is served as a web page, not plain text" }],
 };
 
+export const allPairs = (ids = Object.keys(MUTATIONS)) => ids.flatMap((id) => MUTATIONS[id].map((m, k) => ({ id, k, m })));
+// "i/n" with whole numbers, 1 <= i <= n. Anything else throws.
+export const parseShard = (v) => {
+  const t = /^([1-9]\d{0,2})\/([1-9]\d{0,2})$/.exec(String(v ?? ""));
+  if (!t || +t[1] > +t[2]) throw new Error(`bad --shard value ${JSON.stringify(v)}: use i/n with 1 <= i <= n, for example 2/4`);
+  return { i: +t[1], n: +t[2] };
+};
+export const shardPairs = (pairs, { i, n }) => pairs.filter((_, idx) => idx % n === i - 1);
+
 const hashDir = (d) => { const h = createHash("sha256"); const walk = (p) => { for (const f of readdirSync(p).sort()) { if (f === ".git" || f === "last-run.json" || f === "node_modules" || f === "dist") continue; const q = join(p, f); if (statSync(q).isDirectory()) walk(q); else h.update(f).update(readFileSync(q)); } }; walk(d); return h.digest("hex"); };
 
 if (isMain(import.meta.url)) {
   const a = process.argv.slice(2);
   const only = a.includes("--only") ? a[a.indexOf("--only") + 1].split(",") : Object.keys(MUTATIONS);
+  let pairs = allPairs(only);
+  if (a.includes("--shard")) {
+    let sh; try { sh = parseShard(a[a.indexOf("--shard") + 1]); } catch (e) { console.error(e.message); process.exit(2); }
+    pairs = shardPairs(allPairs(), sh);
+    if (a.includes("--only")) pairs = pairs.filter((p) => only.includes(p.id));
+    console.log(`shard ${sh.i}/${sh.n}: ${pairs.length} of ${allPairs().length} breaks`);
+  }
+  if (!pairs.length) { console.error("no break to run: refusing to pass with nothing run"); process.exit(2); }
   execFileSync(process.execPath, [join(SITE, "tools", "build.mjs")], { cwd: SITE, stdio: "inherit" });
   const before = hashDir(SITE);
   const chrome = await launchChrome();
   let stayedGreen = 0, invalid = 0, red = 0; const baselines = {};
   try {
-    for (const id of only) for (const m of MUTATIONS[id]) {
+    for (const { id, m } of pairs) {
       const tmp = mkdtempSync(join(tmpdir(), "home-falsify-"));
       try {
         cpSync(SITE, tmp, { recursive: true, filter: (s) => !/[\\/]\.git([\\/]|$)/.test(s) && !/[\\/]tests([\\/]|$)/.test(s) && !/[\\/](node_modules|dist)([\\/]|$)/.test(s) });

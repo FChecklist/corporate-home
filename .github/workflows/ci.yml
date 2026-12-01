@@ -26,6 +26,8 @@ jobs:
         run: npm run typecheck
       - name: Build (refuses a wrong version, a missing page, a page not in the sitemap, an obfuscated e-mail)
         run: npm run build
+      - name: Break-it split covers every break exactly once (tests/shards.mjs)
+        run: node tests/shards.mjs
       - name: Shared Corporate Games bar is unchanged from the approved copy
         run: node tests/gamesbar-checksum.mjs
       - name: Colour contrast of every text pair, in every look and scheme
@@ -36,10 +38,17 @@ jobs:
         run: npm run links
       - name: Tests in a real browser (cookie choice, one sign-in, SEO, pricing, wording, version, layout 320 to 1920, keyboard, axe)
         run: npm test
-  break-it:
-    name: break it and see red
+  # "Break it and see red" is split so it fits in time. All the breaks of tests/falsify.mjs are shared out over the
+  # shards below (tests/shards.mjs proves every break runs exactly once for the list written here); the language
+  # falsification runs once in its own job. The job at the end, named "break it and see red", fails if any of them did not succeed.
+  falsify:
+    name: break it, part ${{ matrix.shard }}
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ["1/6", "2/6", "3/6", "4/6", "5/6", "6/6"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -48,8 +57,36 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - name: Break each behaviour on purpose and check its test goes red
-        run: npm run falsify
+      - name: Break the site on purpose and check its tests go red (this part)
+        run: node tests/falsify.mjs --shard ${{ matrix.shard }}
+  language-falsify:
+    name: break it, language system
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Break the language system on purpose and check its tests go red
+        run: node tests/language.mjs --falsify
+  break-it:
+    name: break it and see red
+    needs: [falsify, language-falsify]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      FALSIFY: ${{ needs.falsify.result }}
+      LANGUAGE: ${{ needs.language-falsify.result }}
+    steps:
+      - name: Every part must have succeeded (failed, cancelled or skipped is red)
+        run: |
+          echo "break-it parts: $FALSIFY; language: $LANGUAGE"
+          test "$FALSIFY" = "success" && test "$LANGUAGE" = "success"
   outside-links:
     name: outside links answer (information only)
     runs-on: ubuntu-latest
