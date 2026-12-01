@@ -55,6 +55,7 @@ npx playwright install chromium        # once
 npm run build                          # writes dist/ (refuses a wrong version, a missing page, a page missing from the sitemap)
 npm test                               # 24 cases, real Chromium, runs on dist/
 npm run falsify                        # breaks each behaviour on purpose; every one must go red
+node tests/falsify.mjs --shard 2/6 # CI runs "break it and see red" as 6 parallel shards of tests/falsify.mjs plus one language job (ci.yml); tests/shards.mjs proves every break runs exactly once
 npm run typecheck && npm run contrast && npm run links
 ```
 On the owner's laptop `tests/lib.mjs` still uses the lock file `C:/ct/chrome-console.lock` when `C:/ct` exists (heavy-job protocol). Elsewhere there is no lock.
@@ -76,3 +77,5 @@ Cloudflare Pages project corporate-home. **Needs a settings change (owner only):
 
 ## 8. Owner-only steps still open
 Cloudflare build settings (6), merging PR #6 (and deciding on #2 and #5), deploy, domain, Rs 1 payment test (a game/console matter), which of console or home is the login in `docs/SUITE_RULES.md`, whether to allow AI search crawlers. Secrets and keys are the owner's.
+
+The test server (`tests/lib.mjs`, `startServer`) closes every connection when it closes. Without that, a failed browser check leaves a connection open, `close()` never finishes and the job hangs until CI cancels it (this happened to the language falsification). `node tests/server-close.mjs` checks it.

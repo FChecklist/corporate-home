@@ -34,7 +34,7 @@ export function startServer(root, port = 0) {
     res.writeHead(status, { "Content-Type": MIME[extname(f)] || "application/octet-stream", "Cache-Control": "no-store", ...extra });
     res.end(readFileSync(f));
   });
-  return new Promise((ok) => srv.listen(port, "127.0.0.1", () => ok({ base: "http://127.0.0.1:" + srv.address().port, close: () => new Promise((r) => srv.close(r)), headers: extra })));
+  return new Promise((ok) => srv.listen(port, "127.0.0.1", () => ok({ base: "http://127.0.0.1:" + srv.address().port, close: () => new Promise((r) => { srv.close(r); srv.closeAllConnections(); }), headers: extra })));
 }
 
 // ---- one Chrome at a time ----
