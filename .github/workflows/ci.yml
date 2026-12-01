@@ -28,6 +28,8 @@ jobs:
         run: npm run build
       - name: Break-it split covers every break exactly once (tests/shards.mjs)
         run: node tests/shards.mjs
+      - name: The test server closes even with connections left open (a hang here once ran a job to its limit)
+        run: node tests/server-close.mjs
       - name: Shared Corporate Games bar is unchanged from the approved copy
         run: node tests/gamesbar-checksum.mjs
       - name: Colour contrast of every text pair, in every look and scheme

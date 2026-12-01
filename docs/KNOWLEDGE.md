@@ -77,3 +77,5 @@ Cloudflare Pages project corporate-home. **Needs a settings change (owner only):
 
 ## 8. Owner-only steps still open
 Cloudflare build settings (6), merging PR #6 (and deciding on #2 and #5), deploy, domain, Rs 1 payment test (a game/console matter), which of console or home is the login in `docs/SUITE_RULES.md`, whether to allow AI search crawlers. Secrets and keys are the owner's.
+
+The test server (`tests/lib.mjs`, `startServer`) closes every connection when it closes. Without that, a failed browser check leaves a connection open, `close()` never finishes and the job hangs until CI cancels it (this happened to the language falsification). `node tests/server-close.mjs` checks it.
