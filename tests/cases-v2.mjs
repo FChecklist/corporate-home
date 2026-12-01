@@ -320,11 +320,11 @@ export const CASES_V2 = [
       return o;
     };
     // 1. the helper of this version
-    const a = await yesThenNo("this version's helper", base, "home-v12");
+    const a = await yesThenNo("this version's helper", base, "home-v13");
     // changing your mind again works: Yes after No brings the copy back
     await a.page.locator("[data-consent-open]").first().click();
     await a.page.locator("#consent button[data-consent=yes]").click();
-    c.check("this version's helper: Yes after No brings the offline copy back", (await waitCopy(a.page, "home-v12")) >= 12, JSON.stringify(await state(a.page)));
+    c.check("this version's helper: Yes after No brings the offline copy back", (await waitCopy(a.page, "home-v13")) >= 12, JSON.stringify(await state(a.page)));
     await a.close();
     // 2. an older helper (version 2.0.0), which saves files by itself and does not know about a No: a copy of the built site that carries it
     const tmp = mkdtempSync(join(tmpdir(), "home-older-helper-"));
@@ -584,7 +584,7 @@ export const CASES_V2 = [
     const home = text(read(root, "index.html")).replace(/\s+/g, " ");
     const fair = "No one knows the next number: not the organizer, not the host, not even the software.";
     c.check("the fairness line is word for word the site's own, and only claimed with Tambola and Bingo", home.includes("Tambola and Bingo. " + fair) && t.includes("Tambola and Bingo. " + fair) && t.split(fair).length === 2, "fairness wording");
-    c.check("Lucky Draw is coming soon with no price, as pricing.html says; no live-now claim", /Lucky Draw: [^\n]*Coming soon, with no price yet/.test(t) && /Lucky Draw is coming soon and has no price yet/.test(text(read(root, "pricing.html"))) && !/live now/i.test(t), "lucky draw");
+    c.check("Lucky Draw is listed with its own address; neither llms.txt nor pricing.html says coming soon or states a Lucky Draw price", /- Corporate Lucky Draw: [^\n]*https:\/\/luckydraw\.corporatetambola\.com\//.test(t) && !/coming soon/i.test(t) && !/coming soon/i.test(text(read(root, "pricing.html"))) && !/Lucky Draw[^\n]*(₹|\$|\bRs\b|price yet)/i.test(t), "lucky draw");
     c.check("no hidden game is named", !/tic[- ]?tac|snakes|ladders|luck by chance/i.test(t) && HIDDEN_GAMES.every((g) => !new RegExp("\\b" + g + "\\b", "i").test(t)), "hidden game");
     c.check("statements the pages also make: 24 hours, ID only, no GST, Razorpay, players never pay", /erased within 24 hours after the game ends/.test(t) && /erased within 24 hours after the game ends/.test(home) && /ID only/.test(t) && /No GST is added/.test(t) && /only way to pay is Razorpay/.test(t) && /Players never pay/.test(t) && /Players never pay/.test(home), "statements");
     c.check("the owner's wording: no 'your', no 'We do not', no 'we'", !/\byour\b/i.test(t) && !/we do not/i.test(t) && !/\bwe\b/i.test(t), (t.match(/\b(your|we do not|we)\b/i) || [""])[0]);

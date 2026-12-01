@@ -2,6 +2,14 @@
 
 Reconstructed on 20 Nov 2026 from git history, tags and the live `/version.json` (https://home.corporatetambola.com/version.json). Before this file there was no changelog and no version policy; entries below the live one are approximate (dates from tags and commits). Unknown values are written "unknown", not guessed. From now on follow the standard: marketing-ledger plans/VERSION-AND-KNOWLEDGE-STANDARD-2026-11-20.md section 2.2 (newest first; Added/Changed/Fixed; what, where, PR, two audit PASS ids, rollback id).
 
+## 2.5.0 (1 Dec 2026) - NOT deployed
+Corporate Lucky Draw is complete and live at https://luckydraw.corporatetambola.com/ (its own version 1.5.3 and its own price list), so Home stops saying "Coming soon". Branch `luckydraw-open`, cut from `home-bar-qa` (ed7a5e9). Owner's order, 1 Dec 2026.
+- Changed: Lucky Draw is presented exactly like Tambola and Bingo. The "Choose a game" tile, the card on the front page, the row on the games page and the footer list item on every page now link to https://luckydraw.corporatetambola.com/. The "Coming soon" tags and the "Ask us about Lucky Draw" link are gone (the other games have no such link). The card and row carry no new claims: the one sentence they already had.
+- Changed: `gamesbar.js` Lucky Draw entry points to the Lucky Draw address with no note. The file is the shared copy: the same change must be made in the `corporate-games-bar` source, or the next copy-over undoes it. `tests/gamesbar-checksum.mjs` has the new SHA-256 for `gamesbar.js` (css unchanged).
+- Changed: contact page no longer says Lucky Draw is coming soon; `pricing.html` and `llms.txt` no longer say it has no price yet. No Lucky Draw price is stated on Home: the live Lucky Draw page shows its own price list and says "Festive offer: 50% off on every pack", and Home cannot confirm the Home credit packs apply to it. `games.html` already says "Prices are on each game's own page".
+- Removed: the unused styles `.tag-soon`, `.soon`, `.soon-tile` and `.foot .gamelist small` (site.css). Service worker cache name `home-v12` to `home-v13`, so visitors with the offline copy fetch the new pages.
+- Tests: T02, T25 (cases-v2) and `tests/visible-games.mjs` now assert the new state as strictly (every Lucky Draw link goes to the live address and to no other Lucky Draw address; no "Coming soon" on any page; no Lucky Draw price in llms.txt); the T02 break-it-and-see mutation now puts the contact link and "Coming soon" back and must go red. `version.json` keeps 20 changes, so its oldest entry (2.0.0-06) was dropped. Version and lock file: 2.5.0.
+
 ## 2.4.1 (30 Nov 2026) - PR #12, merged (823b81e) and LIVE
 Deployed 30 Nov 2026: Cloudflare Pages deployment ba25a9eb, rollback 7dae9c2e. Checked live: `/version.json` says 2.4.1, `/llms.txt` answers 200 as plain text, `/lang-country` answers 404 (switch off).
 `/llms.txt`, the short markdown summary that AI assistants read. Cut from `676dbed` (merge of PR #11 = 2.4.0).

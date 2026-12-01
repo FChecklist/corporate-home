@@ -38,7 +38,7 @@ assert.equal((read(on, "games.html").match(/<article class="row g-/g) || []).len
 assert.match(read(on, "games.html"), /<h1>Three games for your people\.<\/h1>/);
 assert.match(read(on, "games.html"), /Three games for company events: Tambola, Bingo and Lucky Draw\./);
 assert.match(read(on, "index.html"), /<h2>Three games your people already know\.<\/h2>/);
-assert.match(read(on, "index.html"), /class="soon-tile g-draw"/);
+assert.match(read(on, "index.html"), /<li><a class="g-draw" href="https:\/\/luckydraw\.corporatetambola\.com\/"/); assert.doesNotMatch(read(on, "index.html"), /soon-tile|Coming soon/);
 ok("ON: three cards and rows (Tambola, Bingo, Lucky Draw), copy says three games, footer and choose-a-game lists keep the three");
 const bar = read(on, "gamesbar.js");
 assert.deepEqual([...bar.matchAll(/^\s*\{ id: "(\w+)",/gm)].map((m) => m[1]), ["tambola", "bingo", "draw"]); assert.doesNotThrow(() => new Function(bar));

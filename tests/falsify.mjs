@@ -19,7 +19,8 @@ const VERSION = JSON.parse(readFileSync(join(SITE, "version.json"), "utf8")).ver
 
 export const MUTATIONS = {
   T01: [{ file: "index.html", find: 'href="/for-hr"', replace: 'href="/for-hr-gone"', why: "a menu link points at a page that does not exist" }],
-  T02: [{ file: "index.html", find: '<article class="card g-draw">', replace: '<article class="card g-draw"><a href="https://luckydraw.corporatetambola.com/">x</a>', why: "Lucky Draw gets a link before it exists" },
+  T02: [{ file: "index.html", find: '<a class="go" href="https://luckydraw.corporatetambola.com/" aria-label="Open Lucky Draw">', replace: '<a class="go" href="/contact" aria-label="Open Lucky Draw">', why: "the Lucky Draw card link goes back to the contact page" },
+         { file: "index.html", find: '<h3>Lucky Draw</h3><p>A live draw that picks the winners in front of everyone.</p>', replace: '<h3>Lucky Draw</h3><p>A live draw that picks the winners in front of everyone.</p><p class="soon">Coming soon</p>', why: "Coming soon comes back on the Lucky Draw card" },
          { file: "index.html", find: '<li><a class="g-bingo" href="https://bingo.corporatetambola.com/" aria-label="Corporate Bingo">', replace: '<li><a class="g-bingo" aria-label="Corporate Bingo">', why: "a game picture is no longer a link" },
          { file: "index.html", find: '<a class="btn main" href="https://console.corporatetambola.com/?from=home&amp;visit=first" data-gate>Sign in</a>', replace: '<a class="btn main" href="https://housie.corporatetambola.com/zc">Sign in</a>', why: "Sign in goes to a game's own login again" },
          { file: "gamesbar.js", find: 'var HOME = "https://home.corporatetambola.com/";', replace: 'var HOME = "https://games.corporatetambola.com/";', why: "the bar's first item goes to the old hub" }],

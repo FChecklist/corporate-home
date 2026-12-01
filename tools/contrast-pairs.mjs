@@ -51,7 +51,7 @@ for (const [name, t] of Object.entries(sets)) {
   P.push(["highlighted words in the headline (--ink on --hl over --hero-b)", v("--ink"), over(v("--hl"), v("--hero-b")), 4.5]);
   for (const [g, c] of Object.entries(games)) {
     const w = dark ? c.wd : c.wl, a = dark ? c.cd : c.cl;
-    text(v("--ink"), w, `game name on ${g} tile`); text(v("--muted"), w, `"Corporate" / "Coming soon" on ${g} tile`);
+    text(v("--ink"), w, `game name on ${g} tile`); text(v("--muted"), w, `"Corporate" on ${g} tile`);
     shape(a, v("--paper"), `${g} accent mark on card`); shape(a, v("--tint"), `${g} accent mark in footer`);
   }
   shape(v("--focus"), v("--bg"), "focus ring on --bg"); shape(v("--focus"), v("--paper"), "focus ring on --paper"); shape(v("--focus"), v("--tint"), "focus ring on --tint");

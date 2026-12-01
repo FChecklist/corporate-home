@@ -1,17 +1,17 @@
 {
- "when": "2026-11-30T14:21:24.749Z",
+ "when": "2026-12-01T12:58:14.302Z",
  "cases": 25,
- "checks": 2215,
+ "checks": 2234,
  "failed": 0,
  "perCase": [
   {
    "id": "T01",
-   "checks": 303,
+   "checks": 291,
    "failed": 0
   },
   {
    "id": "T02",
-   "checks": 214,
+   "checks": 244,
    "failed": 0
   },
   {
@@ -126,7 +126,7 @@
   },
   {
    "id": "T25",
-   "checks": 24,
+   "checks": 25,
    "failed": 0
   }
  ]

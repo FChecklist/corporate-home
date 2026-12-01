@@ -12,7 +12,7 @@
 
 - Corporate Tambola: the classic number game, also called Housie. Every player gets a ticket on their phone, and the software finds every winner. Numbers 1 to 90 come from a public random source, so nobody can choose them. A free demo game for 10 people. https://housie.corporatetambola.com/
 - Corporate Bingo: numbers are called out loud. Every player gets a card on their phone, and the software finds every winner. Classic 75-number bingo on a 5 by 5 card. The organizer chooses the winning patterns: Line, Four Corners, X, Frame or Blackout. A free demo game for 10 people. https://bingo.corporatetambola.com/
-- Corporate Lucky Draw: a live draw that picks the winners in front of everyone. Coming soon, with no price yet.
+- Corporate Lucky Draw: a live draw that picks the winners in front of everyone. https://luckydraw.corporatetambola.com/
 
 ## How it works
 
@@ -25,7 +25,7 @@
 
 ## Pricing
 
-Credits are bought in packs, and bigger packs cost less for each credit. Each price is shown in rupees and in US dollars. No GST is added. Building a game is free, and a free Tambola or Bingo demo for 10 people is available. Lucky Draw is coming soon and has no price yet. The only payee is IT Services by Rajat Agarwal, and the only way to pay is Razorpay. Details: https://home.corporatetambola.com/pricing
+Credits are bought in packs, and bigger packs cost less for each credit. Each price is shown in rupees and in US dollars. No GST is added. Building a game is free, and a free Tambola or Bingo demo for 10 people is available. The only payee is IT Services by Rajat Agarwal, and the only way to pay is Razorpay. Details: https://home.corporatetambola.com/pricing
 
 - 100 credits: ₹2,399 or $34
 - 250 credits: ₹3,499 or $51
@@ -53,7 +53,7 @@ Tambola and Bingo. No one knows the next number: not the organizer, not the host
 ## Main pages
 
 - [Home](https://home.corporatetambola.com/): what Corporate Games offers
-- [The games](https://home.corporatetambola.com/games): Tambola, Bingo and Lucky Draw (coming soon)
+- [The games](https://home.corporatetambola.com/games): Tambola, Bingo and Lucky Draw
 - [How it works](https://home.corporatetambola.com/how-it-works): three steps, from choosing a game to the report
 - [For HR teams](https://home.corporatetambola.com/for-hr): what the organizer decides, and what is easy for the people invited
 - [Pricing](https://home.corporatetambola.com/pricing): credit packs in rupees and US dollars
