@@ -8,7 +8,7 @@ import { join, extname, resolve } from "node:path";
 
 export const WIDTHS = [320, 360, 390, 414, 600, 768, 1024, 1280, 1440, 1920];
 export const heightFor = (w) => (w < 700 ? 800 : w < 1100 ? 900 : 1000);
-export const PAGES = ["index", "games", "how-it-works", "for-hr", "pricing", "privacy", "contact", "changes", "404", "offline"];
+export const PAGES = ["index", "games", "how-it-works", "for-hr", "pricing", "privacy", "terms", "contact", "changes", "404", "offline"];
 export const pageUrl = (base, p) => base + (p === "index" ? "/" : "/" + p);
 
 const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8", ".json": "application/json" };
@@ -194,7 +194,7 @@ export const LAYOUT_PROBE = (W) => {
   // the name in the top bar must fit its own box (it may not run under the menu or the links)
   const bn = document.querySelector(".brand"); if (bn && bn.scrollWidth > bn.clientWidth + 1) bad.push(`top bar name does not fit: ${bn.scrollWidth} > ${bn.clientWidth}`);
   // type size
-  for (const e of all) { if (e.children.length === 0 && e.textContent.trim().length > 1 && parseFloat(getComputedStyle(e).fontSize) < 12.5) bad.push(`tiny text: ${name(e)} ${getComputedStyle(e).fontSize}`); }
+  for (const e of all) { if (e.closest(".mark139")) continue; if (e.children.length === 0 && e.textContent.trim().length > 1 && parseFloat(getComputedStyle(e).fontSize) < 12.5) bad.push(`tiny text: ${name(e)} ${getComputedStyle(e).fontSize}`); }
   return bad.slice(0, 20);
 };
 

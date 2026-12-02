@@ -36,12 +36,12 @@ for (const f of ["index.html", "games.html", "privacy.html", "404.html", "offlin
 }
 assert.equal((read(on, "games.html").match(/<article class="row g-/g) || []).length, 3); assert.equal((read(on, "index.html").match(/<article class="card g-/g) || []).length, 3);
 assert.match(read(on, "games.html"), /<h1>Three games for your people\.<\/h1>/);
-assert.match(read(on, "games.html"), /Three games for company events: Tambola, Bingo and Lucky Draw\./);
+assert.match(read(on, "games.html"), /Three games for company events: Corporate Housie \(Tambola\), Bingo and Lucky Draw\./);
 assert.match(read(on, "index.html"), /<h2>Three games your people already know\.<\/h2>/);
 assert.match(read(on, "index.html"), /<li><a class="g-draw" href="https:\/\/console\.corporatetambola\.com\/\?from=home&amp;visit=first&amp;demo=luckydraw"/); assert.doesNotMatch(read(on, "index.html"), /soon-tile|Coming soon/);
 for (const f of ["index.html", "games.html", "pricing.html", "contact.html", "how-it-works.html", "for-hr.html", "privacy.html", "404.html", "offline.html", "changes.html"]) { assert.doesNotMatch(read(on, f), /coming soon/i, f); assert.doesNotMatch(read(on, f), /href="https:\/\/(housie|bingo|luckydraw)\.corporatetambola\.com\/?"/, f + ": a game's own site is not a way in (console only)"); }
 const NOT_OPEN = /Paying for bigger games in the console is not open yet/;
-for (const f of ["index.html", "games.html", "pricing.html"]) { assert.match(read(on, f), NOT_OPEN, f + ": says plainly that paying in the console is not open yet"); assert.match(read(on, f), /try it free with up to 10 players/, f); }
+for (const f of ["index.html", "games.html", "pricing.html"]) { assert.match(read(on, f), NOT_OPEN, f + ": says plainly that paying in the console is not open yet"); assert.match(read(on, f), /Free up to 10 people./, f); }
 assert.match(readFileSync(join(root, "llms.txt"), "utf8"), NOT_OPEN, "llms.txt says the same");
 for (const f of ["index.html", "games.html", "pricing.html", "how-it-works.html", "for-hr.html"]) assert.doesNotMatch(read(on, f), /payment (is|are) (now )?live|paid games (are|is) (now )?(live|open)|\bcomplete\b/i, f + ": no claim that payment or paid games are live, and no 'complete'");
 ok("ON: three cards and rows (Tambola, Bingo, Lucky Draw), copy says three games, footer and choose-a-game lists keep the three");

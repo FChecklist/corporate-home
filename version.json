@@ -1,10 +1,15 @@
 {
   "product": "corporate-games-home",
-  "version": "2.5.0",
+  "version": "2.6.1",
   "commit": "filled in by tools/build.mjs",
   "builtAt": "filled in by tools/build.mjs",
   "changes": [
-    { "id": "2.5.0-01", "what": "Corporate Lucky Draw now works like Tambola and Bingo, and the notes saying it was not ready yet are gone. Tambola, Bingo and Lucky Draw all open in your console: every button, picture and name for these three games takes you to console.corporatetambola.com, where you sign in with an e-mail code, build a game and try it free with up to 10 players. Paying for bigger games in the console is not open yet, and the pages now say so.", "where": "index, games, pricing, contact, all footers, games bar, llms.txt", "pr": "pending" },
+    { "id": "2.6.1-02", "what": "The offer now reads Free up to 10 people everywhere, and in no other words. The older wordings for it, and an extra line about who never pays, are gone from the price page and the other pages. The word participants is now used everywhere, and the first game is named Corporate Housie (Tambola) in the footers, the games bar and the terms.", "where": "all pages, llms.txt, games bar", "pr": "pending" },
+    { "id": "2.6.1-01", "what": "Stronger checks behind the scenes: the test that keeps the old street, city and state words off the website now knows every one of them, and new tests keep the offer wording and the word participants in place.", "where": "tests only", "pr": "pending" },
+    { "id": "2.6.0-03", "what": "Only the country, India, is named as a place on every page and file. No city, street, building, postal code or state appears anywhere, and a test now checks this on every page.", "where": "all pages and files", "pr": "pending" },
+    { "id": "2.6.0-02", "what": "A very small mark now sits at the top centre of every page, and in the share picture file og-image.svg (the PNG share pictures do not carry it). It does not block a click and screen readers skip it.", "where": "all pages, site.css, og-image.svg", "pr": "pending" },
+    { "id": "2.6.0-01", "what": "Wording and legal fixes across the site. A Terms page now exists at home.corporatetambola.com/terms, so the Terms link in every game now opens a real page. The first game is named Housie (Tambola). The offer reads Free up to 10 people everywhere. The street address and the age line are gone from the pages, the first-person wording is gone, and the old word for deleting is now auto-deleted. The pricing page shows the three sizes: Small, Medium and Large.", "where": "all pages, terms (new), pricing, llms.txt, games bar, sitemap", "pr": "pending" },
+    { "id": "2.5.0-01", "what": "Corporate Lucky Draw now works like Tambola and Bingo, and the notes saying it was not ready yet are gone. Tambola, Bingo and Lucky Draw all open in your console: every button, picture and name for these three games takes you to console.corporatetambola.com, where you sign in with an e-mail code, build a game. Free up to 10 people. Paying for bigger games in the console is not open yet, and the pages now say so.", "where": "index, games, pricing, contact, all footers, games bar, llms.txt", "pr": "pending" },
     { "id": "2.4.1-01", "what": "A short summary page for AI assistants, llms.txt, is now available at home.corporatetambola.com/llms.txt. It repeats what the pages already say: the three games, how a game works, the prices, fair play and privacy, with links to the main pages.", "where": "llms.txt, build step", "pr": "pending" },
     { "id": "2.4.0-01", "what": "A language picker is ready, but switched off. When it is switched on, every page shows a small Language list at the top right. For now it offers English only, and every language falls back to English until a real translation exists. Your choice is remembered on your own device only.", "where": "i18n.js, i18n.css, lang/en.json, functions/lang-country.js, build step (switched off)", "pr": "pending", "onlyWhen": "LANG_ON" },
     { "id": "2.2.1-02", "what": "The plain addresses corporatetambola.com and www.corporatetambola.com now send you to home.corporatetambola.com, so there is one address for this website.", "where": "functions/_middleware.js", "pr": "#10" },
@@ -18,11 +23,6 @@
     { "id": "2.1.0-03", "what": "The offline copy now starts only after you say Yes, never on its own.", "where": "sw.js, site.js", "pr": "#6" },
     { "id": "2.1.0-04", "what": "The fair-play line about numbers now sits only with Tambola and Bingo, where it is true.", "where": "index", "pr": "#6" },
     { "id": "2.1.0-05", "what": "Plainer words on the Data and privacy page about cookies and your device.", "where": "privacy page", "pr": "#6" },
-    { "id": "2.1.0-06", "what": "Checked on a small phone, 360 px wide: every page fits, also while the cookie question is open.", "where": "tests only", "pr": "#6" },
-    { "id": "2.0.0-01", "what": "Signing in now happens in one place: your console. This website only links you there, and never asks for a password.", "where": "all pages (links), gate.js", "pr": "#1" },
-    { "id": "2.0.0-02", "what": "A clear cookie choice. Nothing is stored on your device until you answer, and No, thanks is always fine.", "where": "consent.js, privacy page", "pr": "#1" },
-    { "id": "2.0.0-03", "what": "A pricing page with the real credit packs, in rupees and in US dollars. No GST is added.", "where": "pricing.html", "pr": "#1" },
-    { "id": "2.0.0-04", "what": "Clearer promises: fair play, everything about your players erased within 24 hours, and you give the prizes directly to the winners.", "where": "index, how-it-works, for-hr, privacy", "pr": "#1" },
-    { "id": "2.0.0-05", "what": "Two looks, Retro and Modern, each with light and dark colours.", "where": "site.css, theme.js, site.js", "pr": "#1" }
+    { "id": "2.1.0-06", "what": "Checked on a small phone, 360 px wide: every page fits, also while the cookie question is open.", "where": "tests only", "pr": "#6" }
   ]
 }
