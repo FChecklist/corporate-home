@@ -132,10 +132,10 @@ export const MUTATIONS = {
   T26: [{ file: "index.html", find: '<li><a href="/terms">Terms</a></li>', replace: '<li><a href="https://housie.corporatetambola.com/terms">Terms</a></li>', why: "G-1: a footer Terms link goes off the site again" },
         { file: "terms.html", find: 'id="game-rules"', replace: 'id="rules"', why: "G-1: the #game-rules anchor of the games' consent line is gone" },
         { file: "index.html", find: 'aria-label="Corporate Housie (Tambola)"', replace: 'aria-label="Corporate Tambola, also called Housie"', why: "G-2: the old game name is back on the front page" },
-        { file: "gamesbar.js", find: 'name: "Housie (Tambola)"', replace: 'name: "Tambola"', why: "G-2: the games bar says Tambola again" },
+        { file: "gamesbar.js", find: 'name: "Corporate Housie (Tambola)"', replace: 'name: "Tambola"', why: "G-2: the games bar says Tambola again" },
         { file: "index.html", find: "Free up to 10 people</a>", replace: "Try a free game with 10 people</a>", why: "G-3: the old free-offer button is back" },
         { file: "games.html", find: "<li>Free up to 10 people.</li>", replace: "<li>A free demo game for 10 people.</li>", all: true, why: "G-3: 'A free demo game for 10 people' is back on the games page" },
-        { file: "index.html", find: "<li><b>Players never pay.</b></li>", replace: "<li><b>Players never pay.</b></li><li><b>Up to 100,000 people.</b></li>", why: "G-4: a 100,000 people boast appears" },
+        { file: "index.html", find: "<li><b>Participants never pay.</b></li>", replace: "<li><b>Participants never pay.</b></li><li><b>Up to 100,000 people.</b></li>", why: "G-4: a 100,000 people boast appears" },
         { file: "contact.html", find: "<dt>Country</dt><dd>India</dd>", replace: "<dt>Country</dt><dd>Indira\u0070uram, Ghazi\u0061bad, India</dd>", why: "G-7: the city is back on the contact page" },
         { file: "privacy.html", find: "Requests are answered within 7 days.", replace: "Requests are answered within 7 days. Players must be 18 or older.", why: "G-7: the age line is back" },
         { file: "index.html", find: '"addressCountry": "IN"', replace: '"addressLocality": "Ghazi\u0061bad", "addressCountry": "IN"', why: "G-7: the city is back in the structured data" },
@@ -145,7 +145,7 @@ export const MUTATIONS = {
         { file: "contact.html", find: "<h1>Contact the team.</h1>", replace: "<h1>Talk to us.</h1>", why: "G-8: 'Talk to us' is back" },
         { file: "pricing.html", find: "&#8377;2,872", replace: "&#8377;2,399", all: true, why: "G-10: an old eight-pack price replaces the Small cup" },
         { file: "pricing.html", find: "Medium (Most chosen)", replace: "Medium", why: "G-10: the Medium cup loses its Most chosen mark" },
-        { file: "index.html", find: "<li><b>Players never pay.</b></li>", replace: "<li><b>Players never pay.</b></li><li><b>Festive offer: 50% off on every pack.</b></li>", why: "G-10: the festive 50% banner is back" }],
+        { file: "index.html", find: "<li><b>Participants never pay.</b></li>", replace: "<li><b>Participants never pay.</b></li><li><b>Festive offer: 50% off on every pack.</b></li>", why: "G-10: the festive 50% banner is back" }],
   // ---- 2.6.0: the small mark 139 on every page (T27)
   T27: [{ file: "index.html", find: '<div class="mark139" lang="hi" aria-hidden="true"><span>\u0967\u0969\u096F</span></div>\n', replace: "", why: "the front page has no mark" },
         { file: "terms.html", find: '<div class="mark139" lang="hi" aria-hidden="true"><span>\u0967\u0969\u096F</span></div>\n', replace: "", why: "the new terms page has no mark" },
@@ -157,7 +157,17 @@ export const MUTATIONS = {
         { file: "privacy.html", find: "Requests are answered within 7 days.", replace: "Requests are answered within 7 days. B-11\u00305, Shi\u0070ra Suncity.", why: "the building and street are back on the privacy page" },
         { file: "llms.txt", find: "India", replace: "Uttar Pra\u0064esh, India", why: "the state is back in the llms file" },
         { file: "sitemap.xml", find: "<urlset", replace: "<!-- 201\u003014 --><urlset", why: "the PIN is back in a data file" },
-        { file: "index.html", find: '"addressCountry": "IN"', replace: '"addressCountry": "IN", "x": "Ghazi\u0061bad"', why: "the city is back in the structured data" }]
+        { file: "index.html", find: '"addressCountry": "IN"', replace: '"addressCountry": "IN", "x": "Ghazi\u0061bad"', why: "the city is back in the structured data" },
+        { file: "terms.html", find: "<p>IT Services by Rajat Agarwal is the trade name", replace: "<p>Krishna V\u0069sta, Sec\u0074or 14, Guru\u0067ram, Gur\u0067aon. IT Services by Rajat Agarwal is the trade name", why: "the building, the sector and the two city spellings added in 2.6.1 are back on the terms page" }],
+  // ---- 2.6.1: the only free wording is 'Free up to 10 people'; participants, never players (T29)
+  T29: [{ file: "how-it-works.html", find: "Set the day, the time and the size. Free up to 10 people.</p>", replace: "Set the day, the time and the size. Building a game is free.</p>", why: "'Building a game is free' is back" },
+        { file: "pricing.html", find: "Pick the size of your game. Free up to 10 people.</p>", replace: "Pick the size of your game. Building a game is free, and players never pay.</p>", why: "the old pricing lead sentence is back" },
+        { file: "llms.txt", find: "Pick the day, the time and the size. Free up to 10 people.", replace: "Pick the day, the time and the size. Try it for free.", why: "'for free' slips into llms.txt" },
+        { file: "index.html", find: "data-demo>Free up to 10 people</a>", replace: "data-demo>Start a free game</a>", why: "'free game' is back on a button" },
+        { file: "privacy.html", find: "<li>Participants are never e-mailed.</li>", replace: "<li>Players are never e-mailed.</li>", why: "the word players is back in a page text" },
+        { file: "how-it-works.html", find: 'content="Three steps: choose a game, invite your people, play together. Participant details', replace: 'content="Three steps: choose a game, invite your people, play together. Player details', why: "the word player is back in a description" },
+        { file: "index.html", find: "Every ticket on the participant&rsquo;s own phone", replace: "Every ticket on the player&rsquo;s own phone", why: "the old tagline is back" },
+        { file: "llms.txt", find: "Every participant gets a ticket", replace: "Every player gets a ticket", why: "the word player is back in llms.txt" }]
 };
 
 export const allPairs = (ids = Object.keys(MUTATIONS)) => ids.flatMap((id) => MUTATIONS[id].map((m, k) => ({ id, k, m })));

@@ -18,8 +18,8 @@ const stubConsoleRoute = (/** @type {any} */ ctx) => ctx.route(/^https:\/\/conso
 const stubConsole = (ctx) => ctx.route(/^https:\/\/console\.corporatetambola\.com\//, (r) => r.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>console</title><p>console</p>" }));
 
 // Owner ruling X8: the words are built from pieces so that a plain search of the repository finds them nowhere, not even in the tests.
-export const X8_WORDS = [["Ghazi", "abad"], ["Shi", "pra"], ["Indira", "puram"], ["B-", "1105"], ["201", "014"], ["Uttar", " Pradesh"], ["Vaibhav", " Khand"]].map((p) => p.join(""));
-const X8_BASE = [...X8_WORDS.slice(0, 6), "streetAddress", "postalCode"].map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(" ", "\\s+")).join("|");
+export const X8_WORDS = [["Ghazi", "abad"], ["Shi", "pra"], ["Krishna", " Vista"], ["Indira", "puram"], ["B-", "1105"], ["201", "014"], ["Uttar", " Pradesh"], ["Sec", "tor 14"], ["Guru", "gram"], ["Gur", "gaon"], ["Vai", "bhav Khand"]].map((p) => p.join(""));
+const X8_BASE = [...X8_WORDS, "streetAddress", "postalCode"].map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(" ", "\\s+")).join("|");
 const X8_RE = new RegExp(X8_BASE);
 const X8_RE_I = new RegExp(X8_BASE, "i");
 export const CASES_V2 = [
@@ -244,7 +244,7 @@ export const CASES_V2 = [
     c.check("privacy line: designed to follow US privacy laws, EU GDPR and India\u2019s DPDP (home and privacy)", /Designed to follow US privacy laws, EU GDPR and India\u2019s DPDP\./.test(home), "missing");
     for (const [f, t] of [["index.html", home], ["how-it-works.html", how], ["for-hr.html", hr], ["pricing.html", pricing]]) c.check(`${f}: you (the company) give the prizes directly to the winners (owner's line)`, /You \(the company\) give the prizes directly to the winners/.test(t), "missing");
     c.check("billing: the one sentence, word for word, on privacy and pricing", priv.includes("We keep billing data for audit and tax reasons.") && pricing.includes("We keep billing data for audit and tax reasons."), "missing");
-    c.check("the tagline is on the home page", home.includes("Every ticket on the player\u2019s own phone, nothing to install. Each ticket is unique."), "missing");
+    c.check("the tagline is on the home page", home.includes("Every ticket on the participant\u2019s own phone, nothing to install. Each ticket is unique."), "missing");
     c.check("invite by ID only, no names or personal details, on home and how it works", /by ID only/.test(home) && /by ID only/.test(how) && /No names, no mobile numbers and no personal details are needed/.test(home), "missing");
     c.check("someone not on your list waits for you to approve or decline (for HR)", /approve or decline/.test(hr), "missing");
     for (const f of listFiles(root)) {
@@ -325,11 +325,11 @@ export const CASES_V2 = [
       return o;
     };
     // 1. the helper of this version
-    const a = await yesThenNo("this version's helper", base, "home-v14");
+    const a = await yesThenNo("this version's helper", base, "home-v15");
     // changing your mind again works: Yes after No brings the copy back
     await a.page.locator("[data-consent-open]").first().click();
     await a.page.locator("#consent button[data-consent=yes]").click();
-    c.check("this version's helper: Yes after No brings the offline copy back", (await waitCopy(a.page, "home-v14")) >= 12, JSON.stringify(await state(a.page)));
+    c.check("this version's helper: Yes after No brings the offline copy back", (await waitCopy(a.page, "home-v15")) >= 12, JSON.stringify(await state(a.page)));
     await a.close();
     // 2. an older helper (version 2.0.0), which saves files by itself and does not know about a No: a copy of the built site that carries it
     const tmp = mkdtempSync(join(tmpdir(), "home-older-helper-"));
@@ -591,7 +591,7 @@ export const CASES_V2 = [
     c.check("the fairness line is word for word the site's own, and only claimed with Tambola and Bingo", home.includes("Housie (Tambola) and Bingo. " + fair) && t.includes("Housie (Tambola) and Bingo. " + fair) && t.split(fair).length === 2, "fairness wording");
     c.check("Lucky Draw is listed and reached through the console only (no own address); neither llms.txt nor pricing.html says coming soon or states a Lucky Draw price", /- Corporate Lucky Draw: [^\n]*https:\/\/console\.corporatetambola\.com\//.test(t) && !/\/\/(housie|bingo|luckydraw)\.corporatetambola\.com/.test(t) && !/coming soon/i.test(t) && !/coming soon/i.test(text(read(root, "pricing.html"))) && !/Lucky Draw[^\n]*(₹|\$|\bRs\b|price yet)/i.test(t), "lucky draw");
     c.check("no hidden game is named", !/tic[- ]?tac|snakes|ladders|luck by chance/i.test(t) && HIDDEN_GAMES.every((g) => !new RegExp("\\b" + g + "\\b", "i").test(t)), "hidden game");
-    c.check("statements the pages also make: 24 hours, ID only, no GST, Razorpay, players never pay", /auto-deleted within 24 hours after the game ends/.test(t) && /auto-deleted within 24 hours after the game ends/.test(home) && /ID only/.test(t) && /No GST is added/.test(t) && /only way to pay is Razorpay/.test(t) && /Players never pay/.test(t) && /Players never pay/.test(home), "statements");
+    c.check("statements the pages also make: 24 hours, ID only, no GST, Razorpay, participants never pay", /auto-deleted within 24 hours after the game ends/.test(t) && /auto-deleted within 24 hours after the game ends/.test(home) && /ID only/.test(t) && /No GST is added/.test(t) && /only way to pay is Razorpay/.test(t) && /Participants never pay/.test(t) && /Participants never pay/.test(home), "statements");
     c.check("the owner's wording: no 'your', no 'We do not', no 'we'", !/\byour\b/i.test(t) && !/we do not/i.test(t) && !/\bwe\b/i.test(t), (t.match(/\b(your|we do not|we)\b/i) || [""])[0]);
     // nothing unpublished: every e-mail and phone number is one the pages already publish
     const mails = /** @type {string[]} */ (t.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g) || []), phones = /** @type {string[]} */ (t.match(/\(\+\d+\) [\d ]+\d/g) || []);
@@ -614,7 +614,7 @@ export const CASES_V2 = [
     c.check("G-1: every page's footer Terms link opens /terms on this site", files.every((f) => /<a href="\/terms">Terms<\/a>/.test(read(root, f))), files.filter((f) => !/<a href="\/terms">Terms<\/a>/.test(read(root, f))).join(" "));
     // G-2: one name
     everyWhere(/Corporate Tambola|also called Housie/, "G-2: no old name 'Corporate Tambola' or 'also called Housie'");
-    c.check("G-2: the front page card, the games page card, llms.txt and the games bar say Housie (Tambola)", /aria-label="Corporate Housie \(Tambola\)"/.test(read(root, "index.html")) && /<i>Corporate<\/i> Housie \(Tambola\)/.test(read(root, "games.html")) && llms.includes("Corporate Housie (Tambola)") && /name: "Housie \(Tambola\)"/.test(bar), "name");
+    c.check("G-2: the front page card, the games page card, llms.txt and the games bar say Corporate Housie (Tambola)", /aria-label="Corporate Housie \(Tambola\)"/.test(read(root, "index.html")) && /<i>Corporate<\/i> Housie \(Tambola\)/.test(read(root, "games.html")) && llms.includes("Corporate Housie (Tambola)") && /name: "Corporate Housie \(Tambola\)"/.test(bar), "name");
     // G-3: the free offer in one wording
     everyWhere(/Try a free (game|draw)|free demo|demo game|demo for 10|Try the demo|Try it first|try it free with|up to 20|Rs 0/i, "G-3: none of the old free-offer wordings");
     for (const f of ["index.html", "games.html", "pricing.html"]) c.check(`G-3: ${f} says "Free up to 10 people"`, shown(read(root, f)).includes("Free up to 10 people"), "missing");
@@ -668,6 +668,7 @@ export const CASES_V2 = [
     const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (SKIP.has(e.name) ? [] : e.isDirectory() ? walk(join(dir, e.name)).map((p) => e.name + "/" + p) : TEXT.test(e.name) ? [e.name] : []));
     const bad = (s) => X8_WORDS.filter((w) => s.toLowerCase().split(/\s+/).join(" ").includes(w.toLowerCase().trim()));
     c.check("the check can see the words (it finds a planted one)", bad("Indira" + "puram, India").length === 1 && bad("Delhi, India").length === 0, "the checker is blind");
+    c.check("the list holds all eleven words (2.6.1) and the check sees each one planted in a sentence", X8_WORDS.length === 11 && X8_WORDS.every((w) => bad("Visit us at " + w + ", India.").length >= 1 && X8_RE_I.test("Visit us at " + w + ", India.")), X8_WORDS.filter((w) => bad("Visit us at " + w + ", India.").length < 1).join(", "));
     for (const [label, dir] of [["source", SRC], ["built", root]]) {
       const files = walk(dir);
       c.check(label + ": the folder has pages and text files to read (" + files.length + ")", files.length > 15 && files.includes("index.html") && files.includes("terms.html"), String(files.length));
@@ -680,5 +681,28 @@ export const CASES_V2 = [
     c.check("the contact page still says the country, India", /<dt>Country<\/dt><dd>India<\/dd>/.test(contact), "country line missing");
     const privacy = readFileSync(join(root, "privacy.html"), "utf8");
     c.check("the payee text stays: IT Services by Rajat Agarwal (via Razorpay)", /IT Services by Rajat Agarwal/.test(privacy + readFileSync(join(root, "terms.html"), "utf8") + readFileSync(join(root, "pricing.html"), "utf8")), "payee wording missing");
+  } },
+  { id: "T29", name: "Owner rulings of 2 Dec 2026 (2.6.1): the only free wording is 'Free up to 10 people'; customer text says participants, never players", async run({ c, root }) {
+    const files = listFiles(root).filter((f) => f.endsWith(".html"));
+    const stripComments = (/** @type {string} */ h) => h.replace(/<!--[\s\S]*?-->/g, " ");
+    // what a visitor can read or hear: the text of the page, plus the words in content="", aria-label, alt and title (never data-*, hrefs, classes or ids, never scripts, styles or comments)
+    const shown = (/** @type {string} */ h) => { const t = stripComments(h); const attrs = [...t.matchAll(/\s(?:content|aria-label|alt|title)="([^"]*)"/g)].map((m) => m[1]).join(" . "); return text(t) + " . " + text(attrs); };
+    const barText = (/** @type {string} */ js) => js.replace(/\/\*[\s\S]*?\*\//g, " ").split("\n").map((l) => l.replace(/^\s*\/\/.*$/, "")).join("\n");
+    const versionWhat = (/** @type {string} */ j) => JSON.parse(j).changes.map((/** @type {{what: string}} */ x) => x.what).join(" . ");
+    const sources = [...files.map((f) => [f, shown(read(root, f))]), ["llms.txt", read(root, "llms.txt")], ["version.json (what is new)", versionWhat(read(root, "version.json"))], ["gamesbar.js (words it shows)", barText(read(root, "gamesbar.js"))]];
+    const FREE = "Free up to 10 people";
+    const free = (/** @type {string} */ t) => t.split(FREE).join(" ");
+    // (b) free wording
+    c.check("the check can see a planted old wording and lets the one allowed phrase pass", /\bis free\b/i.test("Building a game is free.") && !/\bfree\b/i.test(free("Free up to 10 people.")) && /\bfree\b/i.test(free("Try a free game. Free up to 10 people.")), "the checker is blind");
+    for (const [f, t] of sources) {
+      const rest = free(t);
+      c.check(`${f}: the word free appears only inside 'Free up to 10 people'`, !/\bfree\b/i.test(rest), (rest.match(/.{0,30}\bfree\b.{0,30}/i) || [""])[0]);
+      c.check(`${f}: no 'is free', 'for free', 'free game' or 'Building a game is free'`, !/\bis free\b|\bfor free\b|\bfree game\b|\bbuilding a game is free\b|\bfree of charge\b/i.test(rest), (rest.match(/.{0,30}(is free|for free|free game|free of charge).{0,30}/i) || [""])[0]);
+    }
+    c.check("pricing.html does not say 'players never pay' or 'participants never pay' (it says Free up to 10 people)", !/\b(players|participants) never pay\b/i.test(shown(read(root, "pricing.html"))) && shown(read(root, "pricing.html")).includes(FREE), "pricing wording");
+    // (c) participants, never players
+    c.check("the check can see a planted player and lets participants pass", /\bplayers?\b/i.test("Every Player gets a ticket") && /\bplayers?\b/i.test("the player’s own phone") && !/\bplayers?\b/i.test("Every participant gets a ticket"), "the checker is blind");
+    for (const [f, t] of sources) c.check(`${f}: the word player or players is not shown to a visitor`, !/\bplayers?\b/i.test(t), (t.match(/.{0,30}\bplayers?\b.{0,30}/i) || [""])[0]);
+    c.check("the tagline says participant’s own phone", shown(read(root, "index.html")).includes("Every ticket on the participant’s own phone"), "tagline");
   } },
 ];

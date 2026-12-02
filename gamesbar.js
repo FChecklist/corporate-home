@@ -11,7 +11,7 @@
   var VERSION = "2";
   var HOME = "https://home.corporatetambola.com/";
   var GAMES = [
-    { id: "tambola", name: "Housie (Tambola)", url: "https://console.corporatetambola.com/?from=home&visit=first&demo=tambola", badge: "cgb-tambola" },
+    { id: "tambola", name: "Corporate Housie (Tambola)", url: "https://console.corporatetambola.com/?from=home&visit=first&demo=tambola", badge: "cgb-tambola" },
     { id: "bingo", name: "Bingo", url: "https://console.corporatetambola.com/?from=home&visit=first&demo=bingo", badge: "cgb-bingo" },
     { id: "tictactoe", name: "Tic Tac Toe", url: "https://tictactoe.corporatetambola.com/", badge: "cgb-ttt" },
     { id: "snakes", name: "Snakes and Ladders", url: "https://snakes.corporatetambola.com/", badge: "cgb-snakes" },

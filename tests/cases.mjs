@@ -238,7 +238,7 @@ export const CASES_OLD = [
     c.check("the headline says what we do", home.includes("Which game will you use with your teams this week?"), "missing");
     c.check("data deletion: 'within 24 hours after the game ends'", home.includes("auto-deleted within 24 hours after the game ends"), "missing");
     c.check("the fairness line, word for word", home.includes("No one knows the next number: not the organizer, not the host, not even the software."), "missing");
-    c.check("the tagline, word for word", home.includes("Every ticket on the player\u2019s own phone, nothing to install. Each ticket is unique."), "missing");
+    c.check("the tagline, word for word", home.includes("Every ticket on the participant\u2019s own phone, nothing to install. Each ticket is unique."), "missing");
     c.check("compliance: 'Designed to follow US privacy laws, EU GDPR and India\u2019s DPDP'", /Designed to follow US privacy laws, EU GDPR and India\u2019s DPDP/.test(home), "missing");
     c.check("close group: 'Your game is for the people you invite.'", home.includes("Your game is for the people you invite.") && home.includes("You decide who joins"), "missing");
     for (const n of ["Tambola", "Bingo", "Tic Tac Toe", "Snakes and Ladders", "Luck by Chance", "Lucky Draw"]) c.check(`home ${gameShown(n) ? "names" : "does not name (hidden)"} ${n}`, home.includes(n) === gameShown(n), "wrong");

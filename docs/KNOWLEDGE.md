@@ -1,6 +1,6 @@
 # Knowledge: Corporate Games home (corporate-home)
 
-Written 20 Nov 2026, updated 2 Dec 2026 for version 2.6.0 (not deployed; live is 2.5.0), for a future AI session that has never seen this repo (standard: marketing-ledger plans/VERSION-AND-KNOWLEDGE-STANDARD-2026-11-20.md). It describes the CURRENT state only, from the code and existing docs. Anything not found is marked "unknown". Do not publish this file on the website (the build refuses to copy `docs/`).
+Written 20 Nov 2026, updated 2 Dec 2026 for version 2.6.1 (not deployed; live is 2.5.0), for a future AI session that has never seen this repo (standard: marketing-ledger plans/VERSION-AND-KNOWLEDGE-STANDARD-2026-11-20.md). It describes the CURRENT state only, from the code and existing docs. Anything not found is marked "unknown". Do not publish this file on the website (the build refuses to copy `docs/`).
 
 ## 1. What this is
 The one page that shows all Corporate Games products, plus the front door that sends organizers to the one sign-in on the console. Plain HTML, CSS and a little JavaScript. A small build step (`tools/build.mjs`) writes `dist/`. No framework. No cookie unless the visitor says yes (see 4).

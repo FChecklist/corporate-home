@@ -4,7 +4,7 @@
      - this worker saves nothing by itself when it starts: the page asks it to keep the copy ("ctz-keep"), and only after a Yes;
      - it adds files only to a copy that already exists. It never makes a new one, so after a No nothing comes back;
      - when the page says "ctz-stop" (a No), it deletes every home- copy, stops saving and removes itself. */
-const V = "home-v14";
+const V = "home-v15";
 const CORE = ["/", "/games", "/how-it-works", "/for-hr", "/privacy", "/terms", "/contact", "/pricing", "/changes", "/offline", "/site.css", "/theme.js", "/site.js", "/consent.js", "/gate.js", "/gamesbar.js", "/gamesbar.css", "/favicon.svg", "/fonts/Inter-normal-400.woff2", "/fonts/Fraunces-normal-500-700.woff2"];
 let stopped = false; // set by "ctz-stop"; cleared by "ctz-keep" (a later Yes)
 /** every saved copy this site ever made: names that start with "home-" */
