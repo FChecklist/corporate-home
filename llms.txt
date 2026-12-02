@@ -10,9 +10,11 @@
 
 ## The games shown
 
-- Corporate Tambola: the classic number game, also called Housie. Every player gets a ticket on their phone, and the software finds every winner. Numbers 1 to 90 come from a public random source, so nobody can choose them. A free demo game for 10 people. https://housie.corporatetambola.com/
-- Corporate Bingo: numbers are called out loud. Every player gets a card on their phone, and the software finds every winner. Classic 75-number bingo on a 5 by 5 card. The organizer chooses the winning patterns: Line, Four Corners, X, Frame or Blackout. A free demo game for 10 people. https://bingo.corporatetambola.com/
-- Corporate Lucky Draw: a live draw that picks the winners in front of everyone. https://luckydraw.corporatetambola.com/
+- Corporate Tambola: the classic number game, also called Housie. Every player gets a ticket on their phone, and the software finds every winner. Numbers 1 to 90 come from a public random source, so nobody can choose them. A free demo game for 10 people. Reached through the console: https://console.corporatetambola.com/
+- Corporate Bingo: numbers are called out loud. Every player gets a card on their phone, and the software finds every winner. Classic 75-number bingo on a 5 by 5 card. The organizer chooses the winning patterns: Line, Four Corners, X, Frame or Blackout. A free demo game for 10 people. Reached through the console: https://console.corporatetambola.com/
+- Corporate Lucky Draw: a live draw that picks the winners in front of everyone. Reached through the console: https://console.corporatetambola.com/
+
+All games are reached only through the console at https://console.corporatetambola.com/ . Right now, the console lets an organizer build a game and try it free with up to 10 people. Paying for bigger games in the console is not open yet.
 
 ## How it works
 
