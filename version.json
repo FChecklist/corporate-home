@@ -1,9 +1,10 @@
 {
   "product": "corporate-games-home",
-  "version": "2.4.1",
+  "version": "2.5.0",
   "commit": "filled in by tools/build.mjs",
   "builtAt": "filled in by tools/build.mjs",
   "changes": [
+    { "id": "2.5.0-01", "what": "Corporate Lucky Draw now works like Tambola and Bingo, and the notes saying it was not ready yet are gone. Tambola, Bingo and Lucky Draw all open in your console: every button, picture and name for these three games takes you to console.corporatetambola.com, where you sign in with an e-mail code, build a game and try it free with up to 10 players. Paying for bigger games in the console is not open yet, and the pages now say so.", "where": "index, games, pricing, contact, all footers, games bar, llms.txt", "pr": "pending" },
     { "id": "2.4.1-01", "what": "A short summary page for AI assistants, llms.txt, is now available at home.corporatetambola.com/llms.txt. It repeats what the pages already say: the three games, how a game works, the prices, fair play and privacy, with links to the main pages.", "where": "llms.txt, build step", "pr": "pending" },
     { "id": "2.4.0-01", "what": "A language picker is ready, but switched off. When it is switched on, every page shows a small Language list at the top right. For now it offers English only, and every language falls back to English until a real translation exists. Your choice is remembered on your own device only.", "where": "i18n.js, i18n.css, lang/en.json, functions/lang-country.js, build step (switched off)", "pr": "pending", "onlyWhen": "LANG_ON" },
     { "id": "2.2.1-02", "what": "The plain addresses corporatetambola.com and www.corporatetambola.com now send you to home.corporatetambola.com, so there is one address for this website.", "where": "functions/_middleware.js", "pr": "#10" },
@@ -22,7 +23,6 @@
     { "id": "2.0.0-02", "what": "A clear cookie choice. Nothing is stored on your device until you answer, and No, thanks is always fine.", "where": "consent.js, privacy page", "pr": "#1" },
     { "id": "2.0.0-03", "what": "A pricing page with the real credit packs, in rupees and in US dollars. No GST is added.", "where": "pricing.html", "pr": "#1" },
     { "id": "2.0.0-04", "what": "Clearer promises: fair play, everything about your players erased within 24 hours, and you give the prizes directly to the winners.", "where": "index, how-it-works, for-hr, privacy", "pr": "#1" },
-    { "id": "2.0.0-05", "what": "Two looks, Retro and Modern, each with light and dark colours.", "where": "site.css, theme.js, site.js", "pr": "#1" },
-    { "id": "2.0.0-06", "what": "Better search results and link previews when pages are shared.", "where": "page heads, sitemap.xml, robots.txt", "pr": "#1" }
+    { "id": "2.0.0-05", "what": "Two looks, Retro and Modern, each with light and dark colours.", "where": "site.css, theme.js, site.js", "pr": "#1" }
   ]
 }

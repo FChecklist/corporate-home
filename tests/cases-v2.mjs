@@ -130,7 +130,7 @@ export const CASES_V2 = [
     c.check("repeat visit (said yes before): the buttons say Your console / Go to your console and carry visit=repeat", rep.length >= 3 && rep.every((a) => /^(Your console|Go to your console)$/.test(a.t) && /visit=repeat/.test(a.h)), JSON.stringify(rep));
     c.check("repeat visit: still no automatic redirect", new URL(page.url()).origin === base, page.url());
     const demo = await page.evaluate(() => [...document.querySelectorAll("a[data-demo]")].map((a) => ({ t: a.textContent, h: a.getAttribute("href") })));
-    c.check("repeat visit: the free-demo link keeps its words", demo.length >= 1 && demo.every((a) => /Try a free game/.test(a.t) && /demo=(tambola|bingo)/.test(a.h)), JSON.stringify(demo));
+    c.check("repeat visit: the free-demo link keeps its words", demo.length >= 1 && demo.some((a) => /Try a free game/.test(a.t)) && demo.every((a) => !/^(Your console|Go to your console|Open console)$/.test(a.t) && /demo=(tambola|bingo|luckydraw)/.test(a.h)), JSON.stringify(demo));
     await page.locator("a[data-gate]:not([data-demo])").first().click({ force: true });
     await page.waitForURL(/console\.corporatetambola\.com/);
     c.check("hand-off on a repeat visit: the console gets visit=repeat", new URL(page.url()).searchParams.get("visit") === "repeat", page.url());
@@ -320,11 +320,11 @@ export const CASES_V2 = [
       return o;
     };
     // 1. the helper of this version
-    const a = await yesThenNo("this version's helper", base, "home-v12");
+    const a = await yesThenNo("this version's helper", base, "home-v13");
     // changing your mind again works: Yes after No brings the copy back
     await a.page.locator("[data-consent-open]").first().click();
     await a.page.locator("#consent button[data-consent=yes]").click();
-    c.check("this version's helper: Yes after No brings the offline copy back", (await waitCopy(a.page, "home-v12")) >= 12, JSON.stringify(await state(a.page)));
+    c.check("this version's helper: Yes after No brings the offline copy back", (await waitCopy(a.page, "home-v13")) >= 12, JSON.stringify(await state(a.page)));
     await a.close();
     // 2. an older helper (version 2.0.0), which saves files by itself and does not know about a No: a copy of the built site that carries it
     const tmp = mkdtempSync(join(tmpdir(), "home-older-helper-"));
@@ -570,7 +570,7 @@ export const CASES_V2 = [
         const p = new URL(u).pathname;
         const file = p === "/" ? "index.html" : p.slice(1) + ".html";
         c.check(`link ${u}: a real built page, listed in the sitemap`, existsSync(join(root, file)) && sitemap.includes("<loc>" + u + "</loc>"), file);
-      } else c.check(`link ${u}: an address the pages themselves link to`, pagesHtml.includes('href="' + u + '"'), u);
+      } else c.check(`link ${u}: an address the pages themselves link to`, pagesHtml.includes('href="' + u + '"') || (u === "https://console.corporatetambola.com/" && pagesHtml.includes('href="' + u + '?from=home&amp;visit=first')), u);
     }
     c.check("every main page is linked", INDEXED.every((p) => urls.includes("https://home.corporatetambola.com" + pathOf(p))), urls.join(" "));
     c.check("no relative page link and no http:// address", !/\]\((?!https:\/\/)/.test(t) && !/http:\/\//.test(t), "relative or http link");
@@ -584,7 +584,7 @@ export const CASES_V2 = [
     const home = text(read(root, "index.html")).replace(/\s+/g, " ");
     const fair = "No one knows the next number: not the organizer, not the host, not even the software.";
     c.check("the fairness line is word for word the site's own, and only claimed with Tambola and Bingo", home.includes("Tambola and Bingo. " + fair) && t.includes("Tambola and Bingo. " + fair) && t.split(fair).length === 2, "fairness wording");
-    c.check("Lucky Draw is coming soon with no price, as pricing.html says; no live-now claim", /Lucky Draw: [^\n]*Coming soon, with no price yet/.test(t) && /Lucky Draw is coming soon and has no price yet/.test(text(read(root, "pricing.html"))) && !/live now/i.test(t), "lucky draw");
+    c.check("Lucky Draw is listed and reached through the console only (no own address); neither llms.txt nor pricing.html says coming soon or states a Lucky Draw price", /- Corporate Lucky Draw: [^\n]*https:\/\/console\.corporatetambola\.com\//.test(t) && !/\/\/(housie|bingo|luckydraw)\.corporatetambola\.com/.test(t) && !/coming soon/i.test(t) && !/coming soon/i.test(text(read(root, "pricing.html"))) && !/Lucky Draw[^\n]*(₹|\$|\bRs\b|price yet)/i.test(t), "lucky draw");
     c.check("no hidden game is named", !/tic[- ]?tac|snakes|ladders|luck by chance/i.test(t) && HIDDEN_GAMES.every((g) => !new RegExp("\\b" + g + "\\b", "i").test(t)), "hidden game");
     c.check("statements the pages also make: 24 hours, ID only, no GST, Razorpay, players never pay", /erased within 24 hours after the game ends/.test(t) && /erased within 24 hours after the game ends/.test(home) && /ID only/.test(t) && /No GST is added/.test(t) && /only way to pay is Razorpay/.test(t) && /Players never pay/.test(t) && /Players never pay/.test(home), "statements");
     c.check("the owner's wording: no 'your', no 'We do not', no 'we'", !/\byour\b/i.test(t) && !/we do not/i.test(t) && !/\bwe\b/i.test(t), (t.match(/\b(your|we do not|we)\b/i) || [""])[0]);

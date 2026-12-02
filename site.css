@@ -436,7 +436,6 @@ html:not(.js) [data-theme-toggle]{display:none}
 .brand svg{border-radius:12px}
 .foot .gamelist li a{gap:10px}
 .foot .gamelist .mk{width:22px;height:22px}
-.foot .gamelist small{color:var(--muted);font-size:13.5px;font-weight:600}
 .foot .legal-note{font-size:14.5px;color:var(--muted);margin:10px 0 0;max-width:22em}
 .buildline{margin:8px 0 0;font-size:13.5px;color:var(--muted)}
 .buildline a{display:inline;min-height:0;min-width:0;color:var(--muted)}
@@ -444,8 +443,6 @@ html:not(.js) [data-theme-toggle]{display:none}
 .card .go .mk{margin-right:8px}
 .card .go.sub{font-weight:600}
 .card .go.sub:after{display:none}
-.card .soon{margin:0}
-.tag-soon{display:inline-block;font:700 13.5px/1.2 var(--sans);letter-spacing:.04em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:var(--tint);color:var(--ink);border:1.5px solid var(--c)}
 .pricebox{background:var(--paper);border:1px solid var(--line);border-left:8px solid var(--saffron);border-radius:var(--r);padding:22px 24px;box-shadow:var(--shadow);margin:0 0 22px}
 .pricebox h2,.pricebox .h3{margin:0 0 .4em}
 .pricebox p:last-child,.pricebox ul:last-child{margin-bottom:0}
@@ -478,8 +475,6 @@ html:not(.js) [data-theme-toggle]{display:none}
   .btn-row .btn{flex:1 1 100%}
 }
 .mkb-b-s{stroke:var(--mk-b)}
-.six .soon-tile{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 4px 5px;border-radius:999px;color:var(--ink);font-weight:600;font-size:15px;line-height:1.2;background:var(--paper);border:1.5px dashed var(--c)}
-@media (min-width:600px){.six .soon-tile{flex:1 1 auto;flex-direction:column;gap:8px;padding:14px 6px 12px;border-radius:18px;text-align:center;font-weight:650;line-height:1.25;background:var(--g-wash,var(--tint));border:0}}
 
 /* ---- cookie choice (consent.js) and the small text button in the footer ---- */
 .consent{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--paper);color:var(--ink);border-top:3px solid var(--action);box-shadow:0 -8px 24px rgba(0,0,0,.18);padding:14px var(--gutter) calc(14px + env(safe-area-inset-bottom,0px));max-height:70vh;overflow:auto}

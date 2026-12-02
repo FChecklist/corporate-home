@@ -11,12 +11,17 @@ import { HIDDEN_GAMES } from "../tools/visible-games.mjs";
 const HID = new Set(HIDDEN_GAMES), ID_OF = { "Tic Tac Toe": "ttt", "Snakes and Ladders": "snakes", "Luck by Chance": "luck" };
 const gameShown = (name) => !HID.has(ID_OF[name]);
 const OWNER_LINE = "We work closely with HR teams in organizing online events and games.";
-const GAME_URLS = { Tambola: "https://housie.corporatetambola.com/", Bingo: "https://bingo.corporatetambola.com/", "Tic Tac Toe": "https://tictactoe.corporatetambola.com/", "Snakes and Ladders": "https://snakes.corporatetambola.com/", "Luck by Chance": "https://luck.corporatetambola.com/" };
+// 2 Dec 2026 (owner rule): Tambola, Bingo and Lucky Draw are reached ONLY through the console; the other three (hidden for now) keep their own sites
+const CONSOLE_GAME = (g) => `https://console.corporatetambola.com/?from=home&amp;visit=first&amp;demo=${g}`;
+const GAME_URLS = { Tambola: CONSOLE_GAME("tambola"), Bingo: CONSOLE_GAME("bingo"), "Tic Tac Toe": "https://tictactoe.corporatetambola.com/", "Snakes and Ladders": "https://snakes.corporatetambola.com/", "Luck by Chance": "https://luck.corporatetambola.com/", "Lucky Draw": CONSOLE_GAME("luckydraw") };
 const ALLOWED_EXTERNAL = [
-  /^https:\/\/(housie\.)?corporatetambola\.com\/(terms|privacy|subprocessors|dpa|refund-policy|demo)?$/,
-  /^https:\/\/(bingo|tictactoe|snakes|luck)\.corporatetambola\.com\/(privacy|demo)?$/,
+  // the apex and the housie. address may be linked only for legal pages, never at the root: a game's own site is not a way in (owner rule, 2 Dec 2026)
+  /^https:\/\/corporatetambola\.com\/(terms|privacy|subprocessors|dpa|refund-policy|demo)?$/,
+  /^https:\/\/housie\.corporatetambola\.com\/(terms|privacy|subprocessors|dpa|refund-policy|demo)$/,
+  /^https:\/\/(bingo|luckydraw)\.corporatetambola\.com\/(privacy|demo)$/,
+  /^https:\/\/(tictactoe|snakes|luck)\.corporatetambola\.com\/(privacy|demo)?$/,
   // the one sign-in: the console. Only these three query words are allowed, and no word that could carry a secret.
-  /^https:\/\/console\.corporatetambola\.com\/\?from=home&amp;visit=first(&amp;demo=(tambola|bingo))?$/,
+  /^https:\/\/console\.corporatetambola\.com\/\?from=home&amp;visit=first(&amp;demo=(tambola|bingo|luckydraw))?$/,
   /^mailto:hello@corporatetambola\.com(\?subject=Grievance)?$/,
   /^tel:\+919650397480$/,
 ];
@@ -46,25 +51,31 @@ export const CASES_OLD = [
     const r = await fetch(base + "/no-such-page"); c.check("unknown page gives the 404 page with status 404", r.status === 404 && (await r.text()).includes("That page has wandered off"), "status " + r.status);
   } },
 
-  { id: "T02", name: "Outside links go only where they should; every game picture links to its game; Lucky Draw only to the contact page", async run({ root, c }) {
+  { id: "T02", name: "Outside links go only where they should; every game picture links to its game, Lucky Draw included", async run({ root, c }) {
     for (const f of listFiles(root)) {
       const html = read(root, f);
       for (const h of hrefs(html)) if (/^(https?:|mailto:|tel:)/.test(h)) c.check(`${f}: ${h} is on the allowed list`, ALLOWED_EXTERNAL.some((re) => re.test(h)), "not allowed");
       const drawLinks = [...html.matchAll(/<a\b[^>]*>(?:(?!<\/a>)[\s\S])*?<\/a>/g)].map((m) => m[0]).filter((a) => /Lucky Draw|#i-draw/.test(a));
-      c.check(`${f}: Lucky Draw links only to the contact page`, drawLinks.every((a) => /href="\/contact"/.test(a)) && !/luckydraw|lucky\./i.test(html.replace(/Lucky Draw/g, "")), drawLinks.find((a) => !/href="\/contact"/.test(a)) || "lucky draw address");
+      const LD = CONSOLE_GAME("luckydraw");
+      c.check(`${f}: every Lucky Draw link goes to ${LD}, and no other Lucky Draw address appears`, drawLinks.every((a) => a.includes(`href="${LD}"`)) && [...html.matchAll(/https?:\/\/[^"\s<]*lucky[^"\s<]*/gi)].every((m) => m[0] === LD), drawLinks.find((a) => !a.includes(`href="${LD}"`)) || "other lucky draw address");
+      c.check(`${f}: no "Coming soon" anywhere (Lucky Draw is live)`, !/coming soon/i.test(html), "coming soon text");
+      // owner rule, 2 Dec 2026: Bingo, Housie (Tambola) and Lucky Draw are reached ONLY through the console; no link to their own sites except the legal pages
+      const OWN = /^https:\/\/(housie|bingo|luckydraw)\.corporatetambola\.com\/?$/;
+      c.check(`${f}: no link to the own site root of Tambola, Bingo or Lucky Draw (every way in is the console)`, hrefs(html).every((h) => !OWN.test(h)), hrefs(html).find((h) => OWN.test(h)) || "");
     }
     for (const f of ["index.html", "games.html"]) {
       const html = read(root, f);
       for (const [n, u] of Object.entries(GAME_URLS)) c.check(`${f}: ${n} ${gameShown(n) ? "links to" : "is hidden: no link to"} ${u}`, html.includes(`href="${u}"`) === gameShown(n), gameShown(n) ? "missing" : "hidden game still linked");
+      const LD2 = CONSOLE_GAME("luckydraw");
       const draw = html.match(/<article class="(?:card|row) g-draw">[\s\S]*?<\/article>/);
-      c.check(`${f}: the Lucky Draw card says Coming soon and links only to the contact page`, !!draw && /Coming soon/.test(draw[0]) && !/Live now|class="tag"/i.test(draw[0]) && [...draw[0].matchAll(/href="([^"#][^"]*)"/g)].every((m) => m[1] === "/contact"), draw ? draw[0].slice(0, 120) : "no card");
+      c.check(`${f}: the Lucky Draw card is a plain game card, linking only to the live Lucky Draw address (no "Coming soon", no "Ask us")`, !!draw && !/soon|Ask us|class="tag/i.test(draw[0]) && [...draw[0].matchAll(/href="([^"#][^"]*)"/g)].length >= 2 && [...draw[0].matchAll(/href="([^"#][^"]*)"/g)].every((m) => m[1] === LD2), draw ? draw[0].slice(0, 120) : "no card");
       c.check(`${f}: the Lucky Draw card carries no date`, !!draw && !/\d/.test(text(draw[0]).replace("Lucky Draw", "")), "digits in card");
       // every game picture is inside a link to that game's own address
       const pics = [...html.matchAll(/<a\b([^>]*)>(?:(?!<\/a>)[\s\S])*?<use href="#i-(\w+)"/g)];
-      const want = { tambola: "https://housie.corporatetambola.com/", bingo: "https://bingo.corporatetambola.com/", ttt: "https://tictactoe.corporatetambola.com/", snakes: "https://snakes.corporatetambola.com/", luck: "https://luck.corporatetambola.com/", draw: "/contact" };
+      const want = { tambola: CONSOLE_GAME("tambola"), bingo: CONSOLE_GAME("bingo"), ttt: "https://tictactoe.corporatetambola.com/", snakes: "https://snakes.corporatetambola.com/", luck: "https://luck.corporatetambola.com/", draw: CONSOLE_GAME("luckydraw") };
       const used = (html.match(/<use href="#i-\w+"/g) || []).length;
-      const drawPics = (html.match(/<use href="#i-draw"/g) || []).length; // Lucky Draw is coming soon: its picture is not a link (the card has a link to the contact page)
-      c.check(`${f}: every game picture except Lucky Draw is a link (${pics.length} of ${used - drawPics})`, used > 0 && pics.length === used - drawPics, `${pics.length} of ${used - drawPics}`);
+      const drawPics = 0; // Lucky Draw is live: its picture is a link like every other game picture
+      c.check(`${f}: every game picture is a link (${pics.length} of ${used - drawPics})`, used > 0 && pics.length === used - drawPics, `${pics.length} of ${used - drawPics}`);
       for (const m of pics) c.check(`${f}: the ${m[2]} picture links to ${want[m[2]]}`, (m[1].match(/href="([^"]*)"/) || [])[1] === want[m[2]], m[1]);
     }
     // one sign-in, in one place (owner rule, 20 Nov 2026): every Sign in / Start / demo link goes to console.corporatetambola.com; see T17 for the full gate checks
@@ -73,8 +84,10 @@ export const CASES_OLD = [
     // the shared bar carries its own addresses: only the home site, the five game sites and the contact page; never the old hub, never the console
     const bar = readFileSync(join(root, "gamesbar.js"), "utf8");
     const barUrls = [...bar.matchAll(/"(https:\/\/[^"]+)"/g)].map((m) => m[1]);
-    c.check("gamesbar.js: at least 7 addresses, all on the allowed list", barUrls.length >= 7 - HID.size && barUrls.every((u) => /^https:\/\/(home|housie|bingo|tictactoe|snakes|luck)\.corporatetambola\.com\/(contact)?$/.test(u)), barUrls.filter((u) => !/^https:\/\/(home|housie|bingo|tictactoe|snakes|luck)\.corporatetambola\.com\/(contact)?$/.test(u)).join(" "));
-    c.check("gamesbar.js: first item is the home site, never the old hub or the console", bar.includes('var HOME = "https://home.corporatetambola.com/"') && !/games\.corporatetambola\.com|console\.corporatetambola\.com/.test(bar), "wrong home");
+    const BAR_OK = (u) => /^https:\/\/(home|tictactoe|snakes|luck)\.corporatetambola\.com\/(contact)?$/.test(u) || /^https:\/\/console\.corporatetambola\.com\/\?from=home&visit=first&demo=(tambola|bingo|luckydraw)$/.test(u);
+    c.check("gamesbar.js: at least 7 addresses, all on the allowed list", barUrls.length >= 7 - HID.size && barUrls.every(BAR_OK), barUrls.filter((u) => !BAR_OK(u)).join(" "));
+    c.check("gamesbar.js: Tambola, Bingo and Lucky Draw go to the console only (owner rule, 2 Dec 2026), never to their own sites", ["tambola", "bingo", "luckydraw"].every((g) => bar.includes('url: "https://console.corporatetambola.com/?from=home&visit=first&demo=' + g + '"')) && !/\/\/(housie|bingo|luckydraw)\.corporatetambola\.com/.test(bar), "own-site address in the bar");
+    c.check("gamesbar.js: first item is the home site, never the old hub", bar.includes('var HOME = "https://home.corporatetambola.com/"') && !/games\.corporatetambola\.com/.test(bar), "wrong home");
   } },
 
   { id: "T03", name: "No errors in the console, no failed or missing files (all pages, light and dark, phone and laptop)", async run({ base, browser, c }) {
