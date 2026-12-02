@@ -11,8 +11,8 @@ import { PAGES, pageUrl, openPage, listFiles, read, startServer, LAYOUT_PROBE, M
 
 const text = (html) => html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ").replace(/&middot;/g, "·").replace(/&rarr;/g, "→").replace(/&rsquo;/g, "\u2019").replace(/&ldquo;|&rdquo;/g, '"').replace(/&#8377;/g, "\u20B9").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/&copy;/g, "©").replace(/\s+/g, " ").trim();
 const CONSOLE = "https://console.corporatetambola.com/";
-const PACKS = [[100, 2399, 34], [250, 3499, 51], [500, 4699, 67], [750, 5899, 84], [1000, 7099, 101], [2500, 11799, 169], [5000, 17699, 253], [10000, 29499, 421]];
-const INDEXED = ["index", "games", "how-it-works", "for-hr", "pricing", "privacy", "contact", "changes"];
+const CUPS = [[100, 2872], [500, 4872], [1000, 7882]]; // the owner's three cups of 23 Nov 2026 (BOSS-PROMPT section 12): participants, rupees
+const INDEXED = ["index", "games", "how-it-works", "for-hr", "pricing", "privacy", "terms", "contact", "changes"];
 const pathOf = (p) => (p === "index" ? "/" : "/" + p);
 const stubConsoleRoute = (/** @type {any} */ ctx) => ctx.route(/^https:\/\/console\.corporatetambola\.com\//, (/** @type {any} */ r) => r.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>console</title><p>console</p>" }));
 const stubConsole = (ctx) => ctx.route(/^https:\/\/console\.corporatetambola\.com\//, (r) => r.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>console</title><p>console</p>" }));
@@ -97,7 +97,7 @@ export const CASES_V2 = [
     for (const f of listFiles(root)) {
       const html = read(root, f);
       const all = [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].map((m) => ({ attrs: m[1], href: (m[1].match(/href="([^"]*)"/) || [])[1] || "", label: text(m[2]) }));
-      const gate = all.filter((a) => /^(sign in|sign in or start|try a free game|try it|your console|go to your console)/i.test(a.label) || /\bdata-gate\b/.test(a.attrs));
+      const gate = all.filter((a) => /^(sign in|sign in or start|free up to 10 people|try it|your console|go to your console)/i.test(a.label) || /\bdata-gate\b/.test(a.attrs));
       c.check(`${f}: has at least one console link`, f === "offline.html" || f === "404.html" || gate.length >= 1, "none");
       for (const a of gate) {
         const u = a.href.replace(/&amp;/g, "&");
@@ -130,7 +130,7 @@ export const CASES_V2 = [
     c.check("repeat visit (said yes before): the buttons say Your console / Go to your console and carry visit=repeat", rep.length >= 3 && rep.every((a) => /^(Your console|Go to your console)$/.test(a.t) && /visit=repeat/.test(a.h)), JSON.stringify(rep));
     c.check("repeat visit: still no automatic redirect", new URL(page.url()).origin === base, page.url());
     const demo = await page.evaluate(() => [...document.querySelectorAll("a[data-demo]")].map((a) => ({ t: a.textContent, h: a.getAttribute("href") })));
-    c.check("repeat visit: the free-demo link keeps its words", demo.length >= 1 && demo.some((a) => /Try a free game/.test(a.t)) && demo.every((a) => !/^(Your console|Go to your console|Open console)$/.test(a.t) && /demo=(tambola|bingo|luckydraw)/.test(a.h)), JSON.stringify(demo));
+    c.check("repeat visit: the free-demo link keeps its words", demo.length >= 1 && demo.some((a) => /Free up to 10 people/.test(a.t)) && demo.every((a) => !/^(Your console|Go to your console|Open console)$/.test(a.t) && /demo=(tambola|bingo|luckydraw)/.test(a.h)), JSON.stringify(demo));
     await page.locator("a[data-gate]:not([data-demo])").first().click({ force: true });
     await page.waitForURL(/console\.corporatetambola\.com/);
     c.check("hand-off on a repeat visit: the console gets visit=repeat", new URL(page.url()).searchParams.get("visit") === "repeat", page.url());
@@ -203,16 +203,16 @@ export const CASES_V2 = [
     c.check("fonts are preloaded on the front page", /rel="preload" href="\/fonts\/Inter-normal-400\.woff2"/.test(read(root, "index.html")), "no preload");
   } },
 
-  { id: "T19", name: "Pricing: the eight real packs, rupees and dollars, no GST, paid only through IT Services by Rajat Agarwal and Razorpay, structured data agrees with the table", async run({ root, c }) {
+  { id: "T19", name: "Pricing: the owner's three cups in rupees, no GST, paid only through IT Services by Rajat Agarwal and Razorpay, structured data agrees with the table", async run({ root, c }) {
     const html = read(root, "pricing.html");
     const table = (html.match(/<table class="tw" id="packs-table"[\s\S]*?<\/table>/) || [""])[0];
-    const rows = [...table.matchAll(/<tr><th scope="row">[\s\S]*?<\/th><td>[\s\S]*?<\/td><td>[\s\S]*?<\/td><\/tr>/g)].map((m) => text(m[0]).match(/^Credits ([\d,]+) credits Price in rupees \u20B9([\d,]+) Price in US dollars \$([\d,]+)$/));
-    c.check("the table has exactly 8 packs", rows.length === 8 && rows.every(Boolean), rows.length);
-    const seen = rows.filter(Boolean).map((r) => [Number(r[1].replace(/,/g, "")), Number(r[2].replace(/,/g, "")), Number(r[3].replace(/,/g, ""))]);
-    c.check("the 8 packs are exactly the owner's: 100/2399/34, 250/3499/51, 500/4699/67, 750/5899/84, 1000/7099/101, 2500/11799/169, 5000/17699/253, 10000/29499/421", JSON.stringify(seen) === JSON.stringify(PACKS), JSON.stringify(seen));
-    for (let i = 1; i < seen.length; i++) c.check(`bigger pack costs less per credit: ${seen[i][0]} credits`, seen[i][1] / seen[i][0] < seen[i - 1][1] / seen[i - 1][0] && seen[i][2] / seen[i][0] < seen[i - 1][2] / seen[i - 1][0], "not cheaper");
+    const rows = [...table.matchAll(/<tr><th scope="row">[\s\S]*?<\/th><td>[\s\S]*?<\/td><td>[\s\S]*?<\/td><\/tr>/g)].map((m) => text(m[0]).match(/^Size (Small|Medium|Large)(?: \(Most chosen\))? Participants Up to ([\d,]+) Price in rupees \u20B9([\d,]+)$/));
+    c.check("the table has exactly 3 cups: Small, Medium, Large", rows.length === 3 && rows.every(Boolean) && rows.map((r) => r && r[1]).join() === "Small,Medium,Large", rows.length);
+    const seen = rows.filter(Boolean).map((r) => [Number(r[2].replace(/,/g, "")), Number(r[3].replace(/,/g, ""))]);
+    c.check("the 3 cups are exactly the owner's: up to 100 for 2,872, up to 500 for 4,872, up to 1,000 for 7,882", JSON.stringify(seen) === JSON.stringify(CUPS), JSON.stringify(seen));
+    c.check("Medium is the one marked Most chosen, and only Medium", /Medium \(Most chosen\)/.test(text(html)) && (text(html).match(/Most chosen/g) || []).length === 1, "badge");
     const t = text(html);
-    c.check("rupees use the rupee sign and dollars the dollar sign", /\u20B92,399/.test(t) && /\$34\b/.test(t), "signs");
+    c.check("rupees use the rupee sign, no Rs, and no old pack price or credit pack is left", /\u20B92,872/.test(t) && !/\bRs\b/.test(t) && !/2,399|3,499|4,699|5,899|7,099|11,799|17,699|29,499|\bcredits?\b|festive/i.test(t), "signs");
     c.check("no GST is added (said in words)", /no GST is added/i.test(t) && /GST is not charged/.test(t), "missing");
     c.check("the only payee is IT Services by Rajat Agarwal and the only way to pay is Razorpay", /The only payee is IT Services by Rajat Agarwal\. The only way to pay is Razorpay\./.test(t), "missing");
     c.check("the game only starts when you pay, and you pay inside the console", /The game only starts when you pay/.test(t) && /You pay inside your console/.test(t), "missing");
@@ -224,8 +224,8 @@ export const CASES_V2 = [
     c.check("the footer names the payee and Razorpay on every page", listFiles(root).filter((f) => !["404.html", "offline.html"].includes(f)).every((f) => /Payments are collected by IT Services by Rajat Agarwal, through Razorpay\./.test(text(read(root, f)))), "missing somewhere");
     // structured data = the table
     const ld = JSON.parse((html.match(/<script type="application\/ld\+json">(\{[\s\S]*?"OfferCatalog"[\s\S]*?\})<\/script>/) || [, "{}"])[1]);
-    const offers = (ld.itemListElement || []).map((o) => [Number((o.name.match(/[\d,]+/) || ["0"])[0].replace(/,/g, "")), ...["INR", "USD"].map((cur) => Number((o.priceSpecification.find((s) => s.priceCurrency === cur) || {}).price))]);
-    c.check("structured data (OfferCatalog) lists the same 8 packs and prices as the table", JSON.stringify(offers) === JSON.stringify(PACKS), JSON.stringify(offers));
+    const offers = (ld.itemListElement || []).map((o) => [Number((o.name.match(/up to ([\d,]+)/) || [, "0"])[1].replace(/,/g, "")), Number((o.priceSpecification.find((s) => s.priceCurrency === "INR") || {}).price)]);
+    c.check("structured data (OfferCatalog) lists the same 3 cups and prices as the table", JSON.stringify(offers) === JSON.stringify(CUPS), JSON.stringify(offers));
     c.check("structured data says the seller is IT Services by Rajat Agarwal and the price has no GST", (ld.itemListElement || []).every((o) => o.seller && o.seller.name === "IT Services by Rajat Agarwal" && o.priceSpecification.every((s) => s.valueAddedTaxIncluded === false)), "seller or tax");
   } },
 
@@ -233,9 +233,9 @@ export const CASES_V2 = [
     const T = (f) => text(read(root, f));
     const home = T("index.html"), priv = T("privacy.html"), how = T("how-it-works.html"), hr = T("for-hr.html"), pricing = T("pricing.html");
     const FAIR = "No one knows the next number: not the organizer, not the host, not even the software.";
-    c.check("fairness line, word for word, on the home page, and only for the number games (Tambola and Bingo)", home.includes("Tambola and Bingo. " + FAIR), "missing or not scoped");
+    c.check("fairness line, word for word, on the home page, and only for the number games (Tambola and Bingo)", home.includes("Housie (Tambola) and Bingo. " + FAIR), "missing or not scoped");
     for (const f of listFiles(root).filter((x) => x !== "index.html")) c.check(`${f}: the fairness line is not claimed here (it is true only for the number games, and is said once on the home page)`, !text(read(root, f)).includes("No one knows the next number"), "claimed");
-    c.check("24-hour deletion with IDs on the home page, how it works and privacy", /erased within 24 hours after the game ends/.test(home) && /invited IDs|IDs/.test(home) && /erased within 24 hours after the game ends/.test(how) && /invited IDs/.test(how) && /IDs you invited/.test(priv) && /erased within 24 hours after the game ends/.test(priv), "missing");
+    c.check("24-hour deletion with IDs on the home page, how it works and privacy", /auto-deleted within 24 hours after the game ends/.test(home) && /invited IDs|IDs/.test(home) && /auto-deleted within 24 hours after the game ends/.test(how) && /invited IDs/.test(how) && /IDs you invited/.test(priv) && /auto-deleted within 24 hours after the game ends/.test(priv), "missing");
     c.check("privacy line: designed to follow US privacy laws, EU GDPR and India\u2019s DPDP (home and privacy)", /Designed to follow US privacy laws, EU GDPR and India\u2019s DPDP\./.test(home), "missing");
     for (const [f, t] of [["index.html", home], ["how-it-works.html", how], ["for-hr.html", hr], ["pricing.html", pricing]]) c.check(`${f}: you (the company) give the prizes directly to the winners (owner's line)`, /You \(the company\) give the prizes directly to the winners/.test(t), "missing");
     c.check("billing: the one sentence, word for word, on privacy and pricing", priv.includes("We keep billing data for audit and tax reasons.") && pricing.includes("We keep billing data for audit and tax reasons."), "missing");
@@ -245,7 +245,7 @@ export const CASES_V2 = [
     for (const f of listFiles(root)) {
       const t = T(f);
       for (const [re, what] of /** @type {[RegExp, string][]} */ ([[/100% secure|most secure|bank-grade|military/i, "an unproven security claim"], [/played by (major|leading|top)/i, "played by major companies"], [/never hold or pay prize money|never hold or pay prizes/i, "the old prize sentence"], [/\bforever\b/i, "the word forever"], [/tick two boxes|tick a box/i, "tick boxes before joining"], [/PDF of all details/i, "PDF by e-mail claim"], [/Moneypenny|moneypenny/i, "the backend's name"], [/\bAnyone with the link\b/i, "'Anyone with the link' audience"], [/365 days/i, "a 365-day line about players"]]))
-        c.check(`${f}: no ${what}`, !re.test(t) || (what === "a 365-day line about players" && f === "privacy.html"), (t.match(re) || [""])[0]);
+        c.check(`${f}: no ${what}`, !re.test(t) || (what === "a 365-day line about players" && (f === "privacy.html" || f === "terms.html")), (t.match(re) || [""])[0]);
     }
     c.check("privacy: the 365-day lines are only about the winners record by number, organizer settings and the fairness log", !/prize contact|Contact details a winner/i.test(priv), "winner contact details row is back");
     // simple English: short sentences and no jargon on the pages people read
@@ -320,11 +320,11 @@ export const CASES_V2 = [
       return o;
     };
     // 1. the helper of this version
-    const a = await yesThenNo("this version's helper", base, "home-v13");
+    const a = await yesThenNo("this version's helper", base, "home-v14");
     // changing your mind again works: Yes after No brings the copy back
     await a.page.locator("[data-consent-open]").first().click();
     await a.page.locator("#consent button[data-consent=yes]").click();
-    c.check("this version's helper: Yes after No brings the offline copy back", (await waitCopy(a.page, "home-v13")) >= 12, JSON.stringify(await state(a.page)));
+    c.check("this version's helper: Yes after No brings the offline copy back", (await waitCopy(a.page, "home-v14")) >= 12, JSON.stringify(await state(a.page)));
     await a.close();
     // 2. an older helper (version 2.0.0), which saves files by itself and does not know about a No: a copy of the built site that carries it
     const tmp = mkdtempSync(join(tmpdir(), "home-older-helper-"));
@@ -442,7 +442,7 @@ export const CASES_V2 = [
     c.check("signed in: every Sign in button now says Open console and still goes to the console", li.length >= 3 && li.every((a) => a.t === "Open console" && /^https:\/\/console\.corporatetambola\.com\/\?/.test(String(a.h)) && /visit=repeat/.test(String(a.h))), JSON.stringify(li));
     c.check("signed in: the spoken name starts with the visible words and says Signed in", li.every((a) => a.al === "Signed in. Open console"), JSON.stringify(li));
     c.check("signed in: the front page says Signed in", (await inn.page.evaluate(noteText)) === "Signed in", String(await inn.page.evaluate(noteText)));
-    c.check("signed in: the free-game link keeps its own words", (await inn.page.locator("a[data-demo]").first().textContent()) === "Try a free game with 10 people", "demo link changed");
+    c.check("signed in: the free-game link keeps its own words", (await inn.page.locator("a[data-demo]").first().textContent()) === "Free up to 10 people", "demo link changed");
     const s0 = inn.me.seen[0] || { method: "", headers: {}, url: "" };
     c.check("the request: one GET, no preflight, no query, carries the console cookie, Origin is this page, nothing else attached", inn.me.seen.length === 1 && s0.method === "GET" && s0.url === ME_URL && /console_session=opaque-test-value/.test(String(s0.headers["cookie"])) && s0.headers["origin"] === base && !s0.headers["authorization"] && !s0.headers["x-requested-with"], JSON.stringify(s0));
     const dump = await inn.page.evaluate(() => JSON.stringify({ ls: { ...localStorage }, ss: { ...sessionStorage }, ck: document.cookie, html: document.documentElement.outerHTML }));
@@ -574,22 +574,61 @@ export const CASES_V2 = [
     }
     c.check("every main page is linked", INDEXED.every((p) => urls.includes("https://home.corporatetambola.com" + pathOf(p))), urls.join(" "));
     c.check("no relative page link and no http:// address", !/\]\((?!https:\/\/)/.test(t) && !/http:\/\//.test(t), "relative or http link");
-    // prices: the same eight packs, in both currencies, as pricing.html shows them (read from the page, not typed here)
-    const rows = [...read(root, "pricing.html").matchAll(/<tr>[\s\S]*?<\/tr>/g)].map((m) => m[0].replace(/<[^>]+>/g, " ").replace(/&#8377;/g, "₹").replace(/\s+/g, " ").trim().match(/([\d,]+) credits\D*₹([\d,]+)\D*\$([\d,]+)/)).filter(Boolean).map((m) => [m[1], m[2], m[3]].join("|"));
-    const mine = [...t.matchAll(/^- ([\d,]+) credits: ₹([\d,]+) or \$([\d,]+)$/gm)].map((m) => [m[1], m[2], m[3]].join("|"));
-    c.check("pricing.html has the eight packs", rows.length === 8 && rows.length === PACKS.length, String(rows.length));
-    c.check("llms.txt lists exactly the packs and prices of pricing.html, same order", mine.length === rows.length && mine.every((r, i) => r === rows[i]), mine.join(" ") + " vs " + rows.join(" "));
-    c.check("every rupee or dollar amount in llms.txt is a pack price", [...t.matchAll(/[₹$]([\d,]+)/g)].every((m) => rows.some((r) => r.split("|").includes(m[1]))), "an amount that is no pack price");
+    // prices: the same three cups, in rupees, as pricing.html shows them (read from the page, not typed here)
+    const rows = [...read(root, "pricing.html").matchAll(/<tr>[\s\S]*?<\/tr>/g)].map((m) => m[0].replace(/<[^>]+>/g, " ").replace(/&#8377;/g, "₹").replace(/\s+/g, " ").trim().match(/Up to ([\d,]+)\D*₹([\d,]+)/)).filter(Boolean).map((m) => [m[1], m[2]].join("|"));
+    const mine = [...t.matchAll(/^- (?:Small|Medium|Large), up to ([\d,]+) participants(?: \(most chosen\))?: ₹([\d,]+)$/gm)].map((m) => [m[1], m[2]].join("|"));
+    c.check("pricing.html has the three cups", rows.length === 3 && rows.length === CUPS.length, String(rows.length));
+    c.check("llms.txt lists exactly the cups and prices of pricing.html, same order", mine.length === rows.length && mine.every((r, i) => r === rows[i]), mine.join(" ") + " vs " + rows.join(" "));
+    c.check("every rupee or dollar amount in llms.txt is a cup price", [...t.matchAll(/[₹$]([\d,]+)/g)].every((m) => rows.some((r) => r.split("|").includes(m[1]))), "an amount that is no cup price");
     // words the pages say
     const home = text(read(root, "index.html")).replace(/\s+/g, " ");
     const fair = "No one knows the next number: not the organizer, not the host, not even the software.";
-    c.check("the fairness line is word for word the site's own, and only claimed with Tambola and Bingo", home.includes("Tambola and Bingo. " + fair) && t.includes("Tambola and Bingo. " + fair) && t.split(fair).length === 2, "fairness wording");
+    c.check("the fairness line is word for word the site's own, and only claimed with Tambola and Bingo", home.includes("Housie (Tambola) and Bingo. " + fair) && t.includes("Housie (Tambola) and Bingo. " + fair) && t.split(fair).length === 2, "fairness wording");
     c.check("Lucky Draw is listed and reached through the console only (no own address); neither llms.txt nor pricing.html says coming soon or states a Lucky Draw price", /- Corporate Lucky Draw: [^\n]*https:\/\/console\.corporatetambola\.com\//.test(t) && !/\/\/(housie|bingo|luckydraw)\.corporatetambola\.com/.test(t) && !/coming soon/i.test(t) && !/coming soon/i.test(text(read(root, "pricing.html"))) && !/Lucky Draw[^\n]*(₹|\$|\bRs\b|price yet)/i.test(t), "lucky draw");
     c.check("no hidden game is named", !/tic[- ]?tac|snakes|ladders|luck by chance/i.test(t) && HIDDEN_GAMES.every((g) => !new RegExp("\\b" + g + "\\b", "i").test(t)), "hidden game");
-    c.check("statements the pages also make: 24 hours, ID only, no GST, Razorpay, players never pay", /erased within 24 hours after the game ends/.test(t) && /erased within 24 hours after the game ends/.test(home) && /ID only/.test(t) && /No GST is added/.test(t) && /only way to pay is Razorpay/.test(t) && /Players never pay/.test(t) && /Players never pay/.test(home), "statements");
+    c.check("statements the pages also make: 24 hours, ID only, no GST, Razorpay, players never pay", /auto-deleted within 24 hours after the game ends/.test(t) && /auto-deleted within 24 hours after the game ends/.test(home) && /ID only/.test(t) && /No GST is added/.test(t) && /only way to pay is Razorpay/.test(t) && /Players never pay/.test(t) && /Players never pay/.test(home), "statements");
     c.check("the owner's wording: no 'your', no 'We do not', no 'we'", !/\byour\b/i.test(t) && !/we do not/i.test(t) && !/\bwe\b/i.test(t), (t.match(/\b(your|we do not|we)\b/i) || [""])[0]);
     // nothing unpublished: every e-mail and phone number is one the pages already publish
     const mails = /** @type {string[]} */ (t.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g) || []), phones = /** @type {string[]} */ (t.match(/\(\+\d+\) [\d ]+\d/g) || []);
     c.check("only the published e-mail and phone number; no path, no secret", mails.length > 0 && mails.every((m) => pagesHtml.includes(m)) && phones.every((p) => pagesHtml.includes(p)) && !/[A-Za-z]:\\|\/Users\/|sk_|api[_-]?key|token/i.test(t), mails.concat(phones).join(" "));
+  } },
+
+  { id: "T26", name: "Wording rules of 2 Dec 2026 (G-1 terms page, G-2 name, G-3 free wording, G-4 no size boast, G-7 no address or age line, G-8 no we/erased/Rs, G-10 three sizes)", async run({ root, c }) {
+    const files = listFiles(root);
+    const attrs = (/** @type {string} */ h) => [...h.matchAll(/\b(?:content|aria-label|alt|title)="([^"]*)"/g)].map((m) => m[1]).join(" . ");
+    const shown = (/** @type {string} */ h) => text(h) + " . " + text(attrs(h));
+    const APPROVED = "We keep billing data for audit and tax reasons."; // one of the three sentences the owner approved (BOSS ruling X1)
+    const llms = read(root, "llms.txt"), ver = read(root, "version.json"), bar = read(root, "gamesbar.js"), manifest = read(root, "site.webmanifest");
+    const sources = [...files.map((f) => [f, shown(read(root, f))]), ["llms.txt", llms], ["version.json", ver], ["gamesbar.js", bar], ["site.webmanifest", manifest]];
+    const everyWhere = (/** @type {RegExp} */ re, /** @type {string} */ label, /** @type {(t: string) => string} */ prep = (t) => t) => { for (const [f, t] of sources) { const p = prep(t); c.check(`${label}: ${f}`, !re.test(p), (p.match(re) || [""])[0]); } };
+
+    // G-1: the Terms page exists, has the six anchors the games' consent line and Bingo's legal links use, and every footer opens it
+    c.check("G-1: terms.html exists and the sitemap lists /terms", existsSync(join(root, "terms.html")) && read(root, "sitemap.xml").includes("<loc>https://home.corporatetambola.com/terms</loc>"), "missing");
+    const terms = existsSync(join(root, "terms.html")) ? read(root, "terms.html") : "";
+    for (const id of ["terms", "privacy", "payments", "processors", "game-rules", "acceptable-use"]) c.check(`G-1: /terms has the anchor #${id}`, new RegExp(`\\bid="${id}"`).test(terms), "no such id");
+    c.check("G-1: every page's footer Terms link opens /terms on this site", files.every((f) => /<a href="\/terms">Terms<\/a>/.test(read(root, f))), files.filter((f) => !/<a href="\/terms">Terms<\/a>/.test(read(root, f))).join(" "));
+    // G-2: one name
+    everyWhere(/Corporate Tambola|also called Housie/, "G-2: no old name 'Corporate Tambola' or 'also called Housie'");
+    c.check("G-2: the front page card, the games page card, llms.txt and the games bar say Housie (Tambola)", /aria-label="Corporate Housie \(Tambola\)"/.test(read(root, "index.html")) && /<i>Corporate<\/i> Housie \(Tambola\)/.test(read(root, "games.html")) && llms.includes("Corporate Housie (Tambola)") && /name: "Housie \(Tambola\)"/.test(bar), "name");
+    // G-3: the free offer in one wording
+    everyWhere(/Try a free (game|draw)|free demo|demo game|demo for 10|Try the demo|Try it first|try it free with|up to 20|Rs 0/i, "G-3: none of the old free-offer wordings");
+    for (const f of ["index.html", "games.html", "pricing.html"]) c.check(`G-3: ${f} says "Free up to 10 people"`, shown(read(root, f)).includes("Free up to 10 people"), "missing");
+    c.check("G-3: llms.txt says Free up to 10 people", llms.includes("Free up to 10 people"), "missing");
+    // G-4: no size boast
+    everyWhere(/100,000|100000/, "G-4: no '100,000 people' size boast");
+    // G-7: no street address, no age line
+    everyWhere(/Shipra|Indirapuram|Ghaziabad|201014|Uttar Pradesh|B-1105|streetAddress|postalCode/i, "G-7: no street, city, state or PIN");
+    for (const f of files) c.check(`G-7: ${f} keeps the country only and no age line`, !/Shipra|Indirapuram|Ghaziabad|201014|Uttar Pradesh|B-1105|streetAddress|postalCode/.test(read(root, f)) && !/\b18 or older\b|\b18\+|18 years/i.test(shown(read(root, f))), "address or age line");
+    // G-8: no we / our / us (except the billing sentence), no erase, no Rs
+    everyWhere(/\b(we|We|WE|our|Our|ours|us|Us)\b/, "G-8: no we, our or us (the billing sentence excepted)", (t) => t.split(APPROVED).join(" "));
+    everyWhere(/\berase[ds]?\b|\berasing\b/i, "G-8: never erase or erased (auto-deleted or deleted)");
+    everyWhere(/\bRs\b\.? ?\d?|\bRs\./, "G-8: money uses the rupee sign, never Rs");
+    everyWhere(/\bseats?\b/i, "G-8: participants, never seats");
+    for (const f of files) c.check(`G-8: ${f} says Contact the team, not Talk to us`, !/Talk to us|Write to us/.test(read(root, f)), "old button");
+    // G-10: the three sizes, the old eight packs gone, no festive banner
+    const price = text(read(root, "pricing.html"));
+    c.check("G-10: pricing shows Small 2,872, Medium 4,872 (Most chosen), Large 7,882, in that order", /Small[\s\S]*?\u20B92,872[\s\S]*?Medium \(Most chosen\)[\s\S]*?\u20B94,872[\s\S]*?Large[\s\S]*?\u20B97,882/.test(price), price.slice(0, 80));
+    c.check("G-10: llms.txt shows the same three prices", /Small, up to 100 participants: \u20B92,872\r?\n- Medium, up to 500 participants \(most chosen\): \u20B94,872\r?\n- Large, up to 1,000 participants: \u20B97,882/.test(llms), "llms");
+    everyWhere(/2,399|3,499|4,699|5,899|7,099|11,799|17,699|29,499|\b(2399|3499|4699|5899|7099|11799|17699|29499)\b|credit packs?|Festive offer|50% off/i, "G-10: no old eight-pack price, credit pack or festive banner");
   } },
 ];

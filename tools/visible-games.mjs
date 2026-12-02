@@ -19,7 +19,7 @@ export const GAMES = {
 
 /** wording that names the games or counts them. [from, to]: applied only while a game is hidden; the build fails if a "from" is no longer in the pages (so the copy can never drift). */
 export const TEXT_SWAPS = [
-  ["Six games for company events: Tambola, Bingo, Tic Tac Toe, Snakes and Ladders, Luck by Chance and Lucky Draw.", "Three games for company events: Tambola, Bingo and Lucky Draw."],
+  ["Six games for company events: Housie (Tambola), Bingo, Tic Tac Toe, Snakes and Ladders, Luck by Chance and Lucky Draw.", "Three games for company events: Housie (Tambola), Bingo and Lucky Draw."],
   ["<h1>Six games for your people.</h1>", "<h1>Three games for your people.</h1>"],
   ["<h2>Six games your people already know.</h2>", "<h2>Three games your people already know.</h2>"],
 ];

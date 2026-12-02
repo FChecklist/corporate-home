@@ -4,17 +4,17 @@
 
 ## Who it is for
 
-- HR teams and managers who plan online events and games for company employees and their extended families.
+- HR teams and managers who plan online events and games for corporate teams: employees, their families, customers and vendors.
 - Good for annual days, town halls, festive days, welcome days for new joiners, team events and recognition evenings.
 - The organizer decides which game to play, the day, the time, how many people, who joins and which prizes are given. People are invited by ID only. Adult family members can come if the organizer allows it.
 
 ## The games shown
 
-- Corporate Tambola: the classic number game, also called Housie. Every player gets a ticket on their phone, and the software finds every winner. Numbers 1 to 90 come from a public random source, so nobody can choose them. A free demo game for 10 people. Reached through the console: https://console.corporatetambola.com/
-- Corporate Bingo: numbers are called out loud. Every player gets a card on their phone, and the software finds every winner. Classic 75-number bingo on a 5 by 5 card. The organizer chooses the winning patterns: Line, Four Corners, X, Frame or Blackout. A free demo game for 10 people. Reached through the console: https://console.corporatetambola.com/
+- Corporate Housie (Tambola): the classic number game. Every player gets a ticket on their phone, and the software finds every winner. Numbers 1 to 90 come from a public random source, so nobody can choose them. Free up to 10 people. Reached through the console: https://console.corporatetambola.com/
+- Corporate Bingo: numbers are called out loud. Every player gets a card on their phone, and the software finds every winner. Classic 75-number bingo on a 5 by 5 card. The organizer chooses the winning patterns: Line, Four Corners, X, Frame or Blackout. Free up to 10 people. Reached through the console: https://console.corporatetambola.com/
 - Corporate Lucky Draw: a live draw that picks the winners in front of everyone. Reached through the console: https://console.corporatetambola.com/
 
-All games are reached only through the console at https://console.corporatetambola.com/ . Right now, the console lets an organizer build a game and try it free with up to 10 people. Paying for bigger games in the console is not open yet.
+All games are reached only through the console at https://console.corporatetambola.com/ . Right now, the console lets an organizer build a game. Free up to 10 people. Paying for bigger games in the console is not open yet.
 
 ## How it works
 
@@ -23,28 +23,23 @@ All games are reached only through the console at https://console.corporatetambo
 - Play together. Players open the link on their own phone. No app to install. Each ticket is unique. The software finds every winner.
 - After the game, the organizer gets a report by e-mail a few minutes after the game ends.
 - The game starts only when it is paid for. Payment is made inside the console, once for each game. There is no subscription and nothing to download.
-- Players never pay or stake money. The company gives the prizes directly to the winners. The service provides the software only.
+- Players never pay or stake money. The company gives the prizes directly to the winners. The software only runs the game.
 
 ## Pricing
 
-Credits are bought in packs, and bigger packs cost less for each credit. Each price is shown in rupees and in US dollars. No GST is added. Building a game is free, and a free Tambola or Bingo demo for 10 people is available. The only payee is IT Services by Rajat Agarwal, and the only way to pay is Razorpay. Details: https://home.corporatetambola.com/pricing
+Three sizes, priced in rupees. No GST is added. Building a game is free. Free up to 10 people. The only payee is IT Services by Rajat Agarwal, and the only way to pay is Razorpay. Details: https://home.corporatetambola.com/pricing
 
-- 100 credits: ₹2,399 or $34
-- 250 credits: ₹3,499 or $51
-- 500 credits: ₹4,699 or $67
-- 750 credits: ₹5,899 or $84
-- 1,000 credits: ₹7,099 or $101
-- 2,500 credits: ₹11,799 or $169
-- 5,000 credits: ₹17,699 or $253
-- 10,000 credits: ₹29,499 or $421
+- Small, up to 100 participants: ₹2,872
+- Medium, up to 500 participants (most chosen): ₹4,872
+- Large, up to 1,000 participants: ₹7,882
 
 ## Fairness
 
-Tambola and Bingo. No one knows the next number: not the organizer, not the host, not even the software.
+Housie (Tambola) and Bingo. No one knows the next number: not the organizer, not the host, not even the software.
 
 ## Privacy
 
-- Everything about the players, including invited IDs, is erased within 24 hours after the game ends. Billing data is kept for audit and tax reasons.
+- Everything about the players, including invited IDs, is auto-deleted within 24 hours after the game ends. Billing data is kept for audit and tax reasons.
 - People are invited by ID only. No names, no mobile numbers and no personal details are needed.
 - Data is encrypted in transit and at rest.
 - No advertising trackers. Data is never sold. Players are never e-mailed.
@@ -55,10 +50,11 @@ Tambola and Bingo. No one knows the next number: not the organizer, not the host
 ## Main pages
 
 - [Home](https://home.corporatetambola.com/): what Corporate Games offers
-- [The games](https://home.corporatetambola.com/games): Tambola, Bingo and Lucky Draw
+- [The games](https://home.corporatetambola.com/games): Housie (Tambola), Bingo and Lucky Draw
 - [How it works](https://home.corporatetambola.com/how-it-works): three steps, from choosing a game to the report
 - [For HR teams](https://home.corporatetambola.com/for-hr): what the organizer decides, and what is easy for the people invited
-- [Pricing](https://home.corporatetambola.com/pricing): credit packs in rupees and US dollars
+- [Pricing](https://home.corporatetambola.com/pricing): three sizes, priced in rupees
 - [Data and privacy](https://home.corporatetambola.com/privacy): what is kept, and for how long
 - [Contact](https://home.corporatetambola.com/contact): e-mail hello@corporatetambola.com, phone (+91) 96503 97480
+- [Terms](https://home.corporatetambola.com/terms): the terms, privacy, payments and game rules in short
 - [What's new](https://home.corporatetambola.com/changes): the latest changes to this website
