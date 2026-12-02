@@ -561,7 +561,7 @@ export const CASES_V2 = [
     const repo = join(root, "..");
     c.check("dist has llms.txt, and it is the repo's file", existsSync(join(root, "llms.txt")) && read(root, "llms.txt") === readFileSync(join(repo, "llms.txt"), "utf8"), "missing or different");
     if (!existsSync(join(root, "llms.txt"))) return;
-    const t = read(root, "llms.txt");
+    const t = read(root, "llms.txt").replace(/\r\n/g, "\n"); // CRLF-safe: a Windows checkout has CRLF
     const heads = readFileSync(join(repo, "_headers"), "utf8").replace(/\r\n/g, "\n");
     const rule = heads.split(/\n(?=\S)/).find((b) => b.startsWith("/llms.txt\n")) || "";
     c.check("_headers serves /llms.txt as text/plain; charset=utf-8", /^\s+Content-Type: text\/plain; charset=utf-8$/m.test(rule), rule);
