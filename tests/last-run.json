@@ -1,13 +1,13 @@
 {
- "when": "2026-12-02T07:15:42.396Z",
+ "when": "2026-12-02T08:03:47.434Z",
  "cases": 1,
- "checks": 161,
- "failed": 80,
+ "checks": 80,
+ "failed": 0,
  "perCase": [
   {
-   "id": "T26",
-   "checks": 161,
-   "failed": 80
+   "id": "T28",
+   "checks": 80,
+   "failed": 0
   }
  ]
 }

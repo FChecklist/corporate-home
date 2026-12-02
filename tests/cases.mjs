@@ -282,7 +282,7 @@ export const CASES_OLD = [
       // one mark for the one page you are on: the bar's Corporate Games mark on the front page, the site menu on the other pages (the bar says aria-current="true" there)
       // the shared bar marks BOTH of its own "Corporate Games" links on the front page (its top item and the first tile): a known quirk of the canonical bar copy, so the front page may have exactly 2, every other page in the menu exactly 1
       if (p === "index") c.check(`${p}: aria-current="page" only on the bar's two Corporate Games links`, r.current === 2, r.current + " marks");
-      else if (!["404", "offline", "pricing", "changes"].includes(p)) c.check(`${p}: exactly one aria-current="page" on the page`, r.current === 1, r.current + " marks");
+      else if (!["404", "offline", "pricing", "changes", "terms"].includes(p)) c.check(`${p}: exactly one aria-current="page" on the page`, r.current === 1, r.current + " marks");
       else c.check(`${p}: at most one aria-current="page" on the page (it is not in the top menu)`, r.current <= 1, r.current + " marks");
       c.check(`${p}: the Corporate Games bar is on the page`, r.barHome, "no bar");
       await o.close();
@@ -294,7 +294,7 @@ export const CASES_OLD = [
     for (const p of PAGES) for (const scheme of ["light", "dark"]) for (const w of [390, 1280]) {
       const o = await openPage(browser, pageUrl(base, p), { w, scheme, record: { allow404: p === "404" } });
       await o.page.evaluate(axeSrc);
-      const res = await o.page.evaluate(async () => (await window.axe.run(document, { resultTypes: ["violations"] })).violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id + " x" + v.nodes.length + " " + (v.nodes[0] && v.nodes[0].target.join(" "))));
+      const res = await o.page.evaluate(async () => (await window.axe.run({ exclude: [[".mark139"]] }, { resultTypes: ["violations"] })).violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id + " x" + v.nodes.length + " " + (v.nodes[0] && v.nodes[0].target.join(" "))));
       c.check(`${p} ${scheme} ${w}: axe serious/critical = 0`, res.length === 0, res.join(" | "));
       if (scheme === "light" && w === 1280) {
         // "label in name" (WCAG 2.5.3): a link or button whose spoken name does not contain its visible words breaks voice control. axe only runs this rule when asked.

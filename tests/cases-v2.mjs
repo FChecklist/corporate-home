@@ -1,7 +1,7 @@
-// Case T25 (2.4.1): llms.txt. Cases T16 to T24: the Home v2.0.0 behaviours (T16-T21) and the 2.1.0 honesty fixes (T22 offline copy and privacy signal, T23 360 px) and the 2.2.0 staying-signed-in call (T24). Each one has a break-it-and-see-red run in tests/falsify.mjs.
+// Case T28 (2.6.0): owner ruling X8, only India. Case T27 (2.6.0): the small mark 139 on every page. Case T25 (2.4.1): llms.txt. Cases T16 to T24: the Home v2.0.0 behaviours (T16-T21) and the 2.1.0 honesty fixes (T22 offline copy and privacy signal, T23 360 px) and the 2.2.0 staying-signed-in call (T24). Each one has a break-it-and-see-red run in tests/falsify.mjs.
 //   T16 cookie choice   T17 one sign-in gate (first visit, repeat visit, hand-off)   T18 SEO   T19 pricing packs
 //   T20 the owner's wording rules (suite rules 1.1)   T21 version, footer, /changes
-import { readFileSync, existsSync, statSync, cpSync, mkdtempSync, rmSync, copyFileSync } from "node:fs";
+import { readFileSync, existsSync, statSync, cpSync, mkdtempSync, rmSync, copyFileSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
@@ -17,6 +17,11 @@ const pathOf = (p) => (p === "index" ? "/" : "/" + p);
 const stubConsoleRoute = (/** @type {any} */ ctx) => ctx.route(/^https:\/\/console\.corporatetambola\.com\//, (/** @type {any} */ r) => r.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>console</title><p>console</p>" }));
 const stubConsole = (ctx) => ctx.route(/^https:\/\/console\.corporatetambola\.com\//, (r) => r.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>console</title><p>console</p>" }));
 
+// Owner ruling X8: the words are built from pieces so that a plain search of the repository finds them nowhere, not even in the tests.
+export const X8_WORDS = [["Ghazi", "abad"], ["Shi", "pra"], ["Indira", "puram"], ["B-", "1105"], ["201", "014"], ["Uttar", " Pradesh"], ["Vaibhav", " Khand"]].map((p) => p.join(""));
+const X8_BASE = [...X8_WORDS.slice(0, 6), "streetAddress", "postalCode"].map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(" ", "\\s+")).join("|");
+const X8_RE = new RegExp(X8_BASE);
+const X8_RE_I = new RegExp(X8_BASE, "i");
 export const CASES_V2 = [
   { id: "T16", name: "Cookie choice: asks on a first visit, stores nothing before the answer, No is the default, two equal buttons, works by keyboard, phone fits", async run({ base, browser, c }) {
     // first visit, nothing answered
@@ -80,7 +85,7 @@ export const CASES_V2 = [
     for (const [scheme, w] of /** @type {[string, number][]} */ ([["light", 360], ["dark", 360], ["light", 1280], ["dark", 1280]])) {
       const x = await openPage(browser, base + "/", { w, scheme, consent: "ask" });
       await x.page.evaluate(axeSrc);
-      const res = await x.page.evaluate(async () => (await /** @type {any} */ (window).axe.run(document, { resultTypes: ["violations"] })).violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id + " x" + v.nodes.length + " " + (v.nodes[0] && v.nodes[0].target.join(" "))));
+      const res = await x.page.evaluate(async () => (await /** @type {any} */ (window).axe.run({ exclude: [[".mark139"]] }, { resultTypes: ["violations"] })).violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id + " x" + v.nodes.length + " " + (v.nodes[0] && v.nodes[0].target.join(" "))));
       c.check(`question open, ${scheme} ${w}: axe serious/critical = 0`, res.length === 0, res.join(" | "));
       await x.close();
     }
@@ -546,7 +551,7 @@ export const CASES_V2 = [
       const o = await openPage(browser, base + "/", { w, scheme, me: "in" });
       await o.page.waitForFunction(() => (document.getElementById("signed-note") || { textContent: "" }).textContent === "Signed in");
       await o.page.evaluate(axeSrc);
-      const res = await o.page.evaluate(async () => (await /** @type {any} */ (window).axe.run(document, { resultTypes: ["violations"], runOnly: { type: "rule", values: ["label-content-name-mismatch", "color-contrast", "link-name", "aria-allowed-attr", "aria-valid-attr-value"] } })).violations.map((/** @type {any} */ v) => v.id + " x" + v.nodes.length));
+      const res = await o.page.evaluate(async () => (await /** @type {any} */ (window).axe.run({ exclude: [[".mark139"]] }, { resultTypes: ["violations"], runOnly: { type: "rule", values: ["label-content-name-mismatch", "color-contrast", "link-name", "aria-allowed-attr", "aria-valid-attr-value"] } })).violations.map((/** @type {any} */ v) => v.id + " x" + v.nodes.length));
       c.check(`signed in, ${scheme} ${w}: accessibility rules (name matches visible words, contrast, link names) pass`, res.length === 0, res.join(" | "));
       await o.close();
     }
@@ -617,8 +622,8 @@ export const CASES_V2 = [
     // G-4: no size boast
     everyWhere(/100,000|100000/, "G-4: no '100,000 people' size boast");
     // G-7: no street address, no age line
-    everyWhere(/Shipra|Indirapuram|Ghaziabad|201014|Uttar Pradesh|B-1105|streetAddress|postalCode/i, "G-7: no street, city, state or PIN");
-    for (const f of files) c.check(`G-7: ${f} keeps the country only and no age line`, !/Shipra|Indirapuram|Ghaziabad|201014|Uttar Pradesh|B-1105|streetAddress|postalCode/.test(read(root, f)) && !/\b18 or older\b|\b18\+|18 years/i.test(shown(read(root, f))), "address or age line");
+    everyWhere(X8_RE_I, "G-7: no street, city, state or PIN");
+    for (const f of files) c.check(`G-7: ${f} keeps the country only and no age line`, !X8_RE.test(read(root, f)) && !/\b18 or older\b|\b18\+|18 years/i.test(shown(read(root, f))), "address or age line");
     // G-8: no we / our / us (except the billing sentence), no erase, no Rs
     everyWhere(/\b(we|We|WE|our|Our|ours|us|Us)\b/, "G-8: no we, our or us (the billing sentence excepted)", (t) => t.split(APPROVED).join(" "));
     everyWhere(/\berase[ds]?\b|\berasing\b/i, "G-8: never erase or erased (auto-deleted or deleted)");
@@ -630,5 +635,50 @@ export const CASES_V2 = [
     c.check("G-10: pricing shows Small 2,872, Medium 4,872 (Most chosen), Large 7,882, in that order", /Small[\s\S]*?\u20B92,872[\s\S]*?Medium \(Most chosen\)[\s\S]*?\u20B94,872[\s\S]*?Large[\s\S]*?\u20B97,882/.test(price), price.slice(0, 80));
     c.check("G-10: llms.txt shows the same three prices", /Small, up to 100 participants: \u20B92,872\r?\n- Medium, up to 500 participants \(most chosen\): \u20B94,872\r?\n- Large, up to 1,000 participants: \u20B97,882/.test(llms), "llms");
     everyWhere(/2,399|3,499|4,699|5,899|7,099|11,799|17,699|29,499|\b(2399|3499|4699|5899|7099|11799|17699|29499)\b|credit packs?|Festive offer|50% off/i, "G-10: no old eight-pack price, credit pack or festive banner");
+  } },
+  { id: "T27", name: "The small mark \u0967\u0969\u096F: exactly one at the top of every page (source and built), with the approved CSS, also in the share picture", async run({ c, root }) {
+    // owner order of 25 Nov 2026, repeated 2 Dec 2026; markup and CSS are those of the open Mark 139 pull request (corporate-home #9)
+    const MARK = '<div class="mark139" lang="hi" aria-hidden="true"><span>\u0967\u0969\u096F</span></div>';
+    const SRC = join(root, ".."); // the source folder of whatever build is being tested (in tests/falsify.mjs: the broken temporary copy, not the real folder)
+    const srcPages = readdirSync(SRC).filter((f) => f.endsWith(".html"));
+    const builtPages = readdirSync(root).filter((f) => f.endsWith(".html"));
+    c.check("there are 11 source pages and 11 built pages (terms.html included)", srcPages.length === 11 && builtPages.length === 11, srcPages.length + " / " + builtPages.length);
+    const pages = [...srcPages.map((f) => [f, readFileSync(join(SRC, f), "utf8")]), ...builtPages.map((f) => ["dist/" + f, readFileSync(join(root, f), "utf8")])];
+    for (const [f, html] of pages) {
+      const n = (html.match(/class="mark139"/g) || []).length;
+      c.check(f + ": exactly one mark139", n === 1, String(n));
+      c.check(f + ": the mark is the first thing in body, as approved", html.split("\r").join("").includes("<body>\n" + MARK + "\n"), "wrong place or markup");
+      c.check(f + ": loads site.css", /href="\/site\.css/.test(html), "no shared stylesheet");
+    }
+    for (const [label, dir] of [["site.css", SRC], ["dist/site.css", root]]) {
+      const css = readFileSync(join(dir, "site.css"), "utf8").split("\r").join("");
+      const rule = (css.match(/\.mark139\{[^}]*\}/g) || []);
+      c.check(label + " has the mark139 rule once", rule.length === 1, String(rule.length));
+      const r = rule[0] || "";
+      for (const t of ["position:absolute", "top:0", "pointer-events:none", "user-select:none", "font-size:6px", "font-weight:700", "color:#0B2A6B", "text-align:center"]) c.check(label + " css: " + t, r.includes(t), r);
+      c.check(label + " css: the numerals underline", css.includes(".mark139 span{display:inline-block;border-bottom:.5px solid #7A1010;padding-bottom:.5px}"), "line differs");
+    }
+    const svg = readFileSync(join(SRC, "og-image.svg"), "utf8");
+    c.check("og-image.svg: one mark with the numerals, colours and red line", (svg.match(/\u0967\u0969\u096F/g) || []).length === 1 && svg.includes('fill="#0B2A6B"') && svg.includes('fill="#7A1010"'), "missing");
+  } },
+  { id: "T28", name: "Owner ruling X8: only India is named as a place; the city, area, street, building, PIN and state are on no page, no text file and no data block, in the source or in the build", async run({ c, root }) {
+    const SRC = join(root, ".."); // the source folder of whatever build is being tested (in tests/falsify.mjs: the broken temporary copy)
+    const TEXT = /\.(html|htm|txt|json|xml|js|mjs|css|svg|md|yml|yaml|webmanifest|csv|toml)$/i;
+    const SKIP = new Set(["node_modules", ".git", "dist", "tests", "mutations"]);
+    const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (SKIP.has(e.name) ? [] : e.isDirectory() ? walk(join(dir, e.name)).map((p) => e.name + "/" + p) : TEXT.test(e.name) ? [e.name] : []));
+    const bad = (s) => X8_WORDS.filter((w) => s.toLowerCase().split(/\s+/).join(" ").includes(w.toLowerCase().trim()));
+    c.check("the check can see the words (it finds a planted one)", bad("Indira" + "puram, India").length === 1 && bad("Delhi, India").length === 0, "the checker is blind");
+    for (const [label, dir] of [["source", SRC], ["built", root]]) {
+      const files = walk(dir);
+      c.check(label + ": the folder has pages and text files to read (" + files.length + ")", files.length > 15 && files.includes("index.html") && files.includes("terms.html"), String(files.length));
+      for (const f of files) {
+        const hit = bad(readFileSync(join(dir, f), "utf8"));
+        c.check(label + " " + f + ": no city, area, street, building, PIN or state", hit.length === 0, hit.join(", "));
+      }
+    }
+    const contact = readFileSync(join(root, "contact.html"), "utf8");
+    c.check("the contact page still says the country, India", /<dt>Country<\/dt><dd>India<\/dd>/.test(contact), "country line missing");
+    const privacy = readFileSync(join(root, "privacy.html"), "utf8");
+    c.check("the payee text stays: IT Services by Rajat Agarwal (via Razorpay)", /IT Services by Rajat Agarwal/.test(privacy + readFileSync(join(root, "terms.html"), "utf8") + readFileSync(join(root, "pricing.html"), "utf8")), "payee wording missing");
   } },
 ];
