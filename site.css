@@ -494,3 +494,15 @@ html:not(.js) [data-theme-toggle]{display:none}
 
 .mark139{position:absolute;top:0;left:0;right:0;margin:0;padding:1px 0 0;text-align:center;line-height:1;pointer-events:none;user-select:none;z-index:2147483647;font-family:"Noto Sans Devanagari","Mukta","Nirmala UI","Mangal","Kohinoor Devanagari","Devanagari Sangam MN",sans-serif;font-size:6px;font-weight:700;color:#0B2A6B}
 .mark139 span{display:inline-block;border-bottom:.5px solid #7A1010;padding-bottom:.5px}
+/* 2.6.2: price cups and the list of all sizes on /pricing */
+.cups{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cup{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 16px;position:relative}
+.cup.best{border-width:2px;border-color:var(--saffron)}
+.cup h3{margin:0 0 6px;font-size:16px}
+.cup .badge{margin:0 0 6px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.cup .amt{margin:0;font-size:20px;font-weight:650}
+.cup .sep{color:var(--muted);font-weight:400}
+.sizes{list-style:none;padding:0;margin:0}
+.sizes li{padding:10px 0;border-bottom:1px solid var(--line)}
+.sizes .amt,.sizes .inr,.sizes .usd{font-weight:650}
+@media (max-width:640px){.cups{grid-template-columns:1fr}}

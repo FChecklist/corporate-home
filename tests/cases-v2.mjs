@@ -11,7 +11,13 @@ import { PAGES, pageUrl, openPage, listFiles, read, startServer, LAYOUT_PROBE, M
 
 const text = (html) => html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ").replace(/&middot;/g, "·").replace(/&rarr;/g, "→").replace(/&rsquo;/g, "\u2019").replace(/&ldquo;|&rdquo;/g, '"').replace(/&#8377;/g, "\u20B9").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/&copy;/g, "©").replace(/\s+/g, " ").trim();
 const CONSOLE = "https://console.corporatetambola.com/";
-const CUPS = [[100, 2872], [500, 4872], [1000, 7882]]; // the owner's three cups of 23 Nov 2026 (BOSS-PROMPT section 12): participants, rupees
+// the games' one price table (owner ruling 3 Dec 2026, final): participants, rupees, whole US dollars
+const TABLE = [[100, 2399, 34], [250, 3499, 51], [500, 4699, 67], [750, 5899, 84], [1000, 7099, 101], [2500, 11799, 169], [5000, 17699, 253], [10000, 29499, 421]];
+const OLD_PRICES = /2,872|4,872|7,882|\b(2872|4872|7882)\b/; // superseded 3 Dec 2026: in no deployed file
+// reads the cups and the See all sizes list of pricing.html: [participants, rupees, dollars] each
+const amounts = (frag) => [...frag.matchAll(/<li(?: class="[^"]*")? data-participants="(\d+)">[\s\S]*?<\/li>/g)].map((m) => { const t = text(m[0]); const r = t.match(/\u20B9([\d,]+) \/ US\$(\d+)/); return r ? [Number(m[1]), Number(r[1].replace(/,/g, "")), Number(r[2])] : null; });
+const priceLists = (html) => ({ cups: amounts((html.match(/<ul class="cups"[\s\S]*?<\/ul>/) || [""])[0]), sizes: amounts((html.match(/<ul class="sizes"[\s\S]*?<\/ul>/) || [""])[0]) });
+const allFiles = (dir, rel = "") => readdirSync(join(dir, rel), { withFileTypes: true }).flatMap((e) => e.isDirectory() ? allFiles(dir, rel + e.name + "/") : [rel + e.name]);
 const INDEXED = ["index", "games", "how-it-works", "for-hr", "pricing", "privacy", "terms", "contact", "changes"];
 const pathOf = (p) => (p === "index" ? "/" : "/" + p);
 const stubConsoleRoute = (/** @type {any} */ ctx) => ctx.route(/^https:\/\/console\.corporatetambola\.com\//, (/** @type {any} */ r) => r.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>console</title><p>console</p>" }));
@@ -210,14 +216,15 @@ export const CASES_V2 = [
 
   { id: "T19", name: "Pricing: the owner's three cups in rupees, no GST, paid only through IT Services by Rajat Agarwal and Razorpay, structured data agrees with the table", async run({ root, c }) {
     const html = read(root, "pricing.html");
-    const table = (html.match(/<table class="tw" id="packs-table"[\s\S]*?<\/table>/) || [""])[0];
-    const rows = [...table.matchAll(/<tr><th scope="row">[\s\S]*?<\/th><td>[\s\S]*?<\/td><td>[\s\S]*?<\/td><\/tr>/g)].map((m) => text(m[0]).match(/^Size (Small|Medium|Large)(?: \(Most chosen\))? Participants Up to ([\d,]+) Price in rupees \u20B9([\d,]+)$/));
-    c.check("the table has exactly 3 cups: Small, Medium, Large", rows.length === 3 && rows.every(Boolean) && rows.map((r) => r && r[1]).join() === "Small,Medium,Large", rows.length);
-    const seen = rows.filter(Boolean).map((r) => [Number(r[2].replace(/,/g, "")), Number(r[3].replace(/,/g, ""))]);
-    c.check("the 3 cups are exactly the owner's: up to 100 for 2,872, up to 500 for 4,872, up to 1,000 for 7,882", JSON.stringify(seen) === JSON.stringify(CUPS), JSON.stringify(seen));
-    c.check("Medium is the one marked Most chosen, and only Medium", /Medium \(Most chosen\)/.test(text(html)) && (text(html).match(/Most chosen/g) || []).length === 1, "badge");
+    const { cups, sizes } = priceLists(html);
+    c.check("the page shows exactly 3 cups", cups.length === 3 && cups.every(Boolean), String(cups.length));
+    c.check("the 3 cups are exactly the table: 100 for 2,399 / US$34, 250 for 3,499 / US$51, 500 for 4,699 / US$67", JSON.stringify(cups) === JSON.stringify(TABLE.slice(0, 3)), JSON.stringify(cups));
+    c.check("the See all sizes list is exactly the table's other five: 750, 1,000, 2,500, 5,000, 10,000 with their rupees and dollars", sizes.length === 5 && JSON.stringify(sizes) === JSON.stringify(TABLE.slice(3)), JSON.stringify(sizes));
+    c.check("a See all sizes link points at the on-page list", /<a href="#all-sizes">See all sizes<\/a>/.test(html) && /id="all-sizes"/.test(html) && /id="sizes-list"/.test(html), "link");
+    c.check("above 10,000: one gentle line inviting contact", /more than 10,000 participants\? Please get in touch/.test(text(html)), "line");
+    c.check("250 is the one marked Most chosen, and only 250", /<li class="cup best" data-participants="250"><h3>Up to 250 participants<\/h3><p class="badge">Most chosen<\/p>/.test(html) && (text(html).match(/Most chosen/g) || []).length === 1, "badge");
     const t = text(html);
-    c.check("rupees use the rupee sign, no Rs, and no old pack price or credit pack is left", /\u20B92,872/.test(t) && !/\bRs\b/.test(t) && !/2,399|3,499|4,699|5,899|7,099|11,799|17,699|29,499|\bcredits?\b|festive/i.test(t), "signs");
+    c.check("rupees use the rupee sign, no Rs, and no old pack price or credit pack is left", /\u20B92,399/.test(t) && /US\$34/.test(t) && !/\bRs\b|\bINR\b/.test(t) && !OLD_PRICES.test(html) && !/\bcredits?\b|festive/i.test(t), "signs");
     c.check("no GST is added (said in words)", /no GST is added/i.test(t) && /GST is not charged/.test(t), "missing");
     c.check("the only payee is IT Services by Rajat Agarwal and the only way to pay is Razorpay", /The only payee is IT Services by Rajat Agarwal\. The only way to pay is Razorpay\./.test(t), "missing");
     c.check("the game only starts when you pay, and you pay inside the console", /The game only starts when you pay/.test(t) && /You pay inside your console/.test(t), "missing");
@@ -229,8 +236,8 @@ export const CASES_V2 = [
     c.check("the footer names the payee and Razorpay on every page", listFiles(root).filter((f) => !["404.html", "offline.html"].includes(f)).every((f) => /Payments are collected by IT Services by Rajat Agarwal, through Razorpay\./.test(text(read(root, f)))), "missing somewhere");
     // structured data = the table
     const ld = JSON.parse((html.match(/<script type="application\/ld\+json">(\{[\s\S]*?"OfferCatalog"[\s\S]*?\})<\/script>/) || [, "{}"])[1]);
-    const offers = (ld.itemListElement || []).map((o) => [Number((o.name.match(/up to ([\d,]+)/) || [, "0"])[1].replace(/,/g, "")), Number((o.priceSpecification.find((s) => s.priceCurrency === "INR") || {}).price)]);
-    c.check("structured data (OfferCatalog) lists the same 3 cups and prices as the table", JSON.stringify(offers) === JSON.stringify(CUPS), JSON.stringify(offers));
+    const offers = (ld.itemListElement || []).map((o) => [Number((o.name.match(/up to ([\d,]+)/i) || [, "0"])[1].replace(/,/g, "")), Number((o.priceSpecification.find((s) => s.priceCurrency === "INR") || {}).price), Number((o.priceSpecification.find((s) => s.priceCurrency === "USD") || {}).price)]);
+    c.check("structured data (OfferCatalog) lists all eight sizes with the same rupees and dollars as the table", JSON.stringify(offers) === JSON.stringify(TABLE), JSON.stringify(offers));
     c.check("structured data says the seller is IT Services by Rajat Agarwal and the price has no GST", (ld.itemListElement || []).every((o) => o.seller && o.seller.name === "IT Services by Rajat Agarwal" && o.priceSpecification.every((s) => s.valueAddedTaxIncluded === false)), "seller or tax");
   } },
 
@@ -325,11 +332,11 @@ export const CASES_V2 = [
       return o;
     };
     // 1. the helper of this version
-    const a = await yesThenNo("this version's helper", base, "home-v15");
+    const a = await yesThenNo("this version's helper", base, "home-v16");
     // changing your mind again works: Yes after No brings the copy back
     await a.page.locator("[data-consent-open]").first().click();
     await a.page.locator("#consent button[data-consent=yes]").click();
-    c.check("this version's helper: Yes after No brings the offline copy back", (await waitCopy(a.page, "home-v15")) >= 12, JSON.stringify(await state(a.page)));
+    c.check("this version's helper: Yes after No brings the offline copy back", (await waitCopy(a.page, "home-v16")) >= 12, JSON.stringify(await state(a.page)));
     await a.close();
     // 2. an older helper (version 2.0.0), which saves files by itself and does not know about a No: a copy of the built site that carries it
     const tmp = mkdtempSync(join(tmpdir(), "home-older-helper-"));
@@ -580,11 +587,11 @@ export const CASES_V2 = [
     c.check("every main page is linked", INDEXED.every((p) => urls.includes("https://home.corporatetambola.com" + pathOf(p))), urls.join(" "));
     c.check("no relative page link and no http:// address", !/\]\((?!https:\/\/)/.test(t) && !/http:\/\//.test(t), "relative or http link");
     // prices: the same three cups, in rupees, as pricing.html shows them (read from the page, not typed here)
-    const rows = [...read(root, "pricing.html").matchAll(/<tr>[\s\S]*?<\/tr>/g)].map((m) => m[0].replace(/<[^>]+>/g, " ").replace(/&#8377;/g, "₹").replace(/\s+/g, " ").trim().match(/Up to ([\d,]+)\D*₹([\d,]+)/)).filter(Boolean).map((m) => [m[1], m[2]].join("|"));
-    const mine = [...t.matchAll(/^- (?:Small|Medium|Large), up to ([\d,]+) participants(?: \(most chosen\))?: ₹([\d,]+)$/gm)].map((m) => [m[1], m[2]].join("|"));
-    c.check("pricing.html has the three cups", rows.length === 3 && rows.length === CUPS.length, String(rows.length));
+    const rows = TABLE.map((r) => [r[0].toLocaleString("en-US"), r[1].toLocaleString("en-US"), r[2]].join("|")); // the table; pricing.html is checked against it in T19 and T30
+    const mine = [...t.matchAll(/^- Up to ([\d,]+) participants(?: \(most chosen\))?: \u20B9([\d,]+) \/ US\$(\d+)$/gm)].map((m) => [m[1], m[2], m[3]].join("|"));
+    c.check("llms.txt can list all eight table sizes", rows.length === 8, String(rows.length));
     c.check("llms.txt lists exactly the cups and prices of pricing.html, same order", mine.length === rows.length && mine.every((r, i) => r === rows[i]), mine.join(" ") + " vs " + rows.join(" "));
-    c.check("every rupee or dollar amount in llms.txt is a cup price", [...t.matchAll(/[₹$]([\d,]+)/g)].every((m) => rows.some((r) => r.split("|").includes(m[1]))), "an amount that is no cup price");
+    c.check("every rupee or dollar amount in llms.txt is a table price", [...t.matchAll(/(?:\u20B9|US\$)([\d,]+)/g)].every((m) => rows.some((r) => r.split("|").includes(m[1]))), "an amount that is no table price");
     // words the pages say
     const home = text(read(root, "index.html")).replace(/\s+/g, " ");
     const fair = "No one knows the next number: not the organizer, not the host, not even the software.";
@@ -632,9 +639,21 @@ export const CASES_V2 = [
     for (const f of files) c.check(`G-8: ${f} says Contact the team, not Talk to us`, !/Talk to us|Write to us/.test(read(root, f)), "old button");
     // G-10: the three sizes, the old eight packs gone, no festive banner
     const price = text(read(root, "pricing.html"));
-    c.check("G-10: pricing shows Small 2,872, Medium 4,872 (Most chosen), Large 7,882, in that order", /Small[\s\S]*?\u20B92,872[\s\S]*?Medium \(Most chosen\)[\s\S]*?\u20B94,872[\s\S]*?Large[\s\S]*?\u20B97,882/.test(price), price.slice(0, 80));
-    c.check("G-10: llms.txt shows the same three prices", /Small, up to 100 participants: \u20B92,872\r?\n- Medium, up to 500 participants \(most chosen\): \u20B94,872\r?\n- Large, up to 1,000 participants: \u20B97,882/.test(llms), "llms");
-    everyWhere(/2,399|3,499|4,699|5,899|7,099|11,799|17,699|29,499|\b(2399|3499|4699|5899|7099|11799|17699|29499)\b|credit packs?|Festive offer|50% off/i, "G-10: no old eight-pack price, credit pack or festive banner");
+    c.check("G-10: pricing shows the three cups 100 / 250 (Most chosen) / 500 in order", /Up to 100 participants[\s\S]*?\u20B92,399 \/ US\$34[\s\S]*?Up to 250 participants Most chosen \u20B93,499 \/ US\$51[\s\S]*?Up to 500 participants[\s\S]*?\u20B94,699 \/ US\$67/.test(price), price.slice(0, 80));
+    c.check("G-10: llms.txt shows the same table", TABLE.every((r) => llms.includes("Up to " + r[0].toLocaleString("en-US") + " participants" ) && llms.includes("\u20B9" + r[1].toLocaleString("en-US") + " / US$" + r[2])), "llms");
+    c.check("G-10 (3 Dec 2026): the old three-size prices are in no page and not in llms.txt", !OLD_PRICES.test(llms) && files.every((f) => !OLD_PRICES.test(read(root, f))), "old price");
+    everyWhere(/credit packs?|Festive offer|50% off/i, "G-10: no credit pack or festive banner");
+  } },
+  { id: "T30", name: "Prices (2.6.2, owner ruling 3 Dec 2026): cups 100/250/500 and the See all sizes list equal the game price table in rupees and US dollars; 2,872, 4,872 and 7,882 are in no deployed file", async run({ c, root }) {
+    const html = read(root, "pricing.html");
+    const { cups, sizes } = priceLists(html);
+    for (const [i, r] of TABLE.slice(0, 3).entries()) c.check(`cup ${r[0]}: shows \u20B9${r[1].toLocaleString("en-US")} and US$${r[2]}`, !!cups[i] && cups[i][0] === r[0] && cups[i][1] === r[1] && cups[i][2] === r[2], JSON.stringify(cups[i]));
+    c.check("exactly three cups", cups.length === 3, String(cups.length));
+    for (const [i, r] of TABLE.slice(3).entries()) c.check(`See all sizes: ${r[0]} shows \u20B9${r[1].toLocaleString("en-US")} and US$${r[2]}`, !!sizes[i] && sizes[i][0] === r[0] && sizes[i][1] === r[1] && sizes[i][2] === r[2], JSON.stringify(sizes[i]));
+    c.check("the list holds exactly five sizes", sizes.length === 5, String(sizes.length));
+    c.check("the shown text has the rupee sign and no Rs or INR", !/\bRs\b|\bINR\b/.test(text(html)) && /\u20B9/.test(text(html)), "sign");
+    const bad = allFiles(root).filter((f) => !/\.(png|woff2|ico)$/.test(f) && OLD_PRICES.test(readFileSync(join(root, f), "utf8")));
+    c.check("2,872, 4,872 and 7,882 appear in no deployed file (all of dist)", bad.length === 0, bad.join(", "));
   } },
   { id: "T27", name: "The small mark \u0967\u0969\u096F: exactly one at the top of every page (source and built), with the approved CSS, also in the share picture", async run({ c, root }) {
     // owner order of 25 Nov 2026, repeated 2 Dec 2026; markup and CSS are those of the open Mark 139 pull request (corporate-home #9)

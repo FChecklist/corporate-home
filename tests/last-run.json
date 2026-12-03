@@ -1,152 +1,17 @@
 {
- "when": "2026-12-02T10:06:22.581Z",
- "cases": 29,
- "checks": 2932,
+ "when": "2026-12-03T11:23:06.125Z",
+ "cases": 2,
+ "checks": 34,
  "failed": 0,
  "perCase": [
   {
-   "id": "T01",
-   "checks": 333,
-   "failed": 0
-  },
-  {
-   "id": "T02",
-   "checks": 263,
-   "failed": 0
-  },
-  {
-   "id": "T03",
-   "checks": 132,
-   "failed": 0
-  },
-  {
-   "id": "T04",
-   "checks": 70,
-   "failed": 0
-  },
-  {
-   "id": "T05",
-   "checks": 14,
-   "failed": 0
-  },
-  {
-   "id": "T06",
-   "checks": 308,
-   "failed": 0
-  },
-  {
-   "id": "T07",
-   "checks": 108,
-   "failed": 0
-  },
-  {
-   "id": "T08",
-   "checks": 17,
-   "failed": 0
-  },
-  {
-   "id": "T09",
-   "checks": 218,
-   "failed": 0
-  },
-  {
-   "id": "T10",
-   "checks": 110,
-   "failed": 0
-  },
-  {
-   "id": "T11",
-   "checks": 55,
-   "failed": 0
-  },
-  {
-   "id": "T12",
-   "checks": 5,
-   "failed": 0
-  },
-  {
-   "id": "T13",
-   "checks": 68,
-   "failed": 0
-  },
-  {
-   "id": "T14",
-   "checks": 7,
-   "failed": 0
-  },
-  {
-   "id": "T15",
-   "checks": 8,
-   "failed": 0
-  },
-  {
-   "id": "T16",
-   "checks": 28,
-   "failed": 0
-  },
-  {
-   "id": "T17",
-   "checks": 293,
-   "failed": 0
-  },
-  {
-   "id": "T18",
-   "checks": 136,
-   "failed": 0
-  },
-  {
    "id": "T19",
-   "checks": 19,
-   "failed": 0
-  },
-  {
-   "id": "T20",
-   "checks": 134,
-   "failed": 0
-  },
-  {
-   "id": "T21",
    "checks": 22,
    "failed": 0
   },
   {
-   "id": "T22",
-   "checks": 24,
-   "failed": 0
-  },
-  {
-   "id": "T23",
-   "checks": 53,
-   "failed": 0
-  },
-  {
-   "id": "T24",
-   "checks": 96,
-   "failed": 0
-  },
-  {
-   "id": "T25",
-   "checks": 24,
-   "failed": 0
-  },
-  {
-   "id": "T26",
-   "checks": 172,
-   "failed": 0
-  },
-  {
-   "id": "T27",
-   "checks": 88,
-   "failed": 0
-  },
-  {
-   "id": "T28",
-   "checks": 81,
-   "failed": 0
-  },
-  {
-   "id": "T29",
-   "checks": 46,
+   "id": "T30",
+   "checks": 12,
    "failed": 0
   }
  ]
