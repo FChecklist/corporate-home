@@ -1,9 +1,10 @@
 {
   "product": "corporate-games-home",
-  "version": "2.6.1",
+  "version": "2.6.2",
   "commit": "filled in by tools/build.mjs",
   "builtAt": "filled in by tools/build.mjs",
   "changes": [
+    { "id": "2.6.2-01", "what": "The price page now shows the same price table as the games. Three sizes are on show: 100, 250 (Most chosen) and 500 participants, each with the rupee price and the US dollar price side by side. A See all sizes list shows 750, 1,000, 2,500, 5,000 and 10,000 participants, and for more than 10,000 you are invited to get in touch. The earlier three prices are gone.", "where": "pricing, llms.txt", "pr": "pending" },
     { "id": "2.6.1-02", "what": "The offer now reads Free up to 10 people everywhere, and in no other words. The older wordings for it, and an extra line about who never pays, are gone from the price page and the other pages. The word participants is now used everywhere, and the first game is named Corporate Housie (Tambola) in the footers, the games bar and the terms.", "where": "all pages, llms.txt, games bar", "pr": "pending" },
     { "id": "2.6.1-01", "what": "Stronger checks behind the scenes: the test that keeps the old street, city and state words off the website now knows every one of them, and new tests keep the offer wording and the word participants in place.", "where": "tests only", "pr": "pending" },
     { "id": "2.6.0-03", "what": "Only the country, India, is named as a place on every page and file. No city, street, building, postal code or state appears anywhere, and a test now checks this on every page.", "where": "all pages and files", "pr": "pending" },
@@ -22,7 +23,6 @@
     { "id": "2.1.0-02", "what": "Saying No now removes the offline copy of the pages for good, even a copy made by an older version of this website, and it does not come back.", "where": "sw.js, site.js", "pr": "#6" },
     { "id": "2.1.0-03", "what": "The offline copy now starts only after you say Yes, never on its own.", "where": "sw.js, site.js", "pr": "#6" },
     { "id": "2.1.0-04", "what": "The fair-play line about numbers now sits only with Tambola and Bingo, where it is true.", "where": "index", "pr": "#6" },
-    { "id": "2.1.0-05", "what": "Plainer words on the Data and privacy page about cookies and your device.", "where": "privacy page", "pr": "#6" },
-    { "id": "2.1.0-06", "what": "Checked on a small phone, 360 px wide: every page fits, also while the cookie question is open.", "where": "tests only", "pr": "#6" }
+    { "id": "2.1.0-05", "what": "Plainer words on the Data and privacy page about cookies and your device.", "where": "privacy page", "pr": "#6" }
   ]
 }
