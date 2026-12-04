@@ -55,9 +55,10 @@ export const CASES_OLD = [
     for (const f of listFiles(root)) {
       const html = read(root, f);
       for (const h of hrefs(html)) if (/^(https?:|mailto:|tel:)/.test(h)) c.check(`${f}: ${h} is on the allowed list`, ALLOWED_EXTERNAL.some((re) => re.test(h)), "not allowed");
-      const drawLinks = [...html.matchAll(/<a\b[^>]*>(?:(?!<\/a>)[\s\S])*?<\/a>/g)].map((m) => m[0]).filter((a) => /Lucky Draw|#i-draw/.test(a));
+      const LDP = "https://luckydraw.corporatetambola.com/privacy"; // the one legal page of Lucky Draw that may be linked (the privacy notice list, 2.6.3); every way IN stays the console
+      const drawLinks = [...html.matchAll(/<a\b[^>]*>(?:(?!<\/a>)[\s\S])*?<\/a>/g)].map((m) => m[0]).filter((a) => /Lucky Draw|#i-draw/.test(a) && !a.includes(`href="${LDP}"`));
       const LD = CONSOLE_GAME("luckydraw");
-      c.check(`${f}: every Lucky Draw link goes to ${LD}, and no other Lucky Draw address appears`, drawLinks.every((a) => a.includes(`href="${LD}"`)) && [...html.matchAll(/https?:\/\/[^"\s<]*lucky[^"\s<]*/gi)].every((m) => m[0] === LD), drawLinks.find((a) => !a.includes(`href="${LD}"`)) || "other lucky draw address");
+      c.check(`${f}: every Lucky Draw link goes to ${LD}, and no other Lucky Draw address appears`, drawLinks.every((a) => a.includes(`href="${LD}"`)) && [...html.matchAll(/https?:\/\/[^"\s<]*lucky[^"\s<]*/gi)].every((m) => m[0] === LD || m[0] === LDP), drawLinks.find((a) => !a.includes(`href="${LD}"`)) || "other lucky draw address");
       c.check(`${f}: no "Coming soon" anywhere (Lucky Draw is live)`, !/coming soon/i.test(html), "coming soon text");
       // owner rule, 2 Dec 2026: Bingo, Housie (Tambola) and Lucky Draw are reached ONLY through the console; no link to their own sites except the legal pages
       const OWN = /^https:\/\/(housie|bingo|luckydraw)\.corporatetambola\.com\/?$/;
@@ -254,7 +255,7 @@ export const CASES_OLD = [
     c.check("contact page has the e-mail and the phone number", ct.includes("hello@corporatetambola.com") && ct.includes("(+91) 96503 97480"), "missing");
     c.check("games page names exactly the shown games (all six when nothing is hidden)", ["Tambola", "Bingo", "Tic Tac Toe", "Snakes and Ladders", "Luck by Chance", "Lucky Draw"].every((n) => gm.includes(n) === gameShown(n)), "wrong");
     c.check("the privacy page names the Grievance Officer and 7 days", /Grievance Officer/.test(text(read(root, "privacy.html"))) && /within 7 days/.test(text(read(root, "privacy.html"))), "missing");
-    c.check("the privacy page has the billing sentence, word for word", text(read(root, "privacy.html")).includes("We keep billing data for audit and tax reasons."), "missing");
+    c.check("the privacy page has the billing sentence, word for word (suite rules v1.2)", text(read(root, "privacy.html")).includes("Billing records are kept as the law requires."), "missing");
   } },
 
   { id: "T10", name: "Page structure for assistive tools: one h1, heading order, lang, titles, landmarks, labels, no duplicate ids", async run({ base, browser, root, c }) {

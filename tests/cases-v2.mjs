@@ -13,6 +13,7 @@ const text = (html) => html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/
 const CONSOLE = "https://console.corporatetambola.com/";
 // the games' one price table (owner ruling 3 Dec 2026, final): participants, rupees, whole US dollars
 const TABLE = [[100, 2399, 34], [250, 3499, 51], [500, 4699, 67], [750, 5899, 84], [1000, 7099, 101], [2500, 11799, 169], [5000, 17699, 253], [10000, 29499, 421]];
+const BILLING = "Billing records are kept as the law requires."; // suite rules v1.2: no 'we', no reasons given
 const OLD_PRICES = /2,872|4,872|7,882|\b(2872|4872|7882)\b/; // superseded 3 Dec 2026: in no deployed file
 // reads the cups and the See all sizes list of pricing.html: [participants, rupees, dollars] each
 const amounts = (frag) => [...frag.matchAll(/<li(?: class="[^"]*")? data-participants="(\d+)">[\s\S]*?<\/li>/g)].map((m) => { const t = text(m[0]); const r = t.match(/\u20B9([\d,]+) \/ US\$(\d+)/); return r ? [Number(m[1]), Number(r[1].replace(/,/g, "")), Number(r[2])] : null; });
@@ -224,13 +225,13 @@ export const CASES_V2 = [
     c.check("above 10,000: one gentle line inviting contact", /more than 10,000 participants\? Please get in touch/.test(text(html)), "line");
     c.check("250 is the one marked Most chosen, and only 250", /<li class="cup best" data-participants="250"><h3>Up to 250 participants<\/h3><p class="badge">Most chosen<\/p>/.test(html) && (text(html).match(/Most chosen/g) || []).length === 1, "badge");
     const t = text(html);
-    c.check("rupees use the rupee sign, no Rs, and no old pack price or credit pack is left", /\u20B92,399/.test(t) && /US\$34/.test(t) && !/\bRs\b|\bINR\b/.test(t) && !OLD_PRICES.test(html) && !/\bcredits?\b|festive/i.test(t), "signs");
+    c.check("rupees use the rupee sign, no Rs, and no old pack price or credit pack is left", /\u20B92,399/.test(t) && /US\$34/.test(t) && !/\bRs\b|\bINR\b/.test(t) && !OLD_PRICES.test(html) && !/\bcredits?\b|festive/i.test(t.split("Moneypenny Credits").join(" ")), "signs");
     c.check("no GST is added (said in words)", /no GST is added/i.test(t) && /GST is not charged/.test(t), "missing");
     c.check("the only payee is IT Services by Rajat Agarwal and the only way to pay is Razorpay", /The only payee is IT Services by Rajat Agarwal\. The only way to pay is Razorpay\./.test(t), "missing");
     c.check("the game only starts when you pay, and you pay inside the console", /The game only starts when you pay/.test(t) && /You pay inside your console/.test(t), "missing");
     c.check("the owner's sentence about software and subscription, word for word", t.includes("You don\u2019t have to buy software or a subscription or download anything. You only pay per game. Simple and easy."), "missing");
     c.check("this site takes no payment (the page says so)", /takes no payment and has no sign-in/.test(t), "missing");
-    c.check("the page does not name the backend (Moneypenny) or any other payee", !/Moneypenny|PayU|Stripe|PayPal|Paytm|Cashfree/i.test(t), (t.match(/Moneypenny|PayU|Stripe|PayPal/i) || [""])[0]);
+    c.check("the page names the backend only as 'Moneypenny Credits' (owner order 4 Dec 2026), and no other payee", !/Moneypenny|PayU|Stripe|PayPal|Paytm|Cashfree/i.test(t.split("Moneypenny Credits").join(" ")), (t.split("Moneypenny Credits").join(" ").match(/Moneypenny|PayU|Stripe|PayPal/i) || [""])[0]);
     // the other pages say the same about who is paid
     for (const f of ["index.html", "how-it-works.html", "privacy.html", "contact.html", "for-hr.html", "games.html"]) c.check(`${f}: carries no price other than on the pricing page`, !/\u20B9|\$ ?\d|\bRs\.? ?\d/.test(text(read(root, f))), "price");
     c.check("the footer names the payee and Razorpay on every page", listFiles(root).filter((f) => !["404.html", "offline.html"].includes(f)).every((f) => /Payments are collected by IT Services by Rajat Agarwal, through Razorpay\./.test(text(read(root, f)))), "missing somewhere");
@@ -250,14 +251,14 @@ export const CASES_V2 = [
     c.check("24-hour deletion with IDs on the home page, how it works and privacy", /auto-deleted within 24 hours after the game ends/.test(home) && /invited IDs|IDs/.test(home) && /auto-deleted within 24 hours after the game ends/.test(how) && /invited IDs/.test(how) && /IDs you invited/.test(priv) && /auto-deleted within 24 hours after the game ends/.test(priv), "missing");
     c.check("privacy line: designed to follow US privacy laws, EU GDPR and India\u2019s DPDP (home and privacy)", /Designed to follow US privacy laws, EU GDPR and India\u2019s DPDP\./.test(home), "missing");
     for (const [f, t] of [["index.html", home], ["how-it-works.html", how], ["for-hr.html", hr], ["pricing.html", pricing]]) c.check(`${f}: you (the company) give the prizes directly to the winners (owner's line)`, /You \(the company\) give the prizes directly to the winners/.test(t), "missing");
-    c.check("billing: the one sentence, word for word, on privacy and pricing", priv.includes("We keep billing data for audit and tax reasons.") && pricing.includes("We keep billing data for audit and tax reasons."), "missing");
+    c.check("billing: the one sentence (suite rules v1.2, no 'we'), word for word, on privacy, pricing and the home page", priv.includes(BILLING) && pricing.includes(BILLING) && home.includes(BILLING) && !/We keep billing/.test(priv + pricing + home), "missing");
     c.check("the tagline is on the home page", home.includes("Every ticket on the participant\u2019s own phone, nothing to install. Each ticket is unique."), "missing");
     c.check("invite by ID only, no names or personal details, on home and how it works", /by ID only/.test(home) && /by ID only/.test(how) && /No names, no mobile numbers and no personal details are needed/.test(home), "missing");
     c.check("someone not on your list waits for you to approve or decline (for HR)", /approve or decline/.test(hr), "missing");
     for (const f of listFiles(root)) {
       const t = T(f);
-      for (const [re, what] of /** @type {[RegExp, string][]} */ ([[/100% secure|most secure|bank-grade|military/i, "an unproven security claim"], [/played by (major|leading|top)/i, "played by major companies"], [/never hold or pay prize money|never hold or pay prizes/i, "the old prize sentence"], [/\bforever\b/i, "the word forever"], [/tick two boxes|tick a box/i, "tick boxes before joining"], [/PDF of all details/i, "PDF by e-mail claim"], [/Moneypenny|moneypenny/i, "the backend's name"], [/\bAnyone with the link\b/i, "'Anyone with the link' audience"], [/365 days/i, "a 365-day line about players"]]))
-        c.check(`${f}: no ${what}`, !re.test(t) || (what === "a 365-day line about players" && (f === "privacy.html" || f === "terms.html")), (t.match(re) || [""])[0]);
+      for (const [re, what] of /** @type {[RegExp, string][]} */ ([[/100% secure|most secure|bank-grade|military/i, "an unproven security claim"], [/played by (major|leading|top)/i, "played by major companies"], [/never hold or pay prize money|never hold or pay prizes/i, "the old prize sentence"], [/\bforever\b/i, "the word forever"], [/tick two boxes|tick a box/i, "tick boxes before joining"], [/PDF of all details/i, "PDF by e-mail claim"], [/Moneypenny|moneypenny/i, "the backend's name (only 'Moneypenny Credits' is allowed)"], [/\bAnyone with the link\b/i, "'Anyone with the link' audience"], [/365 days/i, "a 365-day line about players"]]))
+        c.check(`${f}: no ${what}`, !re.test(t.split("Moneypenny Credits").join(" ")) || (what === "a 365-day line about players" && (f === "privacy.html" || f === "terms.html")), (t.split("Moneypenny Credits").join(" ").match(re) || [""])[0]);
     }
     c.check("privacy: the 365-day lines are only about the winners record by number, organizer settings and the fairness log", !/prize contact|Contact details a winner/i.test(priv), "winner contact details row is back");
     // simple English: short sentences and no jargon on the pages people read
@@ -332,11 +333,11 @@ export const CASES_V2 = [
       return o;
     };
     // 1. the helper of this version
-    const a = await yesThenNo("this version's helper", base, "home-v16");
+    const a = await yesThenNo("this version's helper", base, "home-v17");
     // changing your mind again works: Yes after No brings the copy back
     await a.page.locator("[data-consent-open]").first().click();
     await a.page.locator("#consent button[data-consent=yes]").click();
-    c.check("this version's helper: Yes after No brings the offline copy back", (await waitCopy(a.page, "home-v16")) >= 12, JSON.stringify(await state(a.page)));
+    c.check("this version's helper: Yes after No brings the offline copy back", (await waitCopy(a.page, "home-v17")) >= 12, JSON.stringify(await state(a.page)));
     await a.close();
     // 2. an older helper (version 2.0.0), which saves files by itself and does not know about a No: a copy of the built site that carries it
     const tmp = mkdtempSync(join(tmpdir(), "home-older-helper-"));
@@ -609,7 +610,6 @@ export const CASES_V2 = [
     const files = listFiles(root);
     const attrs = (/** @type {string} */ h) => [...h.matchAll(/\b(?:content|aria-label|alt|title)="([^"]*)"/g)].map((m) => m[1]).join(" . ");
     const shown = (/** @type {string} */ h) => text(h) + " . " + text(attrs(h));
-    const APPROVED = "We keep billing data for audit and tax reasons."; // one of the three sentences the owner approved (BOSS ruling X1)
     const llms = read(root, "llms.txt"), ver = read(root, "version.json"), bar = read(root, "gamesbar.js"), manifest = read(root, "site.webmanifest");
     const sources = [...files.map((f) => [f, shown(read(root, f))]), ["llms.txt", llms], ["version.json", ver], ["gamesbar.js", bar], ["site.webmanifest", manifest]];
     const everyWhere = (/** @type {RegExp} */ re, /** @type {string} */ label, /** @type {(t: string) => string} */ prep = (t) => t) => { for (const [f, t] of sources) { const p = prep(t); c.check(`${label}: ${f}`, !re.test(p), (p.match(re) || [""])[0]); } };
@@ -632,7 +632,7 @@ export const CASES_V2 = [
     everyWhere(X8_RE_I, "G-7: no street, city, state or PIN");
     for (const f of files) c.check(`G-7: ${f} keeps the country only and no age line`, !X8_RE.test(read(root, f)) && !/\b18 or older\b|\b18\+|18 years/i.test(shown(read(root, f))), "address or age line");
     // G-8: no we / our / us (except the billing sentence), no erase, no Rs
-    everyWhere(/\b(we|We|WE|our|Our|ours|us|Us)\b/, "G-8: no we, our or us (the billing sentence excepted)", (t) => t.split(APPROVED).join(" "));
+    everyWhere(/\b(we|We|WE|our|Our|ours|us|Us)\b/, "G-8: no we, our or us anywhere (suite rules v1.2: the billing sentence has none either)");
     everyWhere(/\berase[ds]?\b|\berasing\b/i, "G-8: never erase or erased (auto-deleted or deleted)");
     everyWhere(/\bRs\b\.? ?\d?|\bRs\./, "G-8: money uses the rupee sign, never Rs");
     everyWhere(/\bseats?\b/i, "G-8: participants, never seats");
@@ -654,6 +654,81 @@ export const CASES_V2 = [
     c.check("the shown text has the rupee sign and no Rs or INR", !/\bRs\b|\bINR\b/.test(text(html)) && /\u20B9/.test(text(html)), "sign");
     const bad = allFiles(root).filter((f) => !/\.(png|woff2|ico)$/.test(f) && OLD_PRICES.test(readFileSync(join(root, f), "utf8")));
     c.check("2,872, 4,872 and 7,882 appear in no deployed file (all of dist)", bad.length === 0, bad.join(", "));
+  } },
+  { id: "T31", name: "Paying is open (2.6.3, owner order 4 Dec 2026): no 'not open yet' wording anywhere; the one plain pay line on the pages; the only free wording is 'Free up to 10 people'; no Rs; every price shown is the games' price table; the old 2,872 / 4,872 / 7,882 are gone", async run({ c, root }) {
+    const files = listFiles(root);
+    const stripComments = (/** @type {string} */ h) => h.replace(/<!--[\s\S]*?-->/g, " ");
+    // what a visitor can read or hear: page text plus content, aria-label, alt and title words (never data-*, hrefs, scripts, styles or comments)
+    const shown = (/** @type {string} */ h) => { const t = stripComments(h); const attrs = [...t.matchAll(/\s(?:content|aria-label|alt|title)="([^"]*)"/g)].map((m) => m[1]).join(" . "); return (text(t) + " . " + text(attrs)).replace(/\s+/g, " "); };
+    const barText = (/** @type {string} */ js) => js.replace(/\/\*[\s\S]*?\*\//g, " ").split("\n").map((l) => l.replace(/^\s*\/\/.*$/, "")).join("\n");
+    const versionWhat = (/** @type {string} */ j) => JSON.parse(j).changes.map((/** @type {{what: string}} */ x) => x.what).join(" . ");
+    const llms = read(root, "llms.txt").replace(/\r\n/g, "\n").replace(/\s+/g, " ");
+    /** @type {[string, string][]} */
+    const sources = [...files.map((f) => /** @type {[string, string]} */ ([f, shown(read(root, f))])), ["llms.txt", llms], ["version.json (what is new)", versionWhat(read(root, "version.json"))], ["gamesbar.js (words it shows)", barText(read(root, "gamesbar.js"))], ["site.webmanifest", read(root, "site.webmanifest")]];
+    const PAY_LINE = "A game of up to 10 people needs no payment: Free up to 10 people. Bigger games are paid in the console with Moneypenny Credits. Payment is received by IT Services by Rajat Agarwal through Razorpay (UPI, card, net banking).";
+    const FREE = "Free up to 10 people";
+
+    // 1. "not open yet" and its relatives never return
+    const NOT_OPEN = /not (yet )?open|not open yet|not yet (open|live|available|ready|possible)|not live|isn['’]t (open|live|available)|yet to open|will (soon )?open|opens? soon|coming soon|soon be (open|live)|not available yet|payments? (is|are) (not|coming|off|closed|paused)|paid games (are|is) (not|coming)|paying[^.]{0,40}(is|are) (closed|off|paused)/i;
+    c.check("the check can see planted 'not open yet' wordings (and lets the pay line pass)", [ "Paying for bigger games in the console is not open yet.", "Payment is coming soon.", "Paying is not yet live.", "Bigger games will open soon.", "Payment is not available yet." ].every((s) => NOT_OPEN.test(s)) && !NOT_OPEN.test(PAY_LINE), "the checker is blind");
+    for (const [f, t] of sources) c.check(`${f}: nothing says paying is not open yet (or coming soon, not live, will open)`, !NOT_OPEN.test(t), (t.match(new RegExp(".{0,40}" + NOT_OPEN.source + ".{0,40}", "i")) || [""])[0]);
+    const rawBad = allFiles(root).filter((f) => /\.(html|txt|json|js|xml|svg|webmanifest|css)$/.test(f) && NOT_OPEN.test(readFileSync(join(root, f), "utf8")));
+    c.check("no file of the build (raw text, including scripts and data) holds a 'not open yet' wording", rawBad.length === 0, rawBad.join(", "));
+
+    // 2. the one plain pay line is on the pages that explain paying, and in llms.txt, word for word
+    for (const f of ["index.html", "games.html", "pricing.html", "how-it-works.html", "terms.html"]) c.check(`${f}: carries the pay line word for word (up to 10 people needs no payment; bigger games with Moneypenny Credits; payment received by IT Services by Rajat Agarwal through Razorpay: UPI, card, net banking)`, shown(read(root, f)).includes(PAY_LINE), "missing or reworded");
+    c.check("llms.txt carries the pay line word for word", llms.includes(PAY_LINE), "missing or reworded");
+    c.check("the pay line itself has no we, our or us, no Rs and no tick box", !/\b(we|our|us)\b/i.test(PAY_LINE) && !/\bRs\b/.test(PAY_LINE) && !/tick/i.test(PAY_LINE), "pay line");
+    c.check("Moneypenny is named only as 'Moneypenny Credits' on every page and in llms.txt", sources.every(([, t]) => !/Moneypenny/i.test(t.split("Moneypenny Credits").join(" "))), "another way of naming it");
+
+    // 3. the only free wording is "Free up to 10 people" (the pay line's own words 'needs no payment' are allowed only inside the pay line)
+    const FREEISH = /\bfree\b|\bgratis\b|\bcomplimentary\b|\bno cost\b|\bat no charge\b|\bno charge\b|\bwithout (any )?(charge|cost)\b|\bcosts? nothing\b|\bzero[- ]cost\b|\bno fee\b|\bfreebie\b|\b(needs?|requires?) no payment\b|\bno payment (is )?(needed|required)\b|\bnothing to pay\b|\bpay nothing\b/i;
+    const rest = (/** @type {string} */ t) => t.split(PAY_LINE).join(" ").split(FREE).join(" ");
+    c.check("the check can see planted free wordings, and lets the pay line and the one allowed phrase pass", ["Try it for free.", "Free for up to 10 people.", "free up to 10 people", "No cost for small games.", "A small game needs no payment.", "Complimentary for 10 people."].every((s) => FREEISH.test(rest(s))) && !FREEISH.test(rest(PAY_LINE)) && !FREEISH.test(rest("Pick one. " + FREE + ".")), "the checker is blind");
+    for (const [f, t] of sources) c.check(`${f}: no free wording other than 'Free up to 10 people'`, !FREEISH.test(rest(t)), (rest(t).match(new RegExp(".{0,30}" + FREEISH.source + ".{0,30}", "i")) || [""])[0]);
+
+    // 4. no Rs anywhere (the rupee sign is the only way money is written in rupees)
+    const RS = /\bRs\b\.?|\bINR\b|\bRs\d/;
+    c.check("the check can see a planted Rs and INR, and lets the rupee sign and the word rupees pass", ["Rs 2,399", "Rs. 2399", "INR 2399", "Rs2399"].every((s) => RS.test(s)) && !RS.test("₹2,399") && !RS.test("Rupees and US dollars are shown side by side."), "the checker is blind");
+    for (const [f, t] of sources) c.check(`${f}: no Rs or INR in what a visitor reads`, !RS.test(t), (t.match(new RegExp(".{0,30}" + RS.source + ".{0,30}")) || [""])[0]);
+    const rawRs = allFiles(root).filter((f) => /\.(html|txt|js|xml|webmanifest)$/.test(f) && /\bRs\b/.test(readFileSync(join(root, f), "utf8")));
+    c.check("the two letters Rs are in no html, text, script or data file of the build", rawRs.length === 0, rawRs.join(", "));
+
+    // 5. every price shown is the games' price table (rupees and dollars side by side, in order), and nowhere else
+    const rupees = TABLE.map((r) => "₹" + r[1].toLocaleString("en-US")), dollars = TABLE.map((r) => "US$" + r[2]);
+    const tokens = (/** @type {string} */ t) => ({ inr: [...t.matchAll(/₹\s?(\d+(?:,\d{3})*)/g)].map((m) => "₹" + m[1]), usd: [...t.matchAll(/US\$\s?(\d+(?:,\d{3})*)/g)].map((m) => "US$" + m[1]), other: [...t.matchAll(/(?<!US)\$\s?\d|\bUSD\b|\bEUR\b|€|£/g)].map((m) => m[0]) });
+    const tablePairs = TABLE.map((r, i) => rupees[i] + "|" + dollars[i]);
+    const pairsOf = (/** @type {string} */ t) => [...t.matchAll(/(₹\d+(?:,\d{3})*) \/ (US\$\d+)/g)].map((m) => m[1] + "|" + m[2]);
+    const pricingShown = sources.find(([n]) => n === "pricing.html")?.[1] || "";
+    // the page body (not the meta words, which repeat three of the prices) and llms.txt: exactly the table, eight sizes, in order
+    for (const [f, t] of /** @type {[string, string][]} */ ([["pricing.html (the page body)", text(stripComments(read(root, "pricing.html"))).replace(/\s+/g, " ")], ["llms.txt", llms]])) {
+      const k = tokens(t);
+      c.check(`${f}: the rupee prices shown are exactly the table's eight, in order (${rupees.join(" ")})`, JSON.stringify(k.inr) === JSON.stringify(rupees), k.inr.join(" "));
+      c.check(`${f}: the dollar prices shown are exactly the table's eight, in order (${dollars.join(" ")})`, JSON.stringify(k.usd) === JSON.stringify(dollars), k.usd.join(" "));
+      c.check(`${f}: each rupee price sits next to its own dollar price (the pairs are the table's pairs)`, JSON.stringify(pairsOf(t)) === JSON.stringify(tablePairs), pairsOf(t).join(" "));
+      c.check(`${f}: no other currency sign or code`, k.other.length === 0, k.other.join(" "));
+    }
+    // the meta, og and twitter words of pricing.html repeat three of the prices: every one must be a table pair, and none may stand alone
+    { const k = tokens(pricingShown), p = pairsOf(pricingShown);
+      c.check("pricing.html (all shown words, meta included): every price is a pair of the table, and no rupee or dollar amount stands alone", p.length > 0 && p.every((x) => tablePairs.includes(x)) && k.inr.length === p.length && k.usd.length === p.length, k.inr.join(" ") + " / " + k.usd.join(" ")); }
+    c.check("the structured data of pricing.html lists the table's eight prices, rupees and dollars", (() => { const ld = JSON.parse((read(root, "pricing.html").match(/<script type="application\/ld\+json">(\{[\s\S]*?"OfferCatalog"[\s\S]*?\})<\/script>/) || [, "{}"])[1]); const got = (ld.itemListElement || []).map((/** @type {any} */ o) => [Number((o.name.match(/up to ([\d,]+)/i) || [, "0"])[1].replace(/,/g, "")), Number((o.priceSpecification.find((/** @type {any} */ s) => s.priceCurrency === "INR") || {}).price), Number((o.priceSpecification.find((/** @type {any} */ s) => s.priceCurrency === "USD") || {}).price)]); return JSON.stringify(got) === JSON.stringify(TABLE); })(), "structured data differs from the table");
+    for (const [f, t] of sources) {
+      if (f === "pricing.html" || f === "llms.txt") continue;
+      const k = tokens(t);
+      c.check(`${f}: shows no price at all (prices are on /pricing and llms.txt only)`, !k.inr.length && !k.usd.length && !k.other.length, [...k.inr, ...k.usd, ...k.other].join(" "));
+    }
+    c.check("the check can see a changed price and a planted old price", JSON.stringify(tokens("₹4,872 / US$67").inr) !== JSON.stringify([rupees[2]]) && OLD_PRICES.test("Up to 500 participants: ₹4,872") && OLD_PRICES.test("7882") && OLD_PRICES.test("2,872"), "the checker is blind");
+    const old = allFiles(root).filter((f) => !/\.(png|woff2|ico)$/.test(f) && OLD_PRICES.test(readFileSync(join(root, f), "utf8")));
+    c.check("2,872, 4,872 and 7,882 (also written without the comma) appear in no file of the build", old.length === 0, old.join(", "));
+
+    // 6. the privacy page (item 3): Lucky Draw is in the notice list; participant details 24 hours; winners and result record 365 days; billing records as the law requires
+    const priv = read(root, "privacy.html");
+    const rows = [...priv.matchAll(/<tr>[\s\S]*?<\/tr>/g)].map((m) => text(m[0]).replace(/\s+/g, " "));
+    c.check("privacy: the list of full notices names Lucky Draw and links to its privacy notice", /<a href="https:\/\/luckydraw\.corporatetambola\.com\/privacy">Lucky Draw<\/a>/.test(priv), "Lucky Draw missing from the list");
+    c.check("privacy: participant details row says within 24 hours after the game ends, auto-deleted", rows.some((r) => /^What Participant details:/.test(r) && /Within 24 hours after the game ends/.test(r) && /Auto-deleted/.test(r)), rows.join(" | ").slice(0, 200));
+    c.check("privacy: the winners and the result record row says 365 days", rows.some((r) => /^What The winners and the result record:/.test(r) && /How long 365 days/.test(r)), rows.join(" | ").slice(0, 200));
+    c.check("privacy: the billing row says as the law requires, in the one sentence, with no we", rows.some((r) => /^What Billing records /.test(r) && /How long As the law requires/.test(r) && r.includes(BILLING)) && !/\bWe keep\b/.test(text(priv)), rows.join(" | ").slice(0, 200));
+    c.check("privacy: no other row keeps anything for a different time than the owner's rules (24 hours, 365 days, the law)", rows.slice(1).every((r) => /Within 24 hours|365 days|As the law requires|Until 365 days/.test(r)), rows.join(" | ").slice(0, 200));
   } },
   { id: "T27", name: "The small mark \u0967\u0969\u096F: exactly one at the top of every page (source and built), with the approved CSS, also in the share picture", async run({ c, root }) {
     // owner order of 25 Nov 2026, repeated 2 Dec 2026; markup and CSS are those of the open Mark 139 pull request (corporate-home #9)

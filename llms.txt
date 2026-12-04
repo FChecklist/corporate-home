@@ -14,7 +14,7 @@
 - Corporate Bingo: numbers are called out loud. Every participant gets a card on their phone, and the software finds every winner. Classic 75-number bingo on a 5 by 5 card. The organizer chooses the winning patterns: Line, Four Corners, X, Frame or Blackout. Free up to 10 people. Reached through the console: https://console.corporatetambola.com/
 - Corporate Lucky Draw: a live draw that picks the winners in front of everyone. Reached through the console: https://console.corporatetambola.com/
 
-All games are reached only through the console at https://console.corporatetambola.com/ . Right now, the console lets an organizer build a game. Free up to 10 people. Paying for bigger games in the console is not open yet.
+All games are reached only through the console at https://console.corporatetambola.com/ . A game of up to 10 people needs no payment: Free up to 10 people. Bigger games are paid in the console with Moneypenny Credits. Payment is received by IT Services by Rajat Agarwal through Razorpay (UPI, card, net banking).
 
 ## How it works
 
@@ -46,7 +46,7 @@ Corporate Housie (Tambola) and Bingo. No one knows the next number: not the orga
 
 ## Privacy
 
-- Everything about the participants, including invited IDs, is auto-deleted within 24 hours after the game ends. Billing data is kept for audit and tax reasons.
+- Everything about the participants, including invited IDs, is auto-deleted within 24 hours after the game ends. Billing records are kept as the law requires.
 - People are invited by ID only. No names, no mobile numbers and no personal details are needed.
 - Data is encrypted in transit and at rest.
 - No advertising trackers. Data is never sold. Participants are never e-mailed.
