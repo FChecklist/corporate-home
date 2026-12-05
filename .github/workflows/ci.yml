@@ -32,6 +32,8 @@ jobs:
         run: node tests/server-close.mjs
       - name: Shared Corporate Games bar is unchanged from the approved copy
         run: node tests/gamesbar-checksum.mjs
+      - name: Refund words (owner ruling 5 Dec 2026, Moneypenny games credit for 365 days)
+        run: node tests/refund-words.mjs
       - name: Colour contrast of every text pair, in every look and scheme
         run: npm run contrast
       - name: Install Chromium (the link check and the tests both open a real browser)
