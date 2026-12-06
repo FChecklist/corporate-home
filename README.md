@@ -60,7 +60,7 @@ npm run typecheck   # TypeScript checks the site's JavaScript
 npm run build       # refuses a wrong version, missing page, page missing from sitemap
 npm run contrast    # every text colour pair, every look and scheme
 npm run links       # every link, anchor and file; outside links only on the allowed list
-npm test            # T01-T31 in real Chromium, on dist/ (T31, version 2.6.3: paying is open, the one pay line, only "Free up to 10 people", no Rs, prices = the games' price table)
+npm test            # T01-T32 in real Chromium, on dist/ (T31, version 2.6.3: paying is open, the one pay line, only "Free up to 10 people", no Rs, prices = the games' price table)
 npm run falsify     # breaks each behaviour on purpose; each test must go red
 ```
 CI: `.github/workflows/ci.yml`. Knowledge file for the next person: `docs/KNOWLEDGE.md`. Sign-in is on console.corporatetambola.com only; this site links there and has no login or payment.

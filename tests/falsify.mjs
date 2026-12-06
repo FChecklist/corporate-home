@@ -47,7 +47,7 @@ export const MUTATIONS = {
   T11: [{ file: "index.html", find: 'aria-label="Corporate Bingo"><svg class="gb"', replace: 'aria-label="Open Bingo"><svg class="gb"', why: "a link's spoken name no longer contains the words you can see" },
          { file: "site.css", find: "--muted:#5C3B43", replace: "--muted:#C9B7A5", why: "light mode grey text is too pale" }],
   T12: [{ file: "sw.js", find: '"/privacy", ', replace: "", why: "a page is no longer saved for offline" }],
-  T13: [{ file: "index.html", find: '<link rel="stylesheet" href="/site.css?v=10">', replace: '<link rel="stylesheet" href="/site.css?v=10"><script src="https://stats.example.com/a.js"></script>', why: "an outside tracker is added" },
+  T13: [{ file: "index.html", find: '<link rel="stylesheet" href="/site.css?v=11">', replace: '<link rel="stylesheet" href="/site.css?v=11"><script src="https://stats.example.com/a.js"></script>', why: "an outside tracker is added" },
         { file: "_headers", find: "connect-src 'self' https://console.corporatetambola.com;", replace: "connect-src 'self' https://*.corporatetambola.com;", why: "the policy lets the page connect to every sub-site, not just the console" }],
   T15: [{ file: "site.css", find: "scroll-padding-top:calc(var(--bar) + 20px)", replace: "scroll-padding-top:0", why: "a heading jumped to hides behind the sticky top bar" }],
   T14: [{ file: "site.js", find: 'localStorage.setItem("cg-theme", next)', replace: "void next", why: "the choice is no longer remembered" }],
@@ -114,12 +114,19 @@ export const MUTATIONS = {
         { file: "gate.js", find: "if (j && j.signedIn === true) set(true);", replace: "if (j && j.email) document.title = String(j.email); if (j && j.signedIn === true) set(true);", why: "the page reads the visitor's e-mail from the answer" },
         { file: "gate.js", find: ".catch(function () { window.clearTimeout(timer); /* blocked, offline, slow or odd: the page stays as it is */ });", replace: ".catch(function (e) { window.clearTimeout(timer); throw e; });", why: "a blocked or failed answer raises an error in the page" },
         { file: "gate.js", find: "var ME = \"https://console.corporatetambola.com/api/me\";", replace: "var ME = \"https://console.corporatetambola.com/api/me\"; try { document.cookie.length; } catch (e) { /* x */ }", why: "the page reads cookies" },
-        { file: "site.css", find: "nav.main a.btn[data-gate]{min-width:10rem;", replace: "nav.main a.btn[data-gate]{min-width:0;", why: "the Sign in button is narrower than Open console, so the top bar jumps" },
+        { file: "site.css", find: "nav.main a.btn[data-gate]{min-width:10rem;", replace: "nav.main a.btn[data-gate]{min-width:0;", why: "the Sign in button is narrower than Open Console, so the top bar jumps" },
         { file: "site.css", find: "line-height:1.5;height:1.5em;", replace: "line-height:1.5;height:auto;", why: "the Signed in line is not reserved, so the front page jumps down" },
         { file: "index.html", find: '<p class="signed-note" id="signed-note" role="status"></p>', replace: "", why: "the front page has nowhere to say Signed in" },
-        { file: "gate.js", find: "if (signedIn) openConsole(a); else a.textContent", replace: "if (false) openConsole(a); else a.textContent", why: "the buttons never change to Open console" },
+        { file: "gate.js", find: "if (signedIn) openConsole(a); else a.textContent", replace: "if (false) openConsole(a); else a.textContent", why: "the buttons never change to Open Console" },
         { file: "privacy.html", find: "and Safari may close the door sooner", replace: "and nothing else changes it", why: "the privacy line no longer mentions Safari" },
         { file: "privacy.html", find: "one plain question to your console when a page opens: are you signed in? The answer only changes the Sign in button, and it is never saved on your device.", replace: "nothing.", why: "the privacy page hides that the question is asked" }],
+
+  // ---- 2.6.5: Open Console (T32); each break puts the old bug back ----
+  T32: [{ file: "gate.js", find: 'var t = document.createElement("span"); t.className = "oc-t";', replace: 'var t = a; t.className = "";', why: "the two words are flex items again and the trailing-space style comes back: the bar can swallow the space" },
+        { file: "gate.js", find: "a.appendChild(t);", replace: 'o.textContent = "Open "; a.appendChild(o); a.appendChild(c);', why: "the 2.6.4 bug back: a trailing space inside the first span, as two flex items, which the bar drops, so it reads Openconsole" },
+        { file: "gate.js", find: 'c.textContent = "Console";', replace: 'c.textContent = "console";', why: "the top-bar word is a small c again" },
+        { file: "gate.js", find: 'a.textContent = "Open Console"; return;', replace: 'a.textContent = "Open console"; return;', why: "the page and bottom-bar buttons have a small c again" },
+        { file: "gate.js", find: 'a.setAttribute("aria-label", "Signed in. Open Console")', replace: 'a.setAttribute("aria-label", "Signed in. Open console")', why: "the spoken name has a small c again" }],
 
   // ---- 2.4.1: llms.txt (T25) ----
   T25: [{ file: "llms.txt", find: "- Up to 250 participants (most chosen): ₹3,499 / US$51", replace: "- Up to 250 participants (most chosen): ₹3,499 / US$50", why: "a price in llms.txt differs from the table" },
