@@ -40,9 +40,11 @@ assert.match(read(on, "games.html"), /Three games for company events: Corporate 
 assert.match(read(on, "index.html"), /<h2>Three games your people already know\.<\/h2>/);
 assert.match(read(on, "index.html"), /<li><a class="g-draw" href="https:\/\/console\.corporatetambola\.com\/\?from=home&amp;visit=first&amp;demo=luckydraw"/); assert.doesNotMatch(read(on, "index.html"), /soon-tile|Coming soon/);
 for (const f of ["index.html", "games.html", "pricing.html", "contact.html", "how-it-works.html", "for-hr.html", "privacy.html", "404.html", "offline.html", "changes.html"]) { assert.doesNotMatch(read(on, f), /coming soon/i, f); assert.doesNotMatch(read(on, f), /href="https:\/\/(housie|bingo|luckydraw)\.corporatetambola\.com\/?"/, f + ": a game's own site is not a way in (console only)"); }
-const NOT_OPEN = /Paying for bigger games in the console is not open yet/;
-for (const f of ["index.html", "games.html", "pricing.html"]) { assert.match(read(on, f), NOT_OPEN, f + ": says plainly that paying in the console is not open yet"); assert.match(read(on, f), /Free up to 10 people./, f); }
-assert.match(readFileSync(join(root, "llms.txt"), "utf8"), NOT_OPEN, "llms.txt says the same");
+const PAY_LINE = "A game of up to 10 people needs no payment: Free up to 10 people. Bigger games are paid in the console with Moneypenny Credits. Payment is received by IT Services by Rajat Agarwal through Razorpay (UPI, card, net banking)."; // owner order 4 Dec 2026: paying is open
+const NOT_OPEN = /not (yet )?open|not yet (live|available)|coming soon|will (soon )?open/i;
+const flat = (t) => t.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+for (const f of ["index.html", "games.html", "pricing.html", "how-it-works.html", "terms.html"]) { assert.ok(flat(read(on, f)).includes(PAY_LINE), f + ": carries the pay line (paying is open)"); assert.doesNotMatch(read(on, f), NOT_OPEN, f + ": no 'not open yet' wording"); assert.match(read(on, f), /Free up to 10 people/, f); }
+assert.ok(flat(readFileSync(join(root, "llms.txt"), "utf8")).includes(PAY_LINE), "llms.txt carries the pay line"); assert.doesNotMatch(readFileSync(join(root, "llms.txt"), "utf8"), NOT_OPEN, "llms.txt: no 'not open yet' wording");
 for (const f of ["index.html", "games.html", "pricing.html", "how-it-works.html", "for-hr.html"]) assert.doesNotMatch(read(on, f), /payment (is|are) (now )?live|paid games (are|is) (now )?(live|open)|\bcomplete\b/i, f + ": no claim that payment or paid games are live, and no 'complete'");
 ok("ON: three cards and rows (Tambola, Bingo, Lucky Draw), copy says three games, footer and choose-a-game lists keep the three");
 const bar = read(on, "gamesbar.js");

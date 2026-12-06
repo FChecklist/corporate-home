@@ -1,0 +1,82 @@
+// Refund words (version 2.6.4, owner ruling 5 Dec 2026; BOSS wording decision 5 Dec 2026). No browser, no packages: plain Node.
+// Run: node tests/refund-words.mjs
+// The owner's chain for games: any website / any product -> console -> Moneypenny -> IT Services by Rajat Agarwal -> Razorpay.
+// A cancelled paid game comes back as Moneypenny Credits (the only allowed name, 4 Dec order, T20/T31), valid for 365 days,
+// ending at the end of the 365th day.
+// This test fails if:
+//  - the owner's sentence is missing from the Payments part of /terms (source and built);
+//  - the old "stays with the game as credit" wording is back in any source or built text file;
+//  - ANY sentence on any page, in llms.txt or in a version.json note speaks of a refund, money back, cancelling, expiry,
+//    validity or credit(s) (other than the plain name "Moneypenny Credits") and is not the owner's sentence or one of the
+//    few listed pointer sentences (links to the refund policy, the /changes note that points to /terms).
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+export const REFUND_LINE = "If you cancel a paid game before it starts, your payment comes back as Moneypenny Credits, valid for 365 days. Unused credits end at the end of the 365th day.";
+export const OLD_WORDS = [/stays with the game as credit/i, /as credit for 365 days/i, /Moneypenny games credit/i];
+/** words that make a sentence a refund or credit sentence */
+export const REFUND_TALK = /\b(refund\w*|money back|repaid|repay\w*|reimburs\w*|cancel\w*|expir\w*|unused|valid for|returned to you|comes? back as|credits?)\b/i;
+/** sentences that only point to where the refund rule lives; they make no refund or credit promise of their own */
+export const POINTERS = [
+  "Refunds and terms",
+  "The refund policy is kept on the Corporate Housie (Tambola) site.",
+  "Refund policy",
+  "See the prices or read the refund policy.",
+  "The Terms page now says in plain words what happens to your payment if you cancel a paid game before it starts.",
+];
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const dist = join(root, "dist");
+const TEXT = /\.(html|js|xml|txt|svg|webmanifest|json)$/;
+const SKIP = new Set([".git", "node_modules", "tests", "docs", "tools", "dist"]);
+const walk = (d) => readdirSync(d).flatMap((n) => (SKIP.has(n) ? [] : statSync(join(d, n)).isDirectory() ? walk(join(d, n)) : [join(d, n)]));
+const shown = (html) => html.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<\/?(a|span|strong|em|b|i|abbr)\b[^>]*>/gi, "").replace(/<(h[1-6]|li|p|td|th|tr|div|section|ul)\b[^>]*>/gi, "\n").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&");
+const payments = (html) => { const m = html.match(/<h2 id="payments">[\s\S]*?<\/section>/); return m ? shown(m[0]).replace(/\s+/g, " ") : ""; };
+/** split text into sentences, keeping the owner's two-sentence line whole */
+const sentences = (text) => text.split(REFUND_LINE).flatMap((part, i, all) => [...part.split(/\n+|(?<=[.!?])\s+/), ...(i < all.length - 1 ? [REFUND_LINE] : [])]).map((s) => s.replace(/\s+/g, " ").trim()).filter(Boolean);
+/** the refund or credit sentences in a text that are neither the owner's line nor a listed pointer */
+export const strayRefundSentences = (text) => sentences(text).filter((s) => s !== REFUND_LINE && !POINTERS.includes(s) && REFUND_TALK.test(s.split("Moneypenny Credits").join(" ")));
+let n = 0; const ok = (name) => { n++; console.log("PASS " + name); };
+
+/** problems in one folder (source root or dist) */
+export function problems(dir) {
+  const out = [];
+  const termsPath = join(dir, "terms.html");
+  if (!existsSync(termsPath)) out.push("terms.html missing");
+  else if (!payments(readFileSync(termsPath, "utf8")).includes(REFUND_LINE)) out.push("terms.html Payments part lacks the owner's refund sentence");
+  for (const p of walk(dir)) {
+    if (!TEXT.test(p) || /package(-lock)?\.json$/.test(p)) continue;
+    const rel = p.slice(dir.length + 1).replace(/\\/g, "/");
+    const raw = readFileSync(p, "utf8");
+    for (const re of OLD_WORDS) if (re.test(raw)) out.push(rel + ": old wording " + re);
+    let texts = [];
+    if (rel.endsWith(".html")) texts = [shown(raw)];
+    else if (rel === "llms.txt") texts = [raw];
+    else if (rel === "version.json") texts = (JSON.parse(raw).changes || []).map((c) => c.what);
+    for (const t of texts) for (const s of strayRefundSentences(t)) out.push(rel + ": a refund or credit sentence that is not the owner's: " + JSON.stringify(s));
+  }
+  return out;
+}
+
+// self-checks: the checkers go red on planted wordings, and stay quiet on the allowed ones
+{
+  const terms = readFileSync(join(root, "terms.html"), "utf8");
+  assert.ok(!payments(terms.replace(REFUND_LINE, "A cancelled paid game stays with the game as credit for 365 days.")).includes(REFUND_LINE)); ok("self-check: the Payments reader sees a missing sentence");
+  assert.ok(OLD_WORDS.some((re) => re.test("A cancelled paid game stays with the game as credit for 365 days."))); ok("self-check: the old wording is caught");
+  for (const bad of ["Refunds are made within 7 days.", "You get your money back if the game does not start.", "A cancelled game keeps its credit.", "Unused Moneypenny Credits expire after a year.", "Moneypenny Credits are valid for 180 days."])
+    assert.equal(strayRefundSentences("Some text. " + bad + " More text.").length, 1, bad);
+  ok("self-check: five planted refund or credit sentences (refund, money back, cancelled credit, expiry, validity) are each caught");
+  assert.deepEqual(strayRefundSentences("Bigger games are paid in the console with Moneypenny Credits. " + REFUND_LINE + " Refund policy"), []); ok("self-check: the pay line, the owner's line and a pointer pass");
+}
+
+const src = problems(root);
+assert.deepEqual(src, [], "source:\n" + src.join("\n")); ok("source: /terms Payments carries the owner's sentence; no other refund or credit sentence in any page, llms.txt or version.json note");
+
+execFileSync(process.execPath, [join(root, "tools/build.mjs")], { cwd: root, stdio: "pipe" });
+const built = problems(dist);
+assert.deepEqual(built, [], "dist:\n" + built.join("\n")); ok("built site: the same, including /changes and /version.json");
+
+console.log(`\nrefund-words: ${n} checks passed`);
