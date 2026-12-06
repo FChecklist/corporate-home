@@ -2,6 +2,8 @@
 
 The one page that shows all Corporate Games products. Plain HTML, CSS and a little JavaScript. One small build step (`tools/build.mjs`, plain Node, no packages) copies the site to `dist/` and writes `version.json`. No framework, no outside request, no cookie unless the visitor says yes (cookie choice, `consent.js`). Design brief and the list of every claim with its source: `C:\ct\test-sites\docs-games\HOME_SITE_DESIGN.md`.
 
+Current version: 2.6.5 (the top-bar button now reads Open Console; see version.json and CHANGELOG.md).
+
 ## Files
 - `index.html`, `games.html`, `how-it-works.html`, `for-hr.html`, `pricing.html`, `privacy.html`, `contact.html`, `404.html`, `offline.html`
 - `site.css` (one stylesheet; two looks, Retro and Modern, each light and dark, as token sets at the top; phone design below 900 px with a tablet layer at 600-899 px, laptop design from 900 px), `theme.js` (runs first: look and light/dark), `site.js` (menu, light/dark button, look button, offline copy), `consent.js` (cookie choice), `gate.js` (Sign in / Start links to the one console), `version.json` (hand-kept version and what's new; `changes.html` is filled from it), `gamesbar.js/css` (the shared Corporate Games bar: never edit here, copy from the canonical folder), `sw.js` (offline copy)
@@ -60,7 +62,7 @@ npm run typecheck   # TypeScript checks the site's JavaScript
 npm run build       # refuses a wrong version, missing page, page missing from sitemap
 npm run contrast    # every text colour pair, every look and scheme
 npm run links       # every link, anchor and file; outside links only on the allowed list
-npm test            # T01-T31 in real Chromium, on dist/ (T31, version 2.6.3: paying is open, the one pay line, only "Free up to 10 people", no Rs, prices = the games' price table)
+npm test            # T01-T32 in real Chromium, on dist/ (T31, version 2.6.3: paying is open, the one pay line, only "Free up to 10 people", no Rs, prices = the games' price table)
 npm run falsify     # breaks each behaviour on purpose; each test must go red
 ```
 CI: `.github/workflows/ci.yml`. Knowledge file for the next person: `docs/KNOWLEDGE.md`. Sign-in is on console.corporatetambola.com only; this site links there and has no login or payment.
