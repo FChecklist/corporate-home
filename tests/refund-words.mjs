@@ -15,6 +15,8 @@ import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+/** the approved Terms 2.3 sentence, copied from Corporate Housie (Tambola) apps/web/public/terms.html:54; kept identical to tests/terms-2-3-sentence.mjs */
+export const TERMS_2_3 = "A game that is stopped because it is outside these terms (section 8): the payment stays as credit.";
 export const REFUND_LINE = "If you cancel a paid game before it starts, your payment comes back as Moneypenny Credits, valid for 365 days. Unused credits end at the end of the 365th day.";
 export const OLD_WORDS = [/stays with the game as credit/i, /as credit for 365 days/i, /Moneypenny games credit/i];
 /** words that make a sentence a refund or credit sentence */
@@ -38,7 +40,7 @@ const payments = (html) => { const m = html.match(/<h2 id="payments">[\s\S]*?<\/
 /** split text into sentences, keeping the owner's two-sentence line whole */
 const sentences = (text) => text.split(REFUND_LINE).flatMap((part, i, all) => [...part.split(/\n+|(?<=[.!?])\s+/), ...(i < all.length - 1 ? [REFUND_LINE] : [])]).map((s) => s.replace(/\s+/g, " ").trim()).filter(Boolean);
 /** the refund or credit sentences in a text that are neither the owner's line nor a listed pointer */
-export const strayRefundSentences = (text) => sentences(text).filter((s) => s !== REFUND_LINE && !POINTERS.includes(s) && REFUND_TALK.test(s.split("Moneypenny Credits").join(" ")));
+export const strayRefundSentences = (text) => sentences(text).filter((s) => s !== REFUND_LINE && s !== TERMS_2_3 && !POINTERS.includes(s) && REFUND_TALK.test(s.split("Moneypenny Credits").join(" ")));
 let n = 0; const ok = (name) => { n++; console.log("PASS " + name); };
 
 /** problems in one folder (source root or dist) */
