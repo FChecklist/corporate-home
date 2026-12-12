@@ -34,7 +34,8 @@ ok("built site: dist/terms.html carries the same sentence");
 // and Bingo is named as covered. Checked in the source page only (the built page is generated from it).
 assert.equal(src.includes('href="https://housie.corporatetambola.com/terms">Housie Terms</a>'), true, "source must link the Housie Terms for section 8");
 assert.equal(src.split("The same applies to Bingo.").length - 1, 2, "source must say twice that the same applies to Bingo (cancelled and stopped cases)");
-assert.equal(src.includes("valid for 365 days. Unused credits end at the end of the 365th day."), true, "cancelled-game case keeps its existing 365-day wording");
+assert.equal(src.includes("A paid game can be cancelled until its start time. It then stays with the Organizer as Moneypenny Credits for a new game of the same kind, in the same currency, within the same 365 days from the date of payment. Unused Moneypenny Credits lapse at the end of day 365, and an e-mail is sent before it lapses."), true, "cancelled-game case carries the Housie 2.3 wording");
+assert.equal(src.includes("IT Services is the software provider only. It does not organize, conduct or take part in any game. Prizes, if any, are the Organizer's own."), true, "game rules line carries the Housie 1.1 and 8.4 wording");
 ok("source: two cases separate, section 8 linked to the Housie Terms, Bingo named");
 
 console.log(`\nterms-2-3-sentence: ${n} checks passed`);
