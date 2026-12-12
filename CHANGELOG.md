@@ -2,6 +2,14 @@
 
 Reconstructed on 20 Nov 2026 from git history, tags and the live `/version.json` (https://home.corporatetambola.com/version.json). Before this file there was no changelog and no version policy; entries below the live one are approximate (dates from tags and commits). Unknown values are written "unknown", not guessed. From now on follow the standard: marketing-ledger plans/VERSION-AND-KNOWLEDGE-STANDARD-2026-11-20.md section 2.2 (newest first; Added/Changed/Fixed; what, where, PR, two audit PASS ids, rollback id).
 
+## 2.6.6 (12 Dec 2026) - deployed 12 Dec 2026 (Pages production, commit ffea484 rebased onto live 2.6.5 as fix/home-266-on-265)
+Terms payments: the approved Housie clause 2.3 sentence, word for word, copied from Corporate Housie (Tambola) live `/terms` (section 2.3 "Credit instead of a refund"): "A game that is stopped because it is outside these terms (section 8): the payment stays as credit." The Housie Terms section 8 is named with a link, because this page has no numbered sections. The two cases are separate: a game cancelled before it starts uses the live Housie 2.3 wording (it stays with the Organizer as Moneypenny Credits for a new game of the same kind, within the same 365 days, with an e-mail before it lapses); a game stopped after it started = the payment stays as credit (no new expiry). The same applies to Bingo. The game rules line now says IT Services is the software provider only and that prizes, if any, are the Organizer's own (live Housie 1.1, 8.3, 8.4). Decision DEC-P05-004.
+- Changed: `terms.html`, Payments part and the Game rules line. No price, payee, Razorpay line or payment code touched.
+- Changed: `tests/terms-2-3-sentence.mjs` and `tests/refund-words.mjs` check the new exact text.
+- Version: 2.6.6 in `version.json`, `package.json`, `package-lock.json`. `sw.js` cache `home-v19`.
+- `version.json`: the 2.6.6 wording change is written into the 2.6.4-01 entry, not a new entry, so the newest ten entries (the language entry, `/changes`) stay as before. History entry 2.1.0-04 is restored (the list is at 20 again).
+- Audits: pending re-audit on the new commit. Rollback: Pages Production 2f1cd871-e4f3-49bd-8c5d-8d2bc15143f1 (verified 12 Dec, commit 896ba88).
+
 ## 2.6.5 (6 Dec 2026) - NOT deployed, branch `home-2.6.5-open-console` (cut from `home-2.6.4-refund-words` head `ce27a94`, because 2.6.4 is not merged yet; live is 2.6.3)
 Owner report of 6 Dec 2026: the top-bar button reads "Openconsole". It must read "Open Console".
 - Fixed: `gate.js` `openConsole()`. The top-bar button is an inline-flex box, which drops a space at the end of a flex item, so "Open " + "console" in two spans ran together. The two words now sit inside one inner span (`oc-t`) as ordinary inline text with a real space between them, so the bar shows, copies and reads "Open Console". The other (page and bottom-bar) buttons and the aria-label now say "Open Console" and "Signed in. Open Console" (capital C).
