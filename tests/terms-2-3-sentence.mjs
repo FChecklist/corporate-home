@@ -30,4 +30,11 @@ const built = readFileSync(join(root, "dist", "terms.html"), "utf8");
 assert.ok(built.includes(TERMS_2_3), "built dist/terms.html lacks the approved section 2.3 sentence");
 ok("built site: dist/terms.html carries the same sentence");
 
+// Home 2.6.6 (audit round 2): the two cases are separate sentences, the section 8 pointer names the Housie Terms with a link,
+// and Bingo is named as covered. Checked in the source page only (the built page is generated from it).
+assert.equal(src.includes('href="https://housie.corporatetambola.com/terms">Housie Terms</a>'), true, "source must link the Housie Terms for section 8");
+assert.equal(src.split("The same applies to Bingo.").length - 1, 2, "source must say twice that the same applies to Bingo (cancelled and stopped cases)");
+assert.equal(src.includes("valid for 365 days. Unused credits end at the end of the 365th day."), true, "cancelled-game case keeps its existing 365-day wording");
+ok("source: two cases separate, section 8 linked to the Housie Terms, Bingo named");
+
 console.log(`\nterms-2-3-sentence: ${n} checks passed`);
