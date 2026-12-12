@@ -7,7 +7,7 @@ Terms payments: the approved Housie clause 2.3 sentence, word for word, copied f
 - Changed: `terms.html`, Payments part only. No price, payee, Razorpay line or payment code touched.
 - Changed: `tests/terms-2-3-sentence.mjs` and `tests/refund-words.mjs` check the new exact text.
 - Version: 2.6.6 in `version.json`, `package.json`, `package-lock.json`. `sw.js` cache `home-v19`.
-- Dropped from `version.json`: history entry 2.1.0-04 (the fair-play line). It was dropped so the list keeps its 20-entry cap (tools/build.mjs). The entry is still in git history.
+- `version.json`: the 2.6.6 wording change is written into the 2.6.4-01 entry, not a new entry, so the newest ten entries (the language entry, `/changes`) stay as before. History entry 2.1.0-04 is restored (the list is at 20 again).
 - Audits: pending re-audit on the new commit. Rollback: Pages Production 2f1cd871-e4f3-49bd-8c5d-8d2bc15143f1 (verified 12 Dec, commit 896ba88).
 
 ## 2.6.4 (5 Dec 2026) - NOT deployed, pushed to branch `home-2.6.4-refund-words`
