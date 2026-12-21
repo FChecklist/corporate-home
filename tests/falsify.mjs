@@ -15,7 +15,10 @@ import { runCases } from "./run.mjs";
 const HERE = dirname(fileURLToPath(import.meta.url)), SITE = resolve(HERE, "..");
 
 // the version the T21 breaks target is read from version.json, never typed here
-const VERSION = JSON.parse(readFileSync(join(SITE, "version.json"), "utf8")).version;
+const VERSION_JSON = JSON.parse(readFileSync(join(SITE, "version.json"), "utf8"));
+const VERSION = VERSION_JSON.version;
+// the newest change is always one of the 10 the /changes page shows; the leak break below must hit that one, not a fixed old entry
+const NEWEST_ID = VERSION_JSON.changes[0].id;
 
 export const MUTATIONS = {
   T01: [{ file: "index.html", find: 'href="/for-hr"', replace: 'href="/for-hr-gone"', why: "a menu link points at a page that does not exist" }],
@@ -89,7 +92,7 @@ export const MUTATIONS = {
         { file: "CHANGELOG.md", find: `## ${VERSION} (`, replace: "## 1.9.9 (", why: "no CHANGELOG entry for this version (build must refuse)" },
         { file: "_headers", find: "/version.json\n  Cache-Control: no-store", replace: "/version.json\n  Cache-Control: public, max-age=86400", why: "version.json may be cached for a day" },
         { file: "changes.html", find: "<!--changes-->", replace: "<!--changes-gone-->", why: "the /changes page loses its list marker (build must refuse)" },
-        { file: "version.json", find: '"what": "If your browser sends a privacy signal', replace: '"what": "Fixed a CSP token leak in gate.js (commit 5df73d2a328e); If your browser sends a privacy signal', why: "internal details leak into the public What's new list" }],
+        { file: "version.json", find: `"id": "${NEWEST_ID}", "what": "`, replace: `"id": "${NEWEST_ID}", "what": "Fixed a CSP token leak in gate.js (commit 5df73d2a328e); `, why: "internal details leak into the public What's new list" }],
 
   // ---- 2.1.0: honest offline copy, privacy signal, 360 px (T22, T23) ----
   T22: [{ file: "sw.js", find: 'self.addEventListener("install", (e) => { e.waitUntil(self.skipWaiting()); });', replace: 'self.addEventListener("install", (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });', why: "the helper starts saving by itself when installed, before any Yes" },
