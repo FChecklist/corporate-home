@@ -17,7 +17,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const REFUND_LINE = "Payments are non-refundable once confirmed. If a payment is taken but the service is not delivered, contact support with your order reference, and we will resolve it as set out in these terms.";
+export const REFUND_LINE = "Payments are non-refundable once confirmed. If a payment is taken but the service is not delivered, contact support with your order reference, and it will be resolved as set out in these terms.";
 export const OLD_WORDS = [/stays with the game as credit/i, /as credit for 365 days/i, /Moneypenny games credit/i, /comes back as Moneypenny Credits/i, /Unused credits end at the end/i];
 /** words that make a sentence a refund or credit sentence */
 export const REFUND_TALK = /\b(refund\w*|money back|repaid|repay\w*|reimburs\w*|cancel\w*|expir\w*|unused|valid for|returned to you|comes? back as|credits?)\b/i;
