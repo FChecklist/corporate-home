@@ -1,4 +1,6 @@
-// Refund words (version 2.6.4, owner ruling 5 Dec 2026; BOSS wording decision 5 Dec 2026). No browser, no packages: plain Node.
+// Refund words (version 2.6.4, owner ruling 5 Dec 2026; BOSS wording decision 5 Dec 2026).
+// Updated 21 Dec 2026: the owner approved non-refund wording, which replaces the 5 Dec Moneypenny Credits sentence.
+// No browser, no packages: plain Node.
 // Run: node tests/refund-words.mjs
 // The owner's chain for games: any website / any product -> console -> Moneypenny -> IT Services by Rajat Agarwal -> Razorpay.
 // A cancelled paid game comes back as Moneypenny Credits (the only allowed name, 4 Dec order, T20/T31), valid for 365 days,
@@ -15,8 +17,8 @@ import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const REFUND_LINE = "If you cancel a paid game before it starts, your payment comes back as Moneypenny Credits, valid for 365 days. Unused credits end at the end of the 365th day.";
-export const OLD_WORDS = [/stays with the game as credit/i, /as credit for 365 days/i, /Moneypenny games credit/i];
+export const REFUND_LINE = "Payments are non-refundable once confirmed. If a payment is taken but the service is not delivered, contact support with your order reference, and it will be resolved as set out in these terms.";
+export const OLD_WORDS = [/stays with the game as credit/i, /as credit for 365 days/i, /Moneypenny games credit/i, /comes back as Moneypenny Credits/i, /Unused credits end at the end/i];
 /** words that make a sentence a refund or credit sentence */
 export const REFUND_TALK = /\b(refund\w*|money back|repaid|repay\w*|reimburs\w*|cancel\w*|expir\w*|unused|valid for|returned to you|comes? back as|credits?)\b/i;
 /** sentences that only point to where the refund rule lives; they make no refund or credit promise of their own */
