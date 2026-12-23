@@ -673,7 +673,13 @@ export const CASES_V2 = [
     const NOT_OPEN = /not (yet )?open|not open yet|not yet (open|live|available|ready|possible)|not live|isn['’]t (open|live|available)|yet to open|will (soon )?open|opens? soon|coming soon|soon be (open|live)|not available yet|payments? (is|are) (not|coming|off|closed|paused)|paid games (are|is) (not|coming)|paying[^.]{0,40}(is|are) (closed|off|paused)/i;
     c.check("the check can see planted 'not open yet' wordings (and lets the pay line pass)", [ "Paying for bigger games in the console is not open yet.", "Payment is coming soon.", "Paying is not yet live.", "Bigger games will open soon.", "Payment is not available yet." ].every((s) => NOT_OPEN.test(s)) && !NOT_OPEN.test(PAY_LINE), "the checker is blind");
     for (const [f, t] of sources) c.check(`${f}: nothing says paying is not open yet (or coming soon, not live, will open)`, !NOT_OPEN.test(t), (t.match(new RegExp(".{0,40}" + NOT_OPEN.source + ".{0,40}", "i")) || [""])[0]);
-    const rawBad = allFiles(root).filter((f) => /\.(html|txt|json|js|xml|svg|webmanifest|css)$/.test(f) && NOT_OPEN.test(readFileSync(join(root, f), "utf8")));
+    // HOME 2.6.5: the canonical bar v6 (never edited here) carries one label for a game marked "not ready yet" (soon: true). No game is marked so,
+    // so the label is never shown: it is left out of this raw scan, and the next check fails if any game in the bar is marked soon. The words the
+    // bar really shows are checked above (barText runs the bar).
+    const SOON_LABEL = 's.setAttribute("aria-label", g.name + " - coming soon");';
+    const rawText = (/** @type {string} */ f) => { const t = readFileSync(join(root, f), "utf8"); return f === "gamesbar.js" ? t.split(SOON_LABEL).join("") : t; };
+    const rawBad = allFiles(root).filter((f) => /\.(html|txt|json|js|xml|svg|webmanifest|css)$/.test(f) && NOT_OPEN.test(rawText(f)));
+    c.check("the games bar marks no game as coming soon (soon: true)", !/^\s*\{ id: "[^\n]*\bsoon\s*:\s*true/m.test(read(root, "gamesbar.js")), "a game in the bar is marked soon");
     c.check("no file of the build (raw text, including scripts and data) holds a 'not open yet' wording", rawBad.length === 0, rawBad.join(", "));
 
     // 2. the one plain pay line is on the pages that explain paying, and in llms.txt, word for word

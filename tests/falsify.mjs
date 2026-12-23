@@ -178,7 +178,8 @@ export const MUTATIONS = {
         { file: "index.html", find: "Every ticket on the participant&rsquo;s own phone", replace: "Every ticket on the player&rsquo;s own phone", why: "the old tagline is back" },
         { file: "llms.txt", find: "Every participant gets a ticket", replace: "Every player gets a ticket", why: "the word player is back in llms.txt" }],
   // ---- 2.6.3: paying is open (T31); each break puts one forbidden thing back or breaks the pay line / the price table
-  T31: [{ file: "pricing.html", find: "Bigger games are paid in the console with Moneypenny Credits.", replace: "Paying for bigger games in the console is not open yet.", why: "'not open yet' comes back on the pricing page" },
+  T31: [{ file: "gamesbar.js", find: 'badge: "cgb-draw" }', replace: 'badge: "cgb-draw", soon: true }', why: "the games bar marks Lucky Draw as coming soon" },
+        { file: "pricing.html", find: "Bigger games are paid in the console with Moneypenny Credits.", replace: "Paying for bigger games in the console is not open yet.", why: "'not open yet' comes back on the pricing page" },
         { file: "index.html", find: "Bigger games are paid in the console with Moneypenny Credits.", replace: "Paying for bigger games is coming soon.", why: "'coming soon' about paying comes back on the front page" },
         { file: "llms.txt", find: "Bigger games are paid in the console with Moneypenny Credits.", replace: "Paying for bigger games in the console is not yet live.", why: "'not yet live' comes back in llms.txt" },
         { file: "version.json", find: "Corporate Lucky Draw now works like Tambola and Bingo", replace: "Paying for bigger games in the console is not open yet. Corporate Lucky Draw now works like Tambola and Bingo", why: "the old note hides in a what-is-new text" },
