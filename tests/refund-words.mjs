@@ -1,5 +1,6 @@
 // Refund words (version 2.6.4, owner ruling 5 Dec 2026; BOSS wording decision 5 Dec 2026).
-// Updated 21 Dec 2026: the owner approved non-refund wording, which replaces the 5 Dec Moneypenny Credits sentence.
+// Home 2.6.6 (live, DEC-P05-004, 12 Dec 2026): the cancelled-game sentences are the live Housie 2.3 wording, word for word.
+// Merge 23 Dec 2026: the live line wins over the 21 Dec non-refund wording (PR 27), which was never deployed.
 // No browser, no packages: plain Node.
 // Run: node tests/refund-words.mjs
 // The owner's chain for games: any website / any product -> console -> Moneypenny -> IT Services by Rajat Agarwal -> Razorpay.
@@ -17,7 +18,10 @@ import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const REFUND_LINE = "Payments are non-refundable once confirmed. If a payment is taken but the service is not delivered, contact support with your order reference, and it will be resolved as set out in these terms.";
+/** the approved Terms 2.3 sentence, copied from Corporate Housie (Tambola) apps/web/public/terms.html:54; kept identical to tests/terms-2-3-sentence.mjs */
+export const TERMS_2_3 = "A game that is stopped because it is outside these terms (section 8): the payment stays as credit.";
+export const REFUND_LINE = "A paid game can be cancelled until its start time. It then stays with the Organizer as Moneypenny Credits for a new game of the same kind, in the same currency, within the same 365 days from the date of payment. Unused Moneypenny Credits lapse at the end of day 365, and an e-mail is sent before it lapses.";
+// merge 23 Dec 2026: the two older 5 Dec phrases stay banned too (they were added on the default branch on 21 Dec and do not clash with the live 2.6.6 text)
 export const OLD_WORDS = [/stays with the game as credit/i, /as credit for 365 days/i, /Moneypenny games credit/i, /comes back as Moneypenny Credits/i, /Unused credits end at the end/i];
 /** words that make a sentence a refund or credit sentence */
 export const REFUND_TALK = /\b(refund\w*|money back|repaid|repay\w*|reimburs\w*|cancel\w*|expir\w*|unused|valid for|returned to you|comes? back as|credits?)\b/i;
@@ -40,7 +44,13 @@ const payments = (html) => { const m = html.match(/<h2 id="payments">[\s\S]*?<\/
 /** split text into sentences, keeping the owner's two-sentence line whole */
 const sentences = (text) => text.split(REFUND_LINE).flatMap((part, i, all) => [...part.split(/\n+|(?<=[.!?])\s+/), ...(i < all.length - 1 ? [REFUND_LINE] : [])]).map((s) => s.replace(/\s+/g, " ").trim()).filter(Boolean);
 /** the refund or credit sentences in a text that are neither the owner's line nor a listed pointer */
-export const strayRefundSentences = (text) => sentences(text).filter((s) => s !== REFUND_LINE && !POINTERS.includes(s) && REFUND_TALK.test(s.split("Moneypenny Credits").join(" ")));
+// Home 2.6.6 (owner: "similar wording as in housie"): the three cancelled-game sentences are the live Housie 2.3 wording, word for word.
+export const HOUSIE_2_3_CANCEL = [
+  "A paid game can be cancelled until its start time.",
+  "It then stays with the Organizer as Moneypenny Credits for a new game of the same kind, in the same currency, within the same 365 days from the date of payment.",
+  "Unused Moneypenny Credits lapse at the end of day 365, and an e-mail is sent before it lapses.",
+];
+export const strayRefundSentences = (text) => sentences(text).filter((s) => s !== REFUND_LINE && s !== TERMS_2_3 && !HOUSIE_2_3_CANCEL.includes(s) && !POINTERS.includes(s) && REFUND_TALK.test(s.split("Moneypenny Credits").join(" ")));
 let n = 0; const ok = (name) => { n++; console.log("PASS " + name); };
 
 /** problems in one folder (source root or dist) */
