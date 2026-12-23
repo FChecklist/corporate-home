@@ -52,9 +52,14 @@ export const EXACT = {
   agree: "The agreement is electronic and is valid as such under section 10A of the Information Technology Act, 2000.",
   helpers: "Cloudflare hosts the website and keeps the database in its Asia-Pacific region. Resend sends e-mail to Organizers and Hosts. Razorpay takes the Organizer's payment, and the IT Services payment service records each payment for the invoice.",
   beacon: "A public source of random values is used for draws",
+  // audit round 1 of PR 33 (24 Dec 2026): the merged Lucky Draw 1.7.2 sentences, word for word
+  report: "An e-mail with a link to the game report is sent to the Organizer and the Hosts within 3 hours after the game.",
+  indemnity: "The Organizer holds IT Services and Rajat Agarwal harmless from any claim, loss or cost that arises from the Organizer's content, invitation lists, prizes, tax or use that is outside these terms, to the extent permitted by the Indian Contract Act, 1872.",
 };
+/** statements the games' code does not keep, or extra refund statements beside the owner's one sentence (audit of PR 33, round 1): never on /terms */
+export const NOT_TRUE = ["No other participant details are asked for", "No mobile number or e-mail address is taken or kept", "All information about participants is deleted within 24 hours", "and is not stored", "the report is not stored", "no row for any individual participant", "24, 36 and 72 hours", "after a bounce", "Game settings, prizes, time and the result summary", "Game pages are never tracked", "before paying", "visit counter", "Credit instead of a refund", "An approved refund is started", "keeps its time", "section 2 applies", "You can change your answer"];
 /** the owner's retention table (D-15 answer A, rule v1.2): [what, how long, then] rows that must be in the table */
-export const D15 = [["Participant data, codes, invitation records and requests", "Within 24 hours after the game ends", "Auto-deleted"], ["The winners' record: who won which prize place", "365 days", "Auto-deleted"], ["The who-played record", "365 days", "Auto-deleted"], ["Payer details and invoices", "As the law requires", "Billing records are kept as the law requires."]];
+export const D15 = [["Participant data, codes, invitation records and requests", "Within 24 hours after the game ends", "Auto-deleted"], ["The winners' record: who won which prize place", "365 days", "Auto-deleted"], ["Details a winner confirms to receive a prize", "365 days", "Auto-deleted"], ["The who-played record", "365 days", "Auto-deleted"], ["Payer details and invoices", "As the law requires", "Billing records are kept as the law requires."]];
 
 /** what is wrong with one /terms page; [] when it is right */
 export function termsProblems(html) {
@@ -68,6 +73,8 @@ export function termsProblems(html) {
   const t = shown(html);
   for (const [k, s] of Object.entries(EXACT)) if (!t.includes(s)) bad.push("missing, word for word: " + k);
   if (t.split(EXACT.refund).length !== 2) bad.push("the refund sentence is not there exactly once");
+  for (const w of NOT_TRUE) if (t.includes(w)) bad.push("a statement the code does not keep, or an extra refund statement: " + w);
+  if (!/<h3 id="payments-credit">2\.3 Credit<\/h3>/.test(html)) bad.push('the 2.3 heading is not "2.3 Credit" (merged Bingo 1.9.3)');
   const part = (id) => { const m = html.match(new RegExp('<h2 id="' + id + '">[\\s\\S]*?</section>')); return m ? shown(m[0]) : ""; };
   if (!part("payments").includes(EXACT.refund) || !part("payments").includes(EXACT.gst)) bad.push("the refund or GST line is not in Payments and Credit");
   if (!part("acceptable-use").includes(EXACT.betting)) bad.push("the betting clause is not in Acceptable use");
@@ -114,6 +121,8 @@ group("the one document: nine parts in order at stable addresses, every smaller 
   assert.ok(termsProblems(t.replace("<td><span class=\"lab\">How long</span>365 days</td><td><span class=\"lab\">Then</span>Auto-deleted</td></tr>\n<tr><td><span class=\"lab\">What</span>Payer", "<td><span class=\"lab\">How long</span>Within 24 hours after the game ends</td><td><span class=\"lab\">Then</span>Auto-deleted</td></tr>\n<tr><td><span class=\"lab\">What</span>Payer")).length >= 1, "blind: who-played row at 24 hours");
   assert.ok(termsProblems(t.replace("<h3 id=\"terms-what\">", "<p>The seat is New Delhi.</p><h3 id=\"terms-what\">")).length >= 1, "blind: New Delhi outside 1.5");
   assert.ok(termsProblems(t.replace("GST is not applicable.", "No GST.")).length >= 1, "blind: GST line");
+  assert.ok(termsProblems(t.replace("<p>The Organizer can delete", "<p>Game pages are never tracked. The Organizer can delete")).length >= 1, "blind: a withdrawn statement");
+  assert.ok(termsProblems(t.replace("Details a winner confirms to receive a prize", "Winner details")).length >= 1, "blind: the winner-details row");
   assert.ok(termsProblems(t.replace("</main>", '<input type="checkbox"></main>')).length >= 1, "blind: tick box");
 });
 group('"New Delhi" (the court seat, D-19) is on no other page, nor in llms.txt or a version note', () => {
