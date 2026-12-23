@@ -50,7 +50,7 @@ export const MUTATIONS = {
   T11: [{ file: "index.html", find: 'aria-label="Corporate Bingo"><svg class="gb"', replace: 'aria-label="Open Bingo"><svg class="gb"', why: "a link's spoken name no longer contains the words you can see" },
          { file: "site.css", find: "--muted:#5C3B43", replace: "--muted:#C9B7A5", why: "light mode grey text is too pale" }],
   T12: [{ file: "sw.js", find: '"/privacy", ', replace: "", why: "a page is no longer saved for offline" }],
-  T13: [{ file: "index.html", find: '<link rel="stylesheet" href="/site.css?v=10">', replace: '<link rel="stylesheet" href="/site.css?v=10"><script src="https://stats.example.com/a.js"></script>', why: "an outside tracker is added" },
+  T13: [{ file: "index.html", find: '<link rel="stylesheet" href="/site.css?v=11">', replace: '<link rel="stylesheet" href="/site.css?v=11"><script src="https://stats.example.com/a.js"></script>', why: "an outside tracker is added" },
         { file: "_headers", find: "connect-src 'self' https://console.corporatetambola.com;", replace: "connect-src 'self' https://*.corporatetambola.com;", why: "the policy lets the page connect to every sub-site, not just the console" }],
   T15: [{ file: "site.css", find: "scroll-padding-top:calc(var(--bar) + 20px)", replace: "scroll-padding-top:0", why: "a heading jumped to hides behind the sticky top bar" }],
   T14: [{ file: "site.js", find: 'localStorage.setItem("cg-theme", next)', replace: "void next", why: "the choice is no longer remembered" }],

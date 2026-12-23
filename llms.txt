@@ -6,7 +6,7 @@
 
 - HR teams and managers who plan online events and games for corporate teams: employees, their families, customers and vendors.
 - Good for annual days, town halls, festive days, welcome days for new joiners, team events and recognition evenings.
-- The organizer decides which game to play, the day, the time, how many people, who joins and which prizes are given. People are invited by ID only. Adult family members can come if the organizer allows it.
+- The organizer decides which game to play, the day, the time, how many people, who joins and which prizes are given. People are invited by ID only.
 
 ## The games shown
 
@@ -42,7 +42,7 @@ For more than 10,000 participants, please get in touch through https://home.corp
 
 ## Fairness
 
-Corporate Housie (Tambola) and Bingo. No one knows the next number: not the organizer, not the host, not even the software.
+Corporate Housie (Tambola) and Bingo. No one knows the next number: not the organizer, not the host, not even the software. Each number comes from a public random value that is digitally signed, unique to that game and created for that moment only.
 
 ## Privacy
 
