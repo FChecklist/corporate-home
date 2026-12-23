@@ -7,6 +7,7 @@ import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { HIDDEN_GAMES } from "../tools/visible-games.mjs";
+import { renderBar } from "./bar-render.mjs";
 import { PAGES, pageUrl, openPage, listFiles, read, startServer, LAYOUT_PROBE, ME_URL } from "./lib.mjs";
 
 const text = (html) => html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ").replace(/&middot;/g, "·").replace(/&rarr;/g, "→").replace(/&rsquo;/g, "\u2019").replace(/&ldquo;|&rdquo;/g, '"').replace(/&#8377;/g, "\u20B9").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/&copy;/g, "©").replace(/\s+/g, " ").trim();
@@ -142,7 +143,7 @@ export const CASES_V2 = [
     c.check("repeat visit (said yes before): the buttons say Your console / Go to your console and carry visit=repeat", rep.length >= 3 && rep.every((a) => /^(Your console|Go to your console)$/.test(a.t) && /visit=repeat/.test(a.h)), JSON.stringify(rep));
     c.check("repeat visit: still no automatic redirect", new URL(page.url()).origin === base, page.url());
     const demo = await page.evaluate(() => [...document.querySelectorAll("a[data-demo]")].map((a) => ({ t: a.textContent, h: a.getAttribute("href") })));
-    c.check("repeat visit: the free-demo link keeps its words", demo.length >= 1 && demo.some((a) => /Free up to 10 people/.test(a.t)) && demo.every((a) => !/^(Your console|Go to your console|Open console)$/.test(a.t) && /demo=(tambola|bingo|luckydraw)/.test(a.h)), JSON.stringify(demo));
+    c.check("repeat visit: the free-demo link keeps its words", demo.length >= 1 && demo.some((a) => /Free up to 10 people/.test(a.t)) && demo.every((a) => !/^(Your console|Go to your console|Open Console)$/.test(a.t) && /demo=(tambola|bingo|luckydraw)/.test(a.h)), JSON.stringify(demo));
     await page.locator("a[data-gate]:not([data-demo])").first().click({ force: true });
     await page.waitForURL(/console\.corporatetambola\.com/);
     c.check("hand-off on a repeat visit: the console gets visit=repeat", new URL(page.url()).searchParams.get("visit") === "repeat", page.url());
@@ -333,11 +334,11 @@ export const CASES_V2 = [
       return o;
     };
     // 1. the helper of this version
-    const a = await yesThenNo("this version's helper", base, "home-v18");
+    const a = await yesThenNo("this version's helper", base, "home-v22");
     // changing your mind again works: Yes after No brings the copy back
     await a.page.locator("[data-consent-open]").first().click();
     await a.page.locator("#consent button[data-consent=yes]").click();
-    c.check("this version's helper: Yes after No brings the offline copy back", (await waitCopy(a.page, "home-v18")) >= 12, JSON.stringify(await state(a.page)));
+    c.check("this version's helper: Yes after No brings the offline copy back", (await waitCopy(a.page, "home-v22")) >= 12, JSON.stringify(await state(a.page)));
     await a.close();
     // 2. an older helper (version 2.0.0), which saves files by itself and does not know about a No: a copy of the built site that carries it
     const tmp = mkdtempSync(join(tmpdir(), "home-older-helper-"));
@@ -416,7 +417,7 @@ export const CASES_V2 = [
     }
   } },
 
-  { id: "T24", name: "Staying signed in: Home asks the console once; signed in shows Signed in + Open console; signed out, an error, a slow answer or blocked CORS leave the page exactly as it was; nothing stored; no layout shift", async run({ base, root, browser, c }) {
+  { id: "T24", name: "Staying signed in: Home asks the console once; signed in shows Signed in + Open Console; signed out, an error, a slow answer or blocked CORS leave the page exactly as it was; nothing stored; no layout shift", async run({ base, root, browser, c }) {
     const SIGNED_OUT_TEXT = /^Sign in( or start)?$/;
     const links = () => [...document.querySelectorAll("a[data-gate]:not([data-demo])")].map((a) => ({ t: (a.textContent || "").trim(), h: a.getAttribute("href"), al: a.getAttribute("aria-label") }));
     const noteText = () => { const n = document.getElementById("signed-note"); return n ? (n.textContent || "") : null; };
@@ -450,10 +451,10 @@ export const CASES_V2 = [
 
     // ---- signed in ----
     const inn = await openPage(browser, base + "/", { w: 1280, consent: "ask", me: "in", cookie: true });
-    await inn.page.waitForFunction(() => (document.querySelector("a[data-gate]:not([data-demo])") || { textContent: "" }).textContent === "Open console");
+    await inn.page.waitForFunction(() => (document.querySelector("a[data-gate]:not([data-demo])") || { textContent: "" }).textContent === "Open Console");
     const li = await inn.page.evaluate(links);
-    c.check("signed in: every Sign in button now says Open console and still goes to the console", li.length >= 3 && li.every((a) => a.t === "Open console" && /^https:\/\/console\.corporatetambola\.com\/\?/.test(String(a.h)) && /visit=repeat/.test(String(a.h))), JSON.stringify(li));
-    c.check("signed in: the spoken name starts with the visible words and says Signed in", li.every((a) => a.al === "Signed in. Open console"), JSON.stringify(li));
+    c.check("signed in: every Sign in button now says Open Console and still goes to the console", li.length >= 3 && li.every((a) => a.t === "Open Console" && /^https:\/\/console\.corporatetambola\.com\/\?/.test(String(a.h)) && /visit=repeat/.test(String(a.h))), JSON.stringify(li));
+    c.check("signed in: the spoken name starts with the visible words and says Signed in", li.every((a) => a.al === "Signed in. Open Console"), JSON.stringify(li));
     c.check("signed in: the front page says Signed in", (await inn.page.evaluate(noteText)) === "Signed in", String(await inn.page.evaluate(noteText)));
     c.check("signed in: the free-game link keeps its own words", (await inn.page.locator("a[data-demo]").first().textContent()) === "Free up to 10 people", "demo link changed");
     const s0 = inn.me.seen[0] || { method: "", headers: {}, url: "" };
@@ -468,26 +469,26 @@ export const CASES_V2 = [
     c.check("after a reload with the console saying signed out, the page says Sign in again (nothing was remembered)", (await inn.page.evaluate(links)).every((a) => SIGNED_OUT_TEXT.test(a.t)) && (await inn.page.evaluate(noteText)) === "", JSON.stringify(await inn.page.evaluate(links)));
     // back button (page restored from memory): asked again
     inn.me.set("in"); await inn.page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })));
-    await inn.page.waitForFunction(() => (document.querySelector("a[data-gate]:not([data-demo])") || { textContent: "" }).textContent === "Open console");
+    await inn.page.waitForFunction(() => (document.querySelector("a[data-gate]:not([data-demo])") || { textContent: "" }).textContent === "Open Console");
     inn.me.set("out"); await inn.page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })));
     await inn.page.waitForFunction(() => /^Sign in/.test((document.querySelector("a[data-gate]:not([data-demo])") || { textContent: "" }).textContent || ""));
     c.check("back button: the page asks again, so signing out elsewhere shows here too", true);
     await inn.close();
 
-    // ---- every other page says Open console in its header and bottom bar too ----
+    // ---- every other page says Open Console in its header and bottom bar too ----
     for (const p of ["games", "privacy", "contact", "pricing"]) {
       const o = await openPage(browser, pageUrl(base, p), { w: 1280, me: "in" });
-      await o.page.waitForFunction(() => (document.querySelector("a[data-gate]:not([data-demo])") || { textContent: "" }).textContent === "Open console");
-      c.check(`${p}: signed in, every console link says Open console`, (await o.page.evaluate(links)).every((a) => a.t === "Open console"), JSON.stringify(await o.page.evaluate(links)));
+      await o.page.waitForFunction(() => (document.querySelector("a[data-gate]:not([data-demo])") || { textContent: "" }).textContent === "Open Console");
+      c.check(`${p}: signed in, every console link says Open Console`, (await o.page.evaluate(links)).every((a) => a.t === "Open Console"), JSON.stringify(await o.page.evaluate(links)));
       await o.close();
     }
 
     // ---- the answer being "Yes, remember me" does not fight it ----
     const yesInit = () => { try { localStorage.setItem("ctz-consent", JSON.stringify({ v: 1, comfort: true, on: "2026-11-22" })); localStorage.setItem("ctz-visited", "1"); } catch (e) { /* blocked */ } };
     const yi = await openPage(browser, base + "/", { w: 1280, me: "in", extraInit: yesInit });
-    await yi.page.waitForFunction(() => (document.querySelector("a[data-gate]:not([data-demo])") || { textContent: "" }).textContent === "Open console");
+    await yi.page.waitForFunction(() => (document.querySelector("a[data-gate]:not([data-demo])") || { textContent: "" }).textContent === "Open Console");
     const ykeys = await yi.page.evaluate(() => Object.keys(localStorage).sort().join(","));
-    c.check("said Yes + signed in: Open console wins over Your console, and the only stored words are the ones the visitor's Yes already allowed", ykeys === "ctz-consent,ctz-visited", ykeys);
+    c.check("said Yes + signed in: Open Console wins over Your console, and the only stored words are the ones the visitor's Yes already allowed", ykeys === "ctz-consent,ctz-visited", ykeys);
     await yi.close();
     const yo = await openPage(browser, base + "/", { w: 1280, me: "out", extraInit: yesInit });
     await yo.page.waitForTimeout(500);
@@ -508,7 +509,7 @@ export const CASES_V2 = [
       out["doc"] = [document.documentElement.scrollWidth, document.documentElement.scrollHeight, 0, 0];
       return out;
     };
-    const WAIT_IN = () => (document.querySelector("a[data-gate]:not([data-demo])") || { textContent: "" }).textContent === "Open console" || !!document.querySelector("a[data-gate]:not([data-demo]) .oc-c");
+    const WAIT_IN = () => (document.querySelector("a[data-gate]:not([data-demo])") || { textContent: "" }).textContent === "Open Console" || !!document.querySelector("a[data-gate]:not([data-demo]) .oc-c");
     for (const p of ["index", "how-it-works", "privacy", "contact", "pricing"]) for (const w of [320, 390, 600, 900, 1000, 1159, 1160, 1280, 1440]) {
       if (p !== "index" && ![390, 1000, 1280].includes(w)) continue; // the front page at nine widths (the hero is the busiest), the others at a phone, a small laptop and a wide laptop
       const o = await openPage(browser, pageUrl(base, p), { w, me: "out", extraInit: () => { /** @type {any} */ (window).__cls = 0; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!(/** @type {any} */ (e)).hadRecentInput) /** @type {any} */ (window).__cls += /** @type {any} */ (e).value; }).observe({ type: "layout-shift", buffered: true }); } catch (e) { /* not supported */ } } });
@@ -660,7 +661,7 @@ export const CASES_V2 = [
     const stripComments = (/** @type {string} */ h) => h.replace(/<!--[\s\S]*?-->/g, " ");
     // what a visitor can read or hear: page text plus content, aria-label, alt and title words (never data-*, hrefs, scripts, styles or comments)
     const shown = (/** @type {string} */ h) => { const t = stripComments(h); const attrs = [...t.matchAll(/\s(?:content|aria-label|alt|title)="([^"]*)"/g)].map((m) => m[1]).join(" . "); return (text(t) + " . " + text(attrs)).replace(/\s+/g, " "); };
-    const barText = (/** @type {string} */ js) => js.replace(/\/\*[\s\S]*?\*\//g, " ").split("\n").map((l) => l.replace(/^\s*\/\/.*$/, "")).join("\n");
+    const barText = (/** @type {string} */ js) => renderBar(js, { game: "home" }).words; // the words the bar really shows on home (run as the page runs it, tests/bar-render.mjs; HOME 2.6.7)
     const versionWhat = (/** @type {string} */ j) => JSON.parse(j).changes.map((/** @type {{what: string}} */ x) => x.what).join(" . ");
     const llms = read(root, "llms.txt").replace(/\r\n/g, "\n").replace(/\s+/g, " ");
     /** @type {[string, string][]} */
@@ -672,7 +673,13 @@ export const CASES_V2 = [
     const NOT_OPEN = /not (yet )?open|not open yet|not yet (open|live|available|ready|possible)|not live|isn['’]t (open|live|available)|yet to open|will (soon )?open|opens? soon|coming soon|soon be (open|live)|not available yet|payments? (is|are) (not|coming|off|closed|paused)|paid games (are|is) (not|coming)|paying[^.]{0,40}(is|are) (closed|off|paused)/i;
     c.check("the check can see planted 'not open yet' wordings (and lets the pay line pass)", [ "Paying for bigger games in the console is not open yet.", "Payment is coming soon.", "Paying is not yet live.", "Bigger games will open soon.", "Payment is not available yet." ].every((s) => NOT_OPEN.test(s)) && !NOT_OPEN.test(PAY_LINE), "the checker is blind");
     for (const [f, t] of sources) c.check(`${f}: nothing says paying is not open yet (or coming soon, not live, will open)`, !NOT_OPEN.test(t), (t.match(new RegExp(".{0,40}" + NOT_OPEN.source + ".{0,40}", "i")) || [""])[0]);
-    const rawBad = allFiles(root).filter((f) => /\.(html|txt|json|js|xml|svg|webmanifest|css)$/.test(f) && NOT_OPEN.test(readFileSync(join(root, f), "utf8")));
+    // HOME 2.6.7: the canonical bar v6 (never edited here) carries one label for a game marked "not ready yet" (soon: true). No game is marked so,
+    // so the label is never shown: it is left out of this raw scan, and the next check fails if any game in the bar is marked soon. The words the
+    // bar really shows are checked above (barText runs the bar).
+    const SOON_LABEL = 's.setAttribute("aria-label", g.name + " - coming soon");';
+    const rawText = (/** @type {string} */ f) => { const t = readFileSync(join(root, f), "utf8"); return f === "gamesbar.js" ? t.split(SOON_LABEL).join("") : t; };
+    const rawBad = allFiles(root).filter((f) => /\.(html|txt|json|js|xml|svg|webmanifest|css)$/.test(f) && NOT_OPEN.test(rawText(f)));
+    c.check("the games bar marks no game as coming soon (soon: true)", !/^\s*\{ id: "[^\n]*\bsoon\s*:\s*true/m.test(read(root, "gamesbar.js")), "a game in the bar is marked soon");
     c.check("no file of the build (raw text, including scripts and data) holds a 'not open yet' wording", rawBad.length === 0, rawBad.join(", "));
 
     // 2. the one plain pay line is on the pages that explain paying, and in llms.txt, word for word
@@ -732,15 +739,18 @@ export const CASES_V2 = [
   } },
   { id: "T27", name: "The small mark \u0967\u0969\u096F: exactly one at the top of every page (source and built), with the approved CSS, also in the share picture", async run({ c, root }) {
     // owner order of 25 Nov 2026, repeated 2 Dec 2026; markup and CSS are those of the open Mark 139 pull request (corporate-home #9)
-    const MARK = '<div class="mark139" lang="hi" aria-hidden="true"><span>\u0967\u0969\u096F</span></div>';
+    // HOME 2.6.7 (Gate B item 7, 23 Dec 2026): the mark is Hindi numerals, so browsers must never machine-translate it: translate="no" and class notranslate
+    const MARK = '<div class="mark139 notranslate" lang="hi" translate="no" aria-hidden="true"><span>\u0967\u0969\u096F</span></div>';
     const SRC = join(root, ".."); // the source folder of whatever build is being tested (in tests/falsify.mjs: the broken temporary copy, not the real folder)
     const srcPages = readdirSync(SRC).filter((f) => f.endsWith(".html"));
     const builtPages = readdirSync(root).filter((f) => f.endsWith(".html"));
     c.check("there are 11 source pages and 11 built pages (terms.html included)", srcPages.length === 11 && builtPages.length === 11, srcPages.length + " / " + builtPages.length);
     const pages = [...srcPages.map((f) => [f, readFileSync(join(SRC, f), "utf8")]), ...builtPages.map((f) => ["dist/" + f, readFileSync(join(root, f), "utf8")])];
     for (const [f, html] of pages) {
-      const n = (html.match(/class="mark139"/g) || []).length;
+      const n = (html.match(/class="mark139[ "]/g) || []).length;
       c.check(f + ": exactly one mark139", n === 1, String(n));
+      const tag = (html.match(/<div class="mark139[^>]*>/) || [""])[0];
+      c.check(f + ": the mark says lang=hi, translate=no and class notranslate (Gate B item 7)", /\slang="hi"/.test(tag) && /\stranslate="no"/.test(tag) && /\bclass="[^"]*\bnotranslate\b/.test(tag), tag || "no mark");
       c.check(f + ": the mark is the first thing in body, as approved", html.split("\r").join("").includes("<body>\n" + MARK + "\n"), "wrong place or markup");
       c.check(f + ": loads site.css", /href="\/site\.css/.test(html), "no shared stylesheet");
     }
@@ -781,7 +791,7 @@ export const CASES_V2 = [
     const stripComments = (/** @type {string} */ h) => h.replace(/<!--[\s\S]*?-->/g, " ");
     // what a visitor can read or hear: the text of the page, plus the words in content="", aria-label, alt and title (never data-*, hrefs, classes or ids, never scripts, styles or comments)
     const shown = (/** @type {string} */ h) => { const t = stripComments(h); const attrs = [...t.matchAll(/\s(?:content|aria-label|alt|title)="([^"]*)"/g)].map((m) => m[1]).join(" . "); return text(t) + " . " + text(attrs); };
-    const barText = (/** @type {string} */ js) => js.replace(/\/\*[\s\S]*?\*\//g, " ").split("\n").map((l) => l.replace(/^\s*\/\/.*$/, "")).join("\n");
+    const barText = (/** @type {string} */ js) => renderBar(js, { game: "home" }).words; // the words the bar really shows on home (run as the page runs it, tests/bar-render.mjs; HOME 2.6.7)
     const versionWhat = (/** @type {string} */ j) => JSON.parse(j).changes.map((/** @type {{what: string}} */ x) => x.what).join(" . ");
     const sources = [...files.map((f) => [f, shown(read(root, f))]), ["llms.txt", read(root, "llms.txt")], ["version.json (what is new)", versionWhat(read(root, "version.json"))], ["gamesbar.js (words it shows)", barText(read(root, "gamesbar.js"))]];
     const FREE = "Free up to 10 people";
@@ -798,5 +808,36 @@ export const CASES_V2 = [
     c.check("the check can see a planted player and lets participants pass", /\bplayers?\b/i.test("Every Player gets a ticket") && /\bplayers?\b/i.test("the player’s own phone") && !/\bplayers?\b/i.test("Every participant gets a ticket"), "the checker is blind");
     for (const [f, t] of sources) c.check(`${f}: the word player or players is not shown to a visitor`, !/\bplayers?\b/i.test(t), (t.match(/.{0,30}\bplayers?\b.{0,30}/i) || [""])[0]);
     c.check("the tagline says participant’s own phone", shown(read(root, "index.html")).includes("Every ticket on the participant’s own phone"), "tagline");
+  } },
+  { id: "T32", name: "Open Console (2.6.5, owner report 6 Dec 2026): the signed-in button reads Open Console, capital C and a real space, in the top bar, the page and the bottom bar; the two words never touch; 900 to 1279 px shows Console", async run({ base, browser, c }) {
+    const probe = () => {
+      const q = (/** @type {Element} */ e) => /** @type {HTMLElement} */ (e);
+      const nav = document.querySelector("nav.main a[data-gate]:not([data-demo])");
+      const o = nav && nav.querySelector(".oc-open"), k = nav && nav.querySelector(".oc-c");
+      const ro = o && o.getBoundingClientRect(), rk = k && k.getBoundingClientRect();
+      const others = [...document.querySelectorAll("a[data-gate]:not([data-demo])")].filter((a) => !a.closest("nav.main")).map((a) => ({ t: a.textContent || "", it: q(a).innerText, al: a.getAttribute("aria-label") }));
+      return { navText: nav ? nav.textContent : null, navInner: nav ? q(nav).innerText : null, al: nav ? nav.getAttribute("aria-label") : null, gap: ro && rk ? Math.round((rk.left - ro.right) * 10) / 10 : null, oShown: !!(o && ro && ro.width > 0), kShown: !!(k && rk && rk.width > 0), others, body: document.body.innerText };
+    };
+    const BAD = /Openconsole|Open console|Open\s*console/;
+    c.check("the check can see the old wordings", BAD.test("Openconsole") && BAD.test("Open console") && !BAD.test("Open Console"), "check blind");
+    for (const w of [1280, 1440]) for (const p of ["index", "games", "pricing"]) {
+      const o = await openPage(browser, pageUrl(base, p), { w, me: "in" });
+      await o.page.waitForFunction(() => !!document.querySelector("nav.main a[data-gate] .oc-c"));
+      const r = await o.page.evaluate(probe);
+      c.check(`${p} at ${w}px: the top-bar button text is exactly Open Console (copied text and read-out)`, r.navText === "Open Console" && r.navInner === "Open Console", JSON.stringify([r.navText, r.navInner]));
+      c.check(`${p} at ${w}px: the spoken name is Signed in. Open Console`, r.al === "Signed in. Open Console", String(r.al));
+      c.check(`${p} at ${w}px: a real gap shows between Open and Console (the two words do not touch)`, r.oShown && r.kShown && r.gap !== null && r.gap >= 2, String(r.gap));
+      c.check(`${p} at ${w}px: the page and bottom-bar buttons say Open Console`, r.others.length >= 1 && r.others.every((a) => a.t === "Open Console" && a.it === "Open Console" && a.al === "Signed in. Open Console"), JSON.stringify(r.others));
+      c.check(`${p} at ${w}px: nowhere on the page does it read Openconsole or Open console`, !BAD.test(r.body) && /Open Console/.test(r.body), "old wording shown");
+      await o.close();
+    }
+    for (const w of [1000, 1200]) {
+      const o = await openPage(browser, base + "/", { w, me: "in" });
+      await o.page.waitForFunction(() => !!document.querySelector("nav.main a[data-gate] .oc-c"));
+      const r = await o.page.evaluate(probe);
+      c.check(`${w}px: only Console shows in the top bar, with a capital C`, !r.oShown && r.kShown && r.navInner === "Console", JSON.stringify([r.oShown, r.kShown, r.navInner]));
+      c.check(`${w}px: the spoken name is still Signed in. Open Console`, r.al === "Signed in. Open Console", String(r.al));
+      await o.close();
+    }
   } },
 ];

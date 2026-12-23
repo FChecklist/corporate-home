@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { WIDTHS, PAGES, pageUrl, openPage, checker, contrastRatio, COLOR_PROBE, LAYOUT_PROBE, listFiles, read, heightFor, ME_URL } from "./lib.mjs";
 
 import { HIDDEN_GAMES } from "../tools/visible-games.mjs";
+import { renderBar } from "./bar-render.mjs";
 // the games the build hides (tools/visible-games.mjs, 27 Nov 2026): a hidden game must be ABSENT from every page; with the switch empty all six must be present again
 const HID = new Set(HIDDEN_GAMES), ID_OF = { "Tic Tac Toe": "ttt", "Snakes and Ladders": "snakes", "Luck by Chance": "luck" };
 const gameShown = (name) => !HID.has(ID_OF[name]);
@@ -82,12 +83,17 @@ export const CASES_OLD = [
     // one sign-in, in one place (owner rule, 20 Nov 2026): every Sign in / Start / demo link goes to console.corporatetambola.com; see T17 for the full gate checks
     c.check("every Sign in goes to the console https://console.corporatetambola.com/", (read(root, "index.html").match(/href="https:\/\/console\.corporatetambola\.com\/\?from=home&amp;visit=first"/g) || []).length >= 3, "too few");
     for (const f of listFiles(root)) c.check(`${f}: no link to a game's own sign-in page (/zc)`, !/corporatetambola\.com\/zc/.test(read(root, f)), "game sign-in link");
-    // the shared bar carries its own addresses: only the home site, the five game sites and the contact page; never the old hub, never the console
+    // the shared bar (canonical v6 since HOME 2.6.7, CHG-HOME-20261223-001): its own addresses are only the home site, the console and the
+    // own sites of the three listed games (used only as "you are here" on those sites, never on home). Run as the home page runs it
+    // (tests/bar-render.mjs), it lists only Tambola, Bingo and Lucky Draw, and each goes to the console with from=home.
     const bar = readFileSync(join(root, "gamesbar.js"), "utf8");
     const barUrls = [...bar.matchAll(/"(https:\/\/[^"]+)"/g)].map((m) => m[1]);
-    const BAR_OK = (u) => /^https:\/\/(home|tictactoe|snakes|luck)\.corporatetambola\.com\/(contact)?$/.test(u) || /^https:\/\/console\.corporatetambola\.com\/\?from=home&visit=first&demo=(tambola|bingo|luckydraw)$/.test(u);
-    c.check("gamesbar.js: at least 7 addresses, all on the allowed list", barUrls.length >= 7 - HID.size && barUrls.every(BAR_OK), barUrls.filter((u) => !BAR_OK(u)).join(" "));
-    c.check("gamesbar.js: Tambola, Bingo and Lucky Draw go to the console only (owner rule, 2 Dec 2026), never to their own sites", ["tambola", "bingo", "luckydraw"].every((g) => bar.includes('url: "https://console.corporatetambola.com/?from=home&visit=first&demo=' + g + '"')) && !/\/\/(housie|bingo|luckydraw)\.corporatetambola\.com/.test(bar), "own-site address in the bar");
+    const BAR_OK = (u) => /^https:\/\/(home|console|housie|bingo|luckydraw)\.corporatetambola\.com\/$/.test(u);
+    c.check("gamesbar.js: its addresses are all on the allowed list (home, console, the three listed games)", barUrls.length >= 5 && barUrls.every(BAR_OK), barUrls.filter((u) => !BAR_OK(u)).join(" "));
+    const drawn = renderBar(bar, { game: "home" });
+    const WANT_BAR = { tambola: "tambola", bingo: "bingo", draw: "luckydraw" };
+    c.check("gamesbar.js on home: only Tambola, Bingo and Lucky Draw are listed (the other three stay hidden)", JSON.stringify(drawn.rowGames) === JSON.stringify(["tambola", "bingo", "draw"]), drawn.rowGames.join(","));
+    c.check("gamesbar.js on home: Tambola, Bingo and Lucky Draw go to the console only (owner rule, 2 Dec 2026), never to their own sites", drawn.links.filter((l) => l.game).every((l) => l.href === "https://console.corporatetambola.com/?from=home&visit=first&demo=" + WANT_BAR[l.game]) && !drawn.links.some((l) => /\/\/(housie|bingo|luckydraw|tictactoe|snakes|luck)\.corporatetambola\.com/.test(l.href)), drawn.links.map((l) => l.game + " " + l.href).join(" | "));
     c.check("gamesbar.js: first item is the home site, never the old hub", bar.includes('var HOME = "https://home.corporatetambola.com/"') && !/games\.corporatetambola\.com/.test(bar), "wrong home");
   } },
 
@@ -248,7 +254,8 @@ export const CASES_OLD = [
     c.check("home page is short (limit 950 words)", words <= 950, words + " words");
     const FORBID = [[/100\s?%/, "100%"], [/\bcompliant\b/i, "compliant"], [/\bcertified\b/i, "certified"], [/\bguarantee/i, "guarantee"], [/\bISO\b/, "ISO"], [/SOC ?2/i, "SOC 2"], [/bank-grade|military/i, "bank-grade"], [/\bsecure[ds]?\b|\bsecurely\b/i, "secure"], [/AI-powered|revolution|cutting-edge|seamless|world-class|best-in-class/i, "hype"], [/testimonial|trusted by|our customers include|case stud/i, "customers"], [/\bprivate\b/i, "the word private"], [/Live now/i, "status tag"], [/100% secure|most secure|played by (major|leading)|forever|tick two boxes|never hold or pay prize money|PDF of all details/i, "claim the owner forbids (suite rules 1.1)"], [/₹|\bRs\.? ?\d|US\$|\$ ?\d|\bUSD\b|\bINR\b/, "price outside the pricing page"], [/(?![©®™])\p{Extended_Pictographic}/u, "emoji"], [/\bsoon in\b|\bby (Q[1-4]|\w+ 20\d\d)\b|\blaunching\b/i, "date promise"], [/we are (fully )?(GDPR|DPDP|CCPA)[- ]compliant/i, "compliance claim"]];
     for (const f of listFiles(root)) { const t = text(read(root, f)); for (const [re, label] of FORBID) { if (f === "pricing.html" && label.startsWith("price")) continue; c.check(`${f}: no ${label}`, !re.test(t), (t.match(re) || [""])[0]); } c.check(`${f}: no test or old addresses in the source`, !/pages\.dev|corporate-home/.test(read(root, f)), "old address"); }
-    c.check("the first screen shows the phone number and e-mail", /class="hero-contact"[^]*?tel:\+919650397480[^]*?mailto:hello@corporatetambola\.com/.test(read(root, "index.html")), "missing");
+    // HOME 2.6.8 (owner answer A on D-16, 23 Dec 2026): the owner's mobile is shown only on the contact page, so the first screen gives the e-mail only
+    c.check("the first screen shows the e-mail and no phone number", /<p class="hero-contact">[^<]*<!--email_off--><a href="mailto:hello@corporatetambola\.com">/.test(read(root, "index.html")) && !/<p class="hero-contact">(?:(?!<\/p>)[^])*tel:/.test(read(root, "index.html")), "phone on the first screen, or e-mail missing");
     const hr = text(read(root, "for-hr.html")), how = text(read(root, "how-it-works.html")), ct = text(read(root, "contact.html")), gm = text(read(root, "games.html"));
     c.check("for-hr page carries the owner's sentence", hr.includes(OWNER_LINE), "missing");
     c.check("how-it-works says player details are auto-deleted within 24 hours", how.includes("auto-deleted within 24 hours after the game ends"), "missing");
