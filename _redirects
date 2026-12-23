@@ -1,3 +1,22 @@
 # Cloudflare Pages redirects for home.corporatetambola.com.
-# There are none on purpose. In particular /version.json must be answered by this site, never sent to another host.
-# tools/build.mjs fails the build if a rule here mentions /version.json or points a page at another host.
+# /version.json must be answered by this site, never sent to another host, and no rule may point a page at another host:
+# tools/build.mjs fails the build if a rule here mentions /version.json or another host.
+# HOME 2.6.9 (CHG-HOME-20261224-001, WO-06, owner answer A on D-14, 24 Dec 2026): ONE legal document, /terms. The old legal page
+# addresses answer a permanent redirect (301) to their part of it, so nothing is deleted without a redirect. Both spellings, as on the
+# game sites. /terms itself and /privacy are pages of this site and are not redirected. tests/legal-document-2026-12-24.mjs checks every line.
+/legal /terms#terms 301
+/legal.html /terms#terms 301
+/legal-position /terms#acceptable-use 301
+/legal-position.html /terms#acceptable-use 301
+/refund-policy /terms#payments 301
+/refund-policy.html /terms#payments 301
+/cookies /terms#cookies 301
+/cookies.html /terms#cookies 301
+/retention /terms#retention 301
+/retention.html /terms#retention 301
+/dpa /terms#processors 301
+/dpa.html /terms#processors 301
+/subprocessors /terms#processors 301
+/subprocessors.html /terms#processors 301
+/trust /terms#terms 301
+/trust.html /terms#terms 301
