@@ -2,7 +2,7 @@
 
 The one page that shows all Corporate Games products. Plain HTML, CSS and a little JavaScript. One small build step (`tools/build.mjs`, plain Node, no packages) copies the site to `dist/` and writes `version.json`. No framework, no outside request, no cookie unless the visitor says yes (cookie choice, `consent.js`). Design brief and the list of every claim with its source: `C:\ct\test-sites\docs-games\HOME_SITE_DESIGN.md`.
 
-Current version: 2.6.8 (23 Dec 2026, not deployed: the owner's one refund sentence on /terms, the mobile only on the contact page; stacked on 2.6.7: games bar v6, fairness line, reading links, the mark never translated; live is 2.6.6; see version.json and CHANGELOG.md). Plain checks for the 23 Dec 2026 audit rows: `node tests/audit-fails-2026-12-23.mjs`.
+Current version: 2.6.9 (24 Dec 2026, not deployed: /terms is the ONE legal document for every Corporate Games site, with its nine parts at stable addresses, and the old legal addresses answer 301 to their part, work order WO-06; plain checks: `node tests/legal-document-2026-12-24.mjs`). Before it, 2.6.8 (23 Dec 2026, not deployed: the owner's one refund sentence on /terms, the mobile only on the contact page; stacked on 2.6.7: games bar v6, fairness line, reading links, the mark never translated; live is 2.6.6; see version.json and CHANGELOG.md). Plain checks for the 23 Dec 2026 audit rows: `node tests/audit-fails-2026-12-23.mjs`.
 
 ## Files
 - `index.html`, `games.html`, `how-it-works.html`, `for-hr.html`, `pricing.html`, `privacy.html`, `contact.html`, `404.html`, `offline.html`

@@ -63,5 +63,5 @@ Corporate Housie (Tambola) and Bingo. No one knows the next number: not the orga
 - [Pricing](https://home.corporatetambola.com/pricing): three sizes, priced in rupees
 - [Data and privacy](https://home.corporatetambola.com/privacy): what is kept, and for how long
 - [Contact](https://home.corporatetambola.com/contact): e-mail hello@corporatetambola.com
-- [Terms](https://home.corporatetambola.com/terms): the terms, privacy, payments and game rules in short
+- [Terms](https://home.corporatetambola.com/terms): the terms, privacy, payments and game rules
 - [What's new](https://home.corporatetambola.com/changes): the latest changes to this website

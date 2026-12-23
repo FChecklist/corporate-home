@@ -38,6 +38,10 @@ export const POINTERS = [
   "Refund policy",
   "See the prices or read the refund policy.",
   "The Terms page now says in plain words what happens to your payment if you cancel a paid game before it starts.",
+  // HOME 2.6.9 (CHG-HOME-20261224-001, WO-06): the two part headings of the one legal document that the work order and the merged Bingo
+  // 1.9.3 terms name ("2. Payments and Credit"; "2.3 Credit"). Headings only: no sentence of /terms other than the owner's line may speak of credit.
+  "Payments and Credit",
+  "2.3 Credit",
 ];
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
