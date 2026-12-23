@@ -160,6 +160,9 @@ nav.main a.btn:hover{background:var(--action)}
 .hero .kicker{background:var(--paper);color:var(--accent);padding:7px 14px;border-radius:999px;box-shadow:var(--shadow);letter-spacing:.08em}
 .hero-contact{margin:22px 0 0;font-size:15.5px;color:var(--ink)}
 .hero-contact a{color:var(--link);font-weight:600}
+/* HOME 2.6.5 (REG-S1496): three very small reading links right under the main button; each is still a 24px-tall target */
+.read-links{margin:10px 0 0;font-size:13.5px;line-height:1.4;color:var(--muted)}
+.read-links a{display:inline-block;padding:3px 0;color:var(--link);font-weight:600}
 .signed-note{margin:6px 0 0;font-size:15.5px;line-height:1.5;height:1.5em;font-weight:650;color:var(--ink)}
 .six{position:relative;min-width:0}
 .six-title{margin:0 0 10px;color:var(--ink);font:700 15.5px/1.3 var(--sans)}
