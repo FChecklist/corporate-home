@@ -30,8 +30,10 @@ const built = readFileSync(join(root, "dist", "terms.html"), "utf8");
 assert.ok(built.includes(TERMS_2_3), "built dist/terms.html lacks the approved section 2.3 sentence");
 ok("built site: dist/terms.html carries the same sentence");
 
-assert.equal(src.includes("A paid game can be cancelled until its start time. It then stays with the Organizer as Moneypenny Credits for a new game of the same kind, in the same currency, within the same 365 days from the date of payment. Unused Moneypenny Credits lapse at the end of day 365, and an e-mail is sent before it lapses."), true, "cancelled-game case carries the Housie 2.3 wording");
+// HOME 2.6.8 (D-06 answer A, 23 Dec 2026): the cancelled-game case is now the owner's one refund sentence, and the 2.6.6 Housie 2.3 line is gone.
+assert.equal(src.split("A cancelled or unused amount stays with the game as credit for 365 days; a wrong or double charge is refunded in full.").length - 1, 1, "cancelled-game case carries the owner's D-06 sentence exactly once");
+assert.equal(src.includes("A paid game can be cancelled until its start time."), false, "the 2.6.6 Housie 2.3 cancelled-game line is gone");
 assert.equal(src.includes("IT Services is the software provider only. It does not organize, conduct or take part in any game, and it is not a party to any arrangement between an Organizer and a participant. Prizes, if any, are the Organizer's own."), true, "game rules line carries the Housie 1.1 and 8.4 wording");
-ok("source: the two cases and the game rules line carry the Housie wording; no invented Bingo or section-8 text");
+ok("source: the cancelled-game case is the owner's D-06 sentence, the section 8 case and the game rules line carry the Housie wording; no invented Bingo or section-8 text");
 
 console.log(`\nterms-2-3-sentence: ${n} checks passed`);

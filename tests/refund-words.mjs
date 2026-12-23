@@ -1,6 +1,8 @@
 // Refund words (version 2.6.4, owner ruling 5 Dec 2026; BOSS wording decision 5 Dec 2026).
 // Home 2.6.6 (live, DEC-P05-004, 12 Dec 2026): the cancelled-game sentences are the live Housie 2.3 wording, word for word.
 // Merge 23 Dec 2026: the live line wins over the 21 Dec non-refund wording (PR 27), which was never deployed.
+// HOME 2.6.8 (CHG-HOME-20261223-002, owner answer A on D-06, 23 Dec 2026): ONE refund sentence on every site. The three Housie 2.3
+// cancelled-game sentences of 2.6.6 are replaced by the owner's fixed sentence (REFUND_LINE below), and are now banned like the older wordings.
 // No browser, no packages: plain Node.
 // Run: node tests/refund-words.mjs
 // The owner's chain for games: any website / any product -> console -> Moneypenny -> IT Services by Rajat Agarwal -> Razorpay.
@@ -20,9 +22,13 @@ import { fileURLToPath } from "node:url";
 
 /** the approved Terms 2.3 sentence, copied from Corporate Housie (Tambola) apps/web/public/terms.html:54; kept identical to tests/terms-2-3-sentence.mjs */
 export const TERMS_2_3 = "A game that is stopped because it is outside these terms (section 8): the payment stays as credit.";
-export const REFUND_LINE = "A paid game can be cancelled until its start time. It then stays with the Organizer as Moneypenny Credits for a new game of the same kind, in the same currency, within the same 365 days from the date of payment. Unused Moneypenny Credits lapse at the end of day 365, and an e-mail is sent before it lapses.";
+/** the owner's fixed refund sentence (decision pack D-06, answer A, 23 Dec 2026), word for word; home is a game site, so "with the game" */
+export const REFUND_LINE = "A cancelled or unused amount stays with the game as credit for 365 days; a wrong or double charge is refunded in full.";
 // merge 23 Dec 2026: the two older 5 Dec phrases stay banned too (they were added on the default branch on 21 Dec and do not clash with the live 2.6.6 text)
-export const OLD_WORDS = [/stays with the game as credit/i, /as credit for 365 days/i, /Moneypenny games credit/i, /comes back as Moneypenny Credits/i, /Unused credits end at the end/i];
+// HOME 2.6.8: the owner's D-06 sentence itself says "stays with the game as credit for 365 days", so the two 21 Dec bans on those words are
+// narrowed to the 5 Dec line they were written for ("A cancelled paid game stays with the game ..."), and the 2.6.6 Housie 2.3 sentences are banned.
+export const OLD_WORDS = [/cancelled paid game stays with the game/i, /Moneypenny games credit/i, /comes back as Moneypenny Credits/i, /Unused credits end at the end/i,
+  /can be cancelled until its start time/i, /stays with the Organizer as Moneypenny Credits/i, /lapse at the end of day 365/i];
 /** words that make a sentence a refund or credit sentence */
 export const REFUND_TALK = /\b(refund\w*|money back|repaid|repay\w*|reimburs\w*|cancel\w*|expir\w*|unused|valid for|returned to you|comes? back as|credits?)\b/i;
 /** sentences that only point to where the refund rule lives; they make no refund or credit promise of their own */
@@ -44,13 +50,8 @@ const payments = (html) => { const m = html.match(/<h2 id="payments">[\s\S]*?<\/
 /** split text into sentences, keeping the owner's two-sentence line whole */
 const sentences = (text) => text.split(REFUND_LINE).flatMap((part, i, all) => [...part.split(/\n+|(?<=[.!?])\s+/), ...(i < all.length - 1 ? [REFUND_LINE] : [])]).map((s) => s.replace(/\s+/g, " ").trim()).filter(Boolean);
 /** the refund or credit sentences in a text that are neither the owner's line nor a listed pointer */
-// Home 2.6.6 (owner: "similar wording as in housie"): the three cancelled-game sentences are the live Housie 2.3 wording, word for word.
-export const HOUSIE_2_3_CANCEL = [
-  "A paid game can be cancelled until its start time.",
-  "It then stays with the Organizer as Moneypenny Credits for a new game of the same kind, in the same currency, within the same 365 days from the date of payment.",
-  "Unused Moneypenny Credits lapse at the end of day 365, and an e-mail is sent before it lapses.",
-];
-export const strayRefundSentences = (text) => sentences(text).filter((s) => s !== REFUND_LINE && s !== TERMS_2_3 && !HOUSIE_2_3_CANCEL.includes(s) && !POINTERS.includes(s) && REFUND_TALK.test(s.split("Moneypenny Credits").join(" ")));
+// HOME 2.6.8 (D-06): the 2.6.6 Housie 2.3 cancelled-game sentences are gone; only the owner's one sentence (and the section 8 line) is allowed.
+export const strayRefundSentences = (text) => sentences(text).filter((s) => s !== REFUND_LINE && s !== TERMS_2_3 && !POINTERS.includes(s) && REFUND_TALK.test(s.split("Moneypenny Credits").join(" ")));
 let n = 0; const ok = (name) => { n++; console.log("PASS " + name); };
 
 /** problems in one folder (source root or dist) */
@@ -82,6 +83,11 @@ export function problems(dir) {
     assert.equal(strayRefundSentences("Some text. " + bad + " More text.").length, 1, bad);
   ok("self-check: five planted refund or credit sentences (refund, money back, cancelled credit, expiry, validity) are each caught");
   assert.deepEqual(strayRefundSentences("Bigger games are paid in the console with Moneypenny Credits. " + REFUND_LINE + " Refund policy"), []); ok("self-check: the pay line, the owner's line and a pointer pass");
+  // HOME 2.6.8: the 2.6.6 Housie 2.3 cancelled-game line (on live 2.6.6) is caught, so the old line cannot come back unseen
+  const LIVE_266 = "A paid game can be cancelled until its start time. It then stays with the Organizer as Moneypenny Credits for a new game of the same kind, in the same currency, within the same 365 days from the date of payment. Unused Moneypenny Credits lapse at the end of day 365, and an e-mail is sent before it lapses.";
+  assert.ok(OLD_WORDS.some((re) => re.test(LIVE_266)), "blind: the 2.6.6 line is not an old wording"); assert.equal(strayRefundSentences(LIVE_266).length, 2, "blind: the 2.6.6 cancel and lapse sentences are not caught as stray"); // the middle one is caught by OLD_WORDS
+  assert.ok(!OLD_WORDS.some((re) => re.test(REFUND_LINE)), "the owner's sentence must not be banned by an old-words pattern");
+  ok("self-check: the 2.6.6 cancelled-game line is caught (old words, and its cancel and lapse sentences as stray); the owner's D-06 sentence is not");
 }
 
 const src = problems(root);
