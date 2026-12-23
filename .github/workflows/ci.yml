@@ -36,6 +36,8 @@ jobs:
         run: node tests/refund-words.mjs
       - name: Audit fails and decisions of 23 Dec 2026 (bar v6, fairness line, no age lines, reading links, mark, refund sentence, free wording, prices, auto-deleted, mobile only on contact)
         run: node tests/audit-fails-2026-12-23.mjs
+      - name: The one legal document at /terms (nine parts and their addresses, old legal addresses 301, exact owner lines, D-15 table, court seat only there)
+        run: node tests/legal-document-2026-12-24.mjs
       - name: Colour contrast of every text pair, in every look and scheme
         run: npm run contrast
       - name: Install Chromium (the link check and the tests both open a real browser)

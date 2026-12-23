@@ -38,6 +38,16 @@ export const POINTERS = [
   "Refund policy",
   "See the prices or read the refund policy.",
   "The Terms page now says in plain words what happens to your payment if you cancel a paid game before it starts.",
+  // HOME 2.6.9 (CHG-HOME-20261224-001, WO-06, owner answer A on D-14): /terms is now the ONE legal document. Its part names (copied from the
+  // Housie 1.17.0 document "Terms, Policies and Game Rules") name the place of the payment rule; they make no promise of their own.
+  "Payments and Credit", // the part heading "2. Payments and Credit" and its line in the contents (the reader cuts after "2.")
+  "2.3 Credit instead of a refund",
+];
+/** HOME 2.6.9: the two Housie 1.17.0 section 2.4 sentences on /terms that say HOW a payment that failed is handled and HOW the owner's refund
+ *  ("a wrong or double charge is refunded in full") is asked for and started. They add no refund case of their own. Allowed only on terms.html. */
+export const TERMS_2_4 = [
+  "If a payment fails or is cancelled, nothing is charged, the game stays unpaid and can be paid for again later.",
+  "An approved refund is started within 7 working days to the original payment method.",
 ];
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -69,7 +79,8 @@ export function problems(dir) {
     if (rel.endsWith(".html")) texts = [shown(raw)];
     else if (rel === "llms.txt") texts = [raw];
     else if (rel === "version.json") texts = (JSON.parse(raw).changes || []).map((c) => c.what);
-    for (const t of texts) for (const s of strayRefundSentences(t)) out.push(rel + ": a refund or credit sentence that is not the owner's: " + JSON.stringify(s));
+    // HOME 2.6.9: the two section 2.4 "how" sentences are allowed on the legal document only, nowhere else
+    for (const t of texts) for (const s of strayRefundSentences(t)) if (!(rel === "terms.html" && TERMS_2_4.includes(s))) out.push(rel + ": a refund or credit sentence that is not the owner's: " + JSON.stringify(s));
   }
   return out;
 }
@@ -87,6 +98,8 @@ export function problems(dir) {
   const LIVE_266 = "A paid game can be cancelled until its start time. It then stays with the Organizer as Moneypenny Credits for a new game of the same kind, in the same currency, within the same 365 days from the date of payment. Unused Moneypenny Credits lapse at the end of day 365, and an e-mail is sent before it lapses.";
   assert.ok(OLD_WORDS.some((re) => re.test(LIVE_266)), "blind: the 2.6.6 line is not an old wording"); assert.equal(strayRefundSentences(LIVE_266).length, 2, "blind: the 2.6.6 cancel and lapse sentences are not caught as stray"); // the middle one is caught by OLD_WORDS
   assert.ok(!OLD_WORDS.some((re) => re.test(REFUND_LINE)), "the owner's sentence must not be banned by an old-words pattern");
+  // HOME 2.6.9: the two section 2.4 sentences are still caught as stray everywhere; only problems() lets them pass, and only on terms.html
+  for (const s of TERMS_2_4) assert.equal(strayRefundSentences(s).length, 1, "blind: a section 2.4 sentence is not seen: " + s);
   ok("self-check: the 2.6.6 cancelled-game line is caught (old words, and its cancel and lapse sentences as stray); the owner's D-06 sentence is not");
 }
 
