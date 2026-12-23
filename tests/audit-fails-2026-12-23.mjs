@@ -1,4 +1,5 @@
-// HOME 2.6.5 (CHG-HOME-20261223-001, 23 Dec 2026). The rows an independent audit marked FAIL at a3427830 and that this version fixes.
+// HOME 2.6.7 (CHG-HOME-20261223-001, 23 Dec 2026). The rows an independent audit marked FAIL at a3427830 and that this version fixes,
+// re-applied on the live line (2.6.6, 7e873b11) after it was merged into the default branch.
 // Plain Node, no browser, no packages. Run: node tests/audit-fails-2026-12-23.mjs   (it builds dist/ first, like the other plain checks)
 // What it proves, in plain words:
 //   REG-S0587, REG-S0653, REG-S0588, REG-S0465 (bar part): this site's games bar is the canonical bar v6, byte for byte the copy the three game
@@ -8,6 +9,8 @@
 //   REG-S1501: no line about adults, age (18+) or gambling on any page or in llms.txt.
 //   REG-S1496: three very small reading links sit under the main button of the front page (Terms and Conditions, Privacy and Data, Game rules);
 //     all three open the one Terms document (/terms), at its own part.
+//   Gate B item 7 (live finding, 23 Dec 2026): the small mark १३९ on every page (source and build) has lang="hi", translate="no" and the class
+//     notranslate, so no browser machine-translates the Hindi numerals.
 // Each check also proves it can see a planted break (self-check), so a blind check fails loudly.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -90,6 +93,24 @@ group("three very small reading links under the main button, all opening the one
   for (const id of ["terms", "privacy", "game-rules"]) assert.match(read(root, "terms.html"), new RegExp('<h2 id="' + id + '"'), "/terms has the part #" + id);
   assert.equal((read(root, "index.html").match(/class="read-links"/g) || []).length, 1, "the reading links are there once");
   assert.ok(!readLinksOk(read(root, "index.html").replace(READ_LINKS, "")), "blind: reading links check");
+});
+
+// ---------- the small mark १३९ is never machine-translated (Gate B item 7) ----------
+/** what is wrong with the mark on one page; [] when it is right */
+export function markProblems(html) {
+  const tags = html.match(/<div class="mark139[ "][^>]*>/g) || [];
+  if (tags.length !== 1) return [tags.length + " marks, not 1"];
+  const t = tags[0], bad = [];
+  if (!/\slang="hi"/.test(t)) bad.push("no lang=hi");
+  if (!/\stranslate="no"/.test(t)) bad.push("no translate=no");
+  if (!/\sclass="[^"]*\bnotranslate\b/.test(t)) bad.push("no class notranslate");
+  return bad;
+}
+group("the mark १३९ on every page has lang=hi, translate=no and class notranslate (source and build)", () => {
+  for (const d of [root, dist]) for (const f of pages(d)) assert.deepEqual(markProblems(read(d, f)), [], (d === root ? "" : "dist/") + f);
+  assert.equal(pages(root).length, 11, "11 source pages");
+  // self-check: the live 2.6.6 markup (no translate=no, no notranslate) is caught
+  assert.ok(markProblems('<div class="mark139" lang="hi" aria-hidden="true"><span>१३९</span></div>').length === 2, "blind: mark check");
 });
 
 console.log(`\n${n} groups passed, ${failed} failed`);

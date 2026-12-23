@@ -661,7 +661,7 @@ export const CASES_V2 = [
     const stripComments = (/** @type {string} */ h) => h.replace(/<!--[\s\S]*?-->/g, " ");
     // what a visitor can read or hear: page text plus content, aria-label, alt and title words (never data-*, hrefs, scripts, styles or comments)
     const shown = (/** @type {string} */ h) => { const t = stripComments(h); const attrs = [...t.matchAll(/\s(?:content|aria-label|alt|title)="([^"]*)"/g)].map((m) => m[1]).join(" . "); return (text(t) + " . " + text(attrs)).replace(/\s+/g, " "); };
-    const barText = (/** @type {string} */ js) => renderBar(js, { game: "home" }).words; // the words the bar really shows on home (run as the page runs it, tests/bar-render.mjs; HOME 2.6.5)
+    const barText = (/** @type {string} */ js) => renderBar(js, { game: "home" }).words; // the words the bar really shows on home (run as the page runs it, tests/bar-render.mjs; HOME 2.6.7)
     const versionWhat = (/** @type {string} */ j) => JSON.parse(j).changes.map((/** @type {{what: string}} */ x) => x.what).join(" . ");
     const llms = read(root, "llms.txt").replace(/\r\n/g, "\n").replace(/\s+/g, " ");
     /** @type {[string, string][]} */
@@ -673,7 +673,7 @@ export const CASES_V2 = [
     const NOT_OPEN = /not (yet )?open|not open yet|not yet (open|live|available|ready|possible)|not live|isn['’]t (open|live|available)|yet to open|will (soon )?open|opens? soon|coming soon|soon be (open|live)|not available yet|payments? (is|are) (not|coming|off|closed|paused)|paid games (are|is) (not|coming)|paying[^.]{0,40}(is|are) (closed|off|paused)/i;
     c.check("the check can see planted 'not open yet' wordings (and lets the pay line pass)", [ "Paying for bigger games in the console is not open yet.", "Payment is coming soon.", "Paying is not yet live.", "Bigger games will open soon.", "Payment is not available yet." ].every((s) => NOT_OPEN.test(s)) && !NOT_OPEN.test(PAY_LINE), "the checker is blind");
     for (const [f, t] of sources) c.check(`${f}: nothing says paying is not open yet (or coming soon, not live, will open)`, !NOT_OPEN.test(t), (t.match(new RegExp(".{0,40}" + NOT_OPEN.source + ".{0,40}", "i")) || [""])[0]);
-    // HOME 2.6.5: the canonical bar v6 (never edited here) carries one label for a game marked "not ready yet" (soon: true). No game is marked so,
+    // HOME 2.6.7: the canonical bar v6 (never edited here) carries one label for a game marked "not ready yet" (soon: true). No game is marked so,
     // so the label is never shown: it is left out of this raw scan, and the next check fails if any game in the bar is marked soon. The words the
     // bar really shows are checked above (barText runs the bar).
     const SOON_LABEL = 's.setAttribute("aria-label", g.name + " - coming soon");';
@@ -739,15 +739,18 @@ export const CASES_V2 = [
   } },
   { id: "T27", name: "The small mark \u0967\u0969\u096F: exactly one at the top of every page (source and built), with the approved CSS, also in the share picture", async run({ c, root }) {
     // owner order of 25 Nov 2026, repeated 2 Dec 2026; markup and CSS are those of the open Mark 139 pull request (corporate-home #9)
-    const MARK = '<div class="mark139" lang="hi" aria-hidden="true"><span>\u0967\u0969\u096F</span></div>';
+    // HOME 2.6.7 (Gate B item 7, 23 Dec 2026): the mark is Hindi numerals, so browsers must never machine-translate it: translate="no" and class notranslate
+    const MARK = '<div class="mark139 notranslate" lang="hi" translate="no" aria-hidden="true"><span>\u0967\u0969\u096F</span></div>';
     const SRC = join(root, ".."); // the source folder of whatever build is being tested (in tests/falsify.mjs: the broken temporary copy, not the real folder)
     const srcPages = readdirSync(SRC).filter((f) => f.endsWith(".html"));
     const builtPages = readdirSync(root).filter((f) => f.endsWith(".html"));
     c.check("there are 11 source pages and 11 built pages (terms.html included)", srcPages.length === 11 && builtPages.length === 11, srcPages.length + " / " + builtPages.length);
     const pages = [...srcPages.map((f) => [f, readFileSync(join(SRC, f), "utf8")]), ...builtPages.map((f) => ["dist/" + f, readFileSync(join(root, f), "utf8")])];
     for (const [f, html] of pages) {
-      const n = (html.match(/class="mark139"/g) || []).length;
+      const n = (html.match(/class="mark139[ "]/g) || []).length;
       c.check(f + ": exactly one mark139", n === 1, String(n));
+      const tag = (html.match(/<div class="mark139[^>]*>/) || [""])[0];
+      c.check(f + ": the mark says lang=hi, translate=no and class notranslate (Gate B item 7)", /\slang="hi"/.test(tag) && /\stranslate="no"/.test(tag) && /\bclass="[^"]*\bnotranslate\b/.test(tag), tag || "no mark");
       c.check(f + ": the mark is the first thing in body, as approved", html.split("\r").join("").includes("<body>\n" + MARK + "\n"), "wrong place or markup");
       c.check(f + ": loads site.css", /href="\/site\.css/.test(html), "no shared stylesheet");
     }
@@ -788,7 +791,7 @@ export const CASES_V2 = [
     const stripComments = (/** @type {string} */ h) => h.replace(/<!--[\s\S]*?-->/g, " ");
     // what a visitor can read or hear: the text of the page, plus the words in content="", aria-label, alt and title (never data-*, hrefs, classes or ids, never scripts, styles or comments)
     const shown = (/** @type {string} */ h) => { const t = stripComments(h); const attrs = [...t.matchAll(/\s(?:content|aria-label|alt|title)="([^"]*)"/g)].map((m) => m[1]).join(" . "); return text(t) + " . " + text(attrs); };
-    const barText = (/** @type {string} */ js) => renderBar(js, { game: "home" }).words; // the words the bar really shows on home (run as the page runs it, tests/bar-render.mjs; HOME 2.6.5)
+    const barText = (/** @type {string} */ js) => renderBar(js, { game: "home" }).words; // the words the bar really shows on home (run as the page runs it, tests/bar-render.mjs; HOME 2.6.7)
     const versionWhat = (/** @type {string} */ j) => JSON.parse(j).changes.map((/** @type {{what: string}} */ x) => x.what).join(" . ");
     const sources = [...files.map((f) => [f, shown(read(root, f))]), ["llms.txt", read(root, "llms.txt")], ["version.json (what is new)", versionWhat(read(root, "version.json"))], ["gamesbar.js (words it shows)", barText(read(root, "gamesbar.js"))]];
     const FREE = "Free up to 10 people";
