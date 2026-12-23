@@ -8,7 +8,7 @@
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.tools.json",
     "contrast": "node tools/contrast-pairs.mjs",
     "links": "node tools/build.mjs && node tests/run.mjs --only T01,T02",
-    "test": "node tools/build.mjs && node tests/run.mjs && node tests/visible-games.mjs && node tests/apex-redirect.mjs && node tests/language.mjs && node tests/refund-words.mjs",
+    "test": "node tools/build.mjs && node tests/run.mjs && node tests/visible-games.mjs && node tests/apex-redirect.mjs && node tests/language.mjs && node tests/refund-words.mjs && node tests/audit-fails-2026-12-23.mjs",
     "falsify": "node tests/falsify.mjs && node tests/language.mjs --falsify",
     "serve": "node tests/serve.mjs",
     "test:laptop": "node C:/ct/test-sites/console/tools/heavy-run.mjs -- node tests/run.mjs",
