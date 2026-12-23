@@ -7,6 +7,7 @@ import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { HIDDEN_GAMES } from "../tools/visible-games.mjs";
+import { renderBar } from "./bar-render.mjs";
 import { PAGES, pageUrl, openPage, listFiles, read, startServer, LAYOUT_PROBE, ME_URL } from "./lib.mjs";
 
 const text = (html) => html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ").replace(/&middot;/g, "·").replace(/&rarr;/g, "→").replace(/&rsquo;/g, "\u2019").replace(/&ldquo;|&rdquo;/g, '"').replace(/&#8377;/g, "\u20B9").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/&copy;/g, "©").replace(/\s+/g, " ").trim();
@@ -660,7 +661,7 @@ export const CASES_V2 = [
     const stripComments = (/** @type {string} */ h) => h.replace(/<!--[\s\S]*?-->/g, " ");
     // what a visitor can read or hear: page text plus content, aria-label, alt and title words (never data-*, hrefs, scripts, styles or comments)
     const shown = (/** @type {string} */ h) => { const t = stripComments(h); const attrs = [...t.matchAll(/\s(?:content|aria-label|alt|title)="([^"]*)"/g)].map((m) => m[1]).join(" . "); return (text(t) + " . " + text(attrs)).replace(/\s+/g, " "); };
-    const barText = (/** @type {string} */ js) => js.replace(/\/\*[\s\S]*?\*\//g, " ").split("\n").map((l) => l.replace(/^\s*\/\/.*$/, "")).join("\n");
+    const barText = (/** @type {string} */ js) => renderBar(js, { game: "home" }).words; // the words the bar really shows on home (run as the page runs it, tests/bar-render.mjs; HOME 2.6.5)
     const versionWhat = (/** @type {string} */ j) => JSON.parse(j).changes.map((/** @type {{what: string}} */ x) => x.what).join(" . ");
     const llms = read(root, "llms.txt").replace(/\r\n/g, "\n").replace(/\s+/g, " ");
     /** @type {[string, string][]} */
@@ -781,7 +782,7 @@ export const CASES_V2 = [
     const stripComments = (/** @type {string} */ h) => h.replace(/<!--[\s\S]*?-->/g, " ");
     // what a visitor can read or hear: the text of the page, plus the words in content="", aria-label, alt and title (never data-*, hrefs, classes or ids, never scripts, styles or comments)
     const shown = (/** @type {string} */ h) => { const t = stripComments(h); const attrs = [...t.matchAll(/\s(?:content|aria-label|alt|title)="([^"]*)"/g)].map((m) => m[1]).join(" . "); return text(t) + " . " + text(attrs); };
-    const barText = (/** @type {string} */ js) => js.replace(/\/\*[\s\S]*?\*\//g, " ").split("\n").map((l) => l.replace(/^\s*\/\/.*$/, "")).join("\n");
+    const barText = (/** @type {string} */ js) => renderBar(js, { game: "home" }).words; // the words the bar really shows on home (run as the page runs it, tests/bar-render.mjs; HOME 2.6.5)
     const versionWhat = (/** @type {string} */ j) => JSON.parse(j).changes.map((/** @type {{what: string}} */ x) => x.what).join(" . ");
     const sources = [...files.map((f) => [f, shown(read(root, f))]), ["llms.txt", read(root, "llms.txt")], ["version.json (what is new)", versionWhat(read(root, "version.json"))], ["gamesbar.js (words it shows)", barText(read(root, "gamesbar.js"))]];
     const FREE = "Free up to 10 people";
