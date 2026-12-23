@@ -2,7 +2,7 @@
 
 The one page that shows all Corporate Games products. Plain HTML, CSS and a little JavaScript. One small build step (`tools/build.mjs`, plain Node, no packages) copies the site to `dist/` and writes `version.json`. No framework, no outside request, no cookie unless the visitor says yes (cookie choice, `consent.js`). Design brief and the list of every claim with its source: `C:\ct\test-sites\docs-games\HOME_SITE_DESIGN.md`.
 
-Current version: 2.6.5 (the top-bar button now reads Open Console; see version.json and CHANGELOG.md).
+Current version: 2.6.7 (23 Dec 2026, not deployed: games bar v6, fairness line, reading links, the mark never translated; live is 2.6.6; see version.json and CHANGELOG.md). Plain checks for the 23 Dec 2026 audit rows: `node tests/audit-fails-2026-12-23.mjs`.
 
 ## Files
 - `index.html`, `games.html`, `how-it-works.html`, `for-hr.html`, `pricing.html`, `privacy.html`, `contact.html`, `404.html`, `offline.html`

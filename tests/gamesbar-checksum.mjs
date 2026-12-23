@@ -1,5 +1,5 @@
 // The shared Corporate Games bar: this site's copy must equal the canonical files (SHA-256 from corporate-games-bar/src/build.py). Never edit the copy here.
-// HOME 2.6.5 (CHG-HOME-20261223-001, 23 Dec 2026): the pins are the canonical bar v6, the same bytes the Housie, Bingo and Lucky Draw sites carry
+// HOME 2.6.7 (CHG-HOME-20261223-001, 23 Dec 2026): the pins are the canonical bar v6, the same bytes the Housie, Bingo and Lucky Draw sites carry
 // (their apps/web/public/gamesbar.js and gamesbar.css). Before, this site kept an older v2 copy of its own.
 import { createHash } from "node:crypto"; import { readFileSync } from "node:fs";
 const sha = (f) => createHash("sha256").update(readFileSync(new URL("../" + f, import.meta.url), "utf8").split("\r").join("")).digest("hex");

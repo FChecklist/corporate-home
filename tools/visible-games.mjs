@@ -48,7 +48,7 @@ export function hideInHtml(html, hidden = HIDDEN_GAMES, file = "") {
   return s;
 }
 
-/** true when the shared games bar still has an entry for this game. HOME 2.6.5 (CHG-HOME-20261223-001): the canonical bar v6 no longer lists
+/** true when the shared games bar still has an entry for this game. HOME 2.6.7 (CHG-HOME-20261223-001): the canonical bar v6 no longer lists
  *  the three hidden games at all (ruling of 2 Dec 2026), so there is nothing to take out of it; the build asks first instead of failing. */
 export function barHas(src, id) {
   return new RegExp('^[ \\t]*\\{ id: "' + GAMES[id].bar + '",', "m").test(src);

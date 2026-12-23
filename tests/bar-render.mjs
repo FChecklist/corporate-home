@@ -1,4 +1,4 @@
-// HOME 2.6.5 (CHG-HOME-20261223-001, 23 Dec 2026): runs the shared Corporate Games bar (gamesbar.js) in a tiny pretend page, with no browser,
+// HOME 2.6.7 (CHG-HOME-20261223-001, 23 Dec 2026): runs the shared Corporate Games bar (gamesbar.js) in a tiny pretend page, with no browser,
 // and returns what a visitor would really get: every link the bar draws (game id, address, words, aria-label) and every word it shows.
 // Why: the canonical bar v6 builds its console addresses while the page runs (consoleUrl), so reading the file's text alone cannot tell
 // where a link goes. This runs the very same file the site ships and reads the result. Plain Node (node:vm), no packages.

@@ -56,7 +56,7 @@ for (const f of ["og-image-3.png", "og-image-3.svg"]) { // the share picture for
   if (hidden.length) { if (existsSync(join(out, f))) cpSync(join(out, f), join(out, f.replace("-3", ""))); else fail(f + " is missing: with games hidden the share picture would still name all six (render it from og-image-3.svg)"); }
   rmSync(join(out, f), { force: true });
 }
-// HOME 2.6.5: the canonical bar v6 already leaves the hidden games out; only an entry the bar still has is taken out (a bar that has none is copied as it is)
+// HOME 2.6.7: the canonical bar v6 already leaves the hidden games out; only an entry the bar still has is taken out (a bar that has none is copied as it is)
 const barSrc = readFileSync(join(out, "gamesbar.js"), "utf8"), inBar = hiddenOf(hidden).filter((id) => barHas(barSrc, id));
 if (inBar.length) writeFileSync(join(out, "gamesbar.js"), hideInGamesBar(barSrc, inBar));
 

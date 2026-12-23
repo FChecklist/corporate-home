@@ -83,7 +83,7 @@ export const CASES_OLD = [
     // one sign-in, in one place (owner rule, 20 Nov 2026): every Sign in / Start / demo link goes to console.corporatetambola.com; see T17 for the full gate checks
     c.check("every Sign in goes to the console https://console.corporatetambola.com/", (read(root, "index.html").match(/href="https:\/\/console\.corporatetambola\.com\/\?from=home&amp;visit=first"/g) || []).length >= 3, "too few");
     for (const f of listFiles(root)) c.check(`${f}: no link to a game's own sign-in page (/zc)`, !/corporatetambola\.com\/zc/.test(read(root, f)), "game sign-in link");
-    // the shared bar (canonical v6 since HOME 2.6.5, CHG-HOME-20261223-001): its own addresses are only the home site, the console and the
+    // the shared bar (canonical v6 since HOME 2.6.7, CHG-HOME-20261223-001): its own addresses are only the home site, the console and the
     // own sites of the three listed games (used only as "you are here" on those sites, never on home). Run as the home page runs it
     // (tests/bar-render.mjs), it lists only Tambola, Bingo and Lucky Draw, and each goes to the console with from=home.
     const bar = readFileSync(join(root, "gamesbar.js"), "utf8");
