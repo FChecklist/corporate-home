@@ -254,7 +254,7 @@ export const CASES_V2 = [
     for (const [f, t] of [["index.html", home], ["how-it-works.html", how], ["for-hr.html", hr], ["pricing.html", pricing]]) c.check(`${f}: you (the company) give the prizes directly to the winners (owner's line)`, /You \(the company\) give the prizes directly to the winners/.test(t), "missing");
     c.check("billing: the one sentence (suite rules v1.2, no 'we'), word for word, on privacy, pricing and the home page", priv.includes(BILLING) && pricing.includes(BILLING) && home.includes(BILLING) && !/We keep billing/.test(priv + pricing + home), "missing");
     c.check("the tagline is on the home page", home.includes("Every ticket on the participant\u2019s own phone, nothing to install. Each ticket is unique."), "missing");
-    c.check("invite by ID only, no names or personal details, on home and how it works", /by ID only/.test(home) && /by ID only/.test(how) && /No names, no mobile numbers and no personal details are needed/.test(home), "missing");
+    c.check("how people join is said truly (ID, mobile number, or both), on home and how it works", [home, how].every((t) => /with an ID, a mobile number, or both/.test(t) && !/by ID only|no mobile numbers/i.test(t)), "missing");
     c.check("someone not on your list waits for you to approve or decline (for HR)", /approve or decline/.test(hr), "missing");
     for (const f of listFiles(root)) {
       const t = T(f);
