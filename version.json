@@ -1,6 +1,6 @@
 {
   "product": "corporate-games-home",
-  "version": "2.6.9",
+  "version": "2.6.10",
   "commit": "filled in by tools/build.mjs",
   "builtAt": "filled in by tools/build.mjs",
   "changes": [
