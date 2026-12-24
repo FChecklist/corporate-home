@@ -57,9 +57,9 @@ export const EXACT = {
   indemnity: "The Organizer holds IT Services and Rajat Agarwal harmless from any claim, loss or cost that arises from the Organizer's content, invitation lists, prizes, tax or use that is outside these terms, to the extent permitted by the Indian Contract Act, 1872.",
 };
 /** statements the games' code does not keep, or extra refund statements beside the owner's one sentence (audit of PR 33, round 1): never on /terms */
-export const NOT_TRUE = ["No other participant details are asked for", "No mobile number or e-mail address is taken or kept", "All information about participants is deleted within 24 hours", "and is not stored", "the report is not stored", "no row for any individual participant", "24, 36 and 72 hours", "after a bounce", "Game settings, prizes, time and the result summary", "Game pages are never tracked", "before paying", "visit counter", "Credit instead of a refund", "An approved refund is started", "keeps its time", "section 2 applies", "You can change your answer"];
+export const NOT_TRUE = ["No other participant details are asked for", "No mobile number or e-mail address is taken or kept", "All information about participants is deleted within 24 hours", "and is not stored", "the report is not stored", "no row for any individual participant", "24, 36 and 72 hours", "after a bounce", "Game settings, prizes, time and the result summary", "Game pages are never tracked", "before paying", "played with only an employee ID", "joins with an employee ID", "Only the people invited can join", "join with an employee ID only", "The who-played record", "Credit instead of a refund", "An approved refund is started", "keeps its time", "section 2 applies", "You can change your answer"];
 /** the owner's retention table (D-15 answer A, rule v1.2): [what, how long, then] rows that must be in the table */
-export const D15 = [["Participant data, codes, invitation records and requests", "Within 24 hours after the game ends", "Auto-deleted"], ["The winners' record: who won which prize place", "365 days", "Auto-deleted"], ["Details a winner confirms to receive a prize", "365 days", "Auto-deleted"], ["The who-played record", "365 days", "Auto-deleted"], ["Payer details and invoices", "As the law requires", "Billing records are kept as the law requires."]];
+export const D15 = [["Participant data, codes, invitation records and requests", "Within 24 hours after the game ends", "Auto-deleted"], ["The winners' record: who won which prize place", "365 days", "Auto-deleted"], ["Details a winner confirms to receive a prize", "365 days", "Auto-deleted"], ["The game log, by ticket or card number, with no names or mobile numbers", "365 days", "Auto-deleted"], ["Payer details and invoices", "As the law requires", "Billing records are kept as the law requires."]];
 
 /** what is wrong with one /terms page; [] when it is right */
 export function termsProblems(html) {
@@ -83,8 +83,8 @@ export function termsProblems(html) {
   const table = (html.match(/<h2 id="retention">[\s\S]*?<\/table>/) || [""])[0];
   const rows = [...table.matchAll(/<tr><td>([\s\S]*?)<\/tr>/g)].map((m) => [...("<td>" + m[1]).matchAll(/<td>(?:<span class="lab">[^<]*<\/span>)?([^<]*)<\/td>/g)].map((x) => x[1]));
   for (const r of D15) if (!rows.some((x) => JSON.stringify(x) === JSON.stringify(r))) bad.push("retention row missing: " + r[0]);
-  if (/\bWithin 24 hours\b/.test(rows.filter((x) => /winner|who-played/i.test(x[0])).map((x) => x[1]).join(" "))) bad.push("a winners or who-played row says 24 hours");
-  if (!rows.length || rows.some((x) => x[2] !== "Auto-deleted" && x[2] !== "Deleted" && x[2] !== "Billing records are kept as the law requires.")) bad.push("a row ends in a word other than Auto-deleted or Deleted");
+  if (/\bWithin 24 hours\b/.test(rows.filter((x) => /winner|game log/i.test(x[0])).map((x) => x[1]).join(" "))) bad.push("a winners or who-played row says 24 hours");
+  if (!rows.length || rows.some((x) => x[2] !== "Auto-deleted" && x[2] !== "Deleted" && x[2] !== "Billing records are kept as the law requires." && x[2] !== "Kept with the game ID")) bad.push("a row ends in a word other than Auto-deleted or Deleted");
   // the seat only in 1.5
   const law = (html.match(/<h3 id="terms-law">[\s\S]*?<h2 /) || [""])[0];
   if ((t.match(/New Delhi/g) || []).length !== 2 || (shown(law).match(/New Delhi/g) || []).length !== 2) bad.push('"New Delhi" is not exactly in 1.5 Law and disputes');
@@ -124,6 +124,17 @@ group("the one document: nine parts in order at stable addresses, every smaller 
   assert.ok(termsProblems(t.replace("<p>The Organizer can delete", "<p>Game pages are never tracked. The Organizer can delete")).length >= 1, "blind: a withdrawn statement");
   assert.ok(termsProblems(t.replace("Details a winner confirms to receive a prize", "Winner details")).length >= 1, "blind: the winner-details row");
   assert.ok(termsProblems(t.replace("</main>", '<input type="checkbox"></main>')).length >= 1, "blind: tick box");
+});
+// 24 Dec 2026: /privacy is not a second legal document. Its table is the /terms table, row for row, and it names /terms as the one document.
+const tableRows = (html) => (html.match(/<tbody>[\s\S]*?<\/tbody>/) || [""])[0];
+const privacyProblems = (priv, terms) => [
+  ...(tableRows(priv) && tableRows(priv) === tableRows(terms) ? [] : ["the /privacy table is not the /terms retention table"]),
+  ...(priv.includes('href="/terms#privacy"') ? [] : ["/privacy does not point to the one legal document"]),
+  ...["48 hours", "answered within 30 days", "full privacy notice", "is the full text"].filter((w) => shown(priv).includes(w)).map((w) => "/privacy disagrees with /terms: " + w),
+];
+group("/privacy agrees with /terms: the same retention rows, /terms named as the one document, no second time limit (source and build)", () => {
+  for (const d of [root, dist]) assert.deepEqual(privacyProblems(read(d, "privacy.html"), read(d, "terms.html")), [], d === root ? "source" : "dist");
+  assert.ok(privacyProblems(read(root, "privacy.html").replace("No end date", "365 days"), read(root, "terms.html")).length === 1, "blind: one row differs");
 });
 group('"New Delhi" (the court seat, D-19) is on no other page, nor in llms.txt or a version note', () => {
   for (const d of [root, dist]) for (const f of readdirSync(d).filter((x) => x.endsWith(".html") && x !== "terms.html")) assert.doesNotMatch(read(d, f), /Delhi/i, f);
