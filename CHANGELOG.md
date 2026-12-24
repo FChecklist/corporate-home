@@ -4,7 +4,7 @@ Reconstructed on 20 Nov 2026 from git history, tags and the live `/version.json`
 
 ## 2.6.10 (25 Dec 2026) - NOT deployed, branch `home-2.6.10-version-bump` (cut from `home-bar-qa` at `945dd7b`, the merge of PR #34)
 Version number only. PR #33 and PR #34 both carried version 2.6.9, so the number is now 2.6.10 wherever it is written.
-- Changed: version 2.6.10 in `version.json`, `package.json`, `package-lock.json`, README and docs/KNOWLEDGE.md. New note 2.6.10-01 in `version.json`; the oldest note (2.1.0-04) is dropped to keep the file's limit of 20. `sw.js` cache unchanged.
+- Changed: version 2.6.10 in `version.json`, `package.json`, `package-lock.json`, README and docs/KNOWLEDGE.md. No new note in `version.json`, so the /changes list stays the same. `sw.js` cache unchanged.
 - Audits: none (number-only change, no page or wording change).
 
 ## 2.6.9 (24 Dec 2026) - NOT deployed, branch `fix/decision-one-legal-document-2026-12-23` (cut from `home-bar-qa` at `231c0519c4`, the merge of PR #32 = 2.6.8, which carried PRs #30 and #31)
