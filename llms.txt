@@ -6,7 +6,7 @@
 
 - HR teams and managers who plan online events and games for corporate teams: employees, their families, customers and vendors.
 - Good for annual days, town halls, festive days, welcome days for new joiners, team events and recognition evenings.
-- The organizer decides which game to play, the day, the time, how many people, who joins and which prizes are given. The organizer chooses how people join.
+- The organizer decides which game to play, the day, the time, how many people, who joins and which prizes are given.
 
 ## The games shown
 
@@ -19,7 +19,7 @@ All games are reached only through the console at https://console.corporatetambo
 ## How it works
 
 - Choose a game. Pick the day, the time and the size. Free up to 10 people.
-- Invite people. One link is shared by WhatsApp, e-mail or an intranet, with the people invited. Each person opens the link and enters what the join page asks for.
+- Invite people. One link is shared by WhatsApp, e-mail or an intranet. Each person opens the link and enters what the join page asks for.
 - Play together. Participants open the link on their own phone. No app to install. Each ticket is unique. The software finds every winner.
 - After the game, the organizer gets a report by e-mail a few minutes after the game ends.
 - The game starts only when it is paid for. Payment is made inside the console, once for each game. There is no subscription and nothing to download.
@@ -46,8 +46,8 @@ Corporate Housie (Tambola) and Bingo. No one knows the next number: not the orga
 
 ## Privacy
 
-- Everything about the participants, including invited IDs, is auto-deleted within 24 hours after the game ends. Billing records are kept as the law requires.
-- The organizer chooses how people join: with an ID, a mobile number, or both. The join page shows what is asked.
+- Participant data, including invited IDs, is auto-deleted within 24 hours after the game ends, except the details a winner confirms for a prize, which are kept longer. Billing records are kept as the law requires.
+- The join page shows what a participant is asked for.
 - Data is encrypted in transit and at rest.
 - No advertising trackers. Data is never sold. Participants are never e-mailed.
 - A participant can leave, ask what is held, or ask for it to be deleted. Answers come within 7 days. A named Grievance Officer answers privacy complaints.
