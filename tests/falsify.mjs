@@ -86,7 +86,7 @@ export const MUTATIONS = {
         { file: "index.html", find: "You invite people by ID only. No names, no mobile numbers and no personal details are needed.", replace: "Players tick two boxes before they join.", why: "tick boxes come back, ID-only invite is gone" },
         { file: "index.html", find: "<b>Corporate Housie (Tambola) and Bingo. No one knows the next number:", replace: "<b>No one knows the next number:", why: "the fairness line is claimed for every game again, not only the number games" },
         { file: "how-it-works.html", find: "<h2>Ready to start?</h2>", replace: "<h2>Ready to start?</h2><p>No one knows the next number: not the organizer, not the host, not even the software.</p>", why: "the fairness line is repeated on a page about games that draw no numbers" },
-        { file: "privacy.html", find: "The winners and the result record: who won which prize, by number, and how the game ended</td>", replace: "Contact details a winner confirms to receive a prize</td>", why: "the 365-day prize-contact line is back" }],
+        { file: "privacy.html", find: "The winners' record: who won which prize place</td>", replace: "Contact details a winner confirms to receive a prize</td>", why: "the 365-day prize-contact line is back" }],
   T21: [{ file: "tools/build.mjs", find: '"<!--ver-->" + shortV + "<!--/ver-->");\n  if (f === "changes.html")', replace: '"<!--ver-->v9.9.9<!--/ver-->");\n  if (f === "changes.html")', why: "the footer shows a different version than version.json" },
         { file: "version.json", find: `"version": "${VERSION}",`, replace: `"version": "${VERSION.replace(/\d+$/, (n) => +n + 1)}",`, why: "version bumped in version.json only (build must refuse)" },
         { file: "CHANGELOG.md", find: `## ${VERSION} (`, replace: "## 1.9.9 (", why: "no CHANGELOG entry for this version (build must refuse)" },
@@ -204,7 +204,7 @@ export const MUTATIONS = {
         { file: "terms.html", find: "with Moneypenny Credits.", replace: "with the Moneypenny wallet.", why: "the backend is named in another way" },
         { file: "privacy.html", find: '<li><a href="https://luckydraw.corporatetambola.com/privacy">Lucky Draw</a></li>', replace: "", why: "Lucky Draw is missing from the privacy notice list" },
         { file: "privacy.html", find: '<span class="lab">How long</span>As the law requires', replace: '<span class="lab">How long</span>Kept', why: "the billing row no longer says as the law requires" },
-        { file: "privacy.html", find: '<span class="lab">How long</span>365 days</td><td><span class="lab">Then</span>Deleted automatically', replace: '<span class="lab">How long</span>730 days</td><td><span class="lab">Then</span>Deleted automatically', why: "the winners and result record is kept longer than 365 days" }]
+        { file: "privacy.html", find: 'who won which prize place</td><td><span class="lab">How long</span>365 days', replace: 'who won which prize place</td><td><span class="lab">How long</span>730 days', why: "the winners and result record is kept longer than 365 days" }]
 };
 
 export const allPairs = (ids = Object.keys(MUTATIONS)) => ids.flatMap((id) => MUTATIONS[id].map((m, k) => ({ id, k, m })));

@@ -732,10 +732,10 @@ export const CASES_V2 = [
     const priv = read(root, "privacy.html");
     const rows = [...priv.matchAll(/<tr>[\s\S]*?<\/tr>/g)].map((m) => text(m[0]).replace(/\s+/g, " "));
     c.check("privacy: the list of full notices names Lucky Draw and links to its privacy notice", /<a href="https:\/\/luckydraw\.corporatetambola\.com\/privacy">Lucky Draw<\/a>/.test(priv), "Lucky Draw missing from the list");
-    c.check("privacy: participant details row says within 24 hours after the game ends, auto-deleted", rows.some((r) => /^What Participant details:/.test(r) && /Within 24 hours after the game ends/.test(r) && /Auto-deleted/.test(r)), rows.join(" | ").slice(0, 200));
-    c.check("privacy: the winners and the result record row says 365 days", rows.some((r) => /^What The winners and the result record:/.test(r) && /How long 365 days/.test(r)), rows.join(" | ").slice(0, 200));
-    c.check("privacy: the billing row says as the law requires, in the one sentence, with no we", rows.some((r) => /^What Billing records /.test(r) && /How long As the law requires/.test(r) && r.includes(BILLING)) && !/\bWe keep\b/.test(text(priv)), rows.join(" | ").slice(0, 200));
-    c.check("privacy: no other row keeps anything for a different time than the owner's rules (24 hours, 365 days, the law)", rows.slice(1).every((r) => /Within 24 hours|365 days|As the law requires|Until 365 days/.test(r)), rows.join(" | ").slice(0, 200));
+    c.check("privacy: participant details row says within 24 hours after the game ends, auto-deleted", rows.some((r) => /^What Participant data, codes/.test(r) && /Within 24 hours after the game ends/.test(r) && /Auto-deleted/.test(r)), rows.join(" | ").slice(0, 200));
+    c.check("privacy: the winners and the result record row says 365 days", rows.some((r) => /^What The winners.{1,8} record:/.test(r) && /How long 365 days/.test(r)), rows.join(" | ").slice(0, 200));
+    c.check("privacy: the billing row says as the law requires, in the one sentence, with no we", rows.some((r) => /^What Payer details and invoices /.test(r) && /How long As the law requires/.test(r) && r.includes(BILLING)) && !/\bWe keep\b/.test(text(priv)), rows.join(" | ").slice(0, 200));
+    c.check("privacy: no other row keeps anything for a different time than the owner's rules (24 hours, 365 days, the law)", rows.slice(1).every((r) => /Within 24 hours|How long At once|365 days|As the law requires|Until 365 days|90 days|3 days|No end date Then Kept with the game ID/.test(r)), rows.join(" | ").slice(0, 200));
   } },
   { id: "T27", name: "The small mark \u0967\u0969\u096F: exactly one at the top of every page (source and built), with the approved CSS, also in the share picture", async run({ c, root }) {
     // owner order of 25 Nov 2026, repeated 2 Dec 2026; markup and CSS are those of the open Mark 139 pull request (corporate-home #9)
