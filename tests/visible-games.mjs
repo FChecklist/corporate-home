@@ -32,7 +32,7 @@ for (const p of walk(on)) {
 ok("ON: no built page, script, sitemap or share picture names, links or draws a hidden game");
 for (const f of ["index.html", "games.html", "privacy.html", "404.html", "offline.html", "changes.html", "contact.html", "for-hr.html", "how-it-works.html", "pricing.html"]) {
   const t = read(on, f);
-  assert.match(t, /housie\.corporatetambola\.com\/(terms|privacy|refund-policy|subprocessors|dpa)/, f + ": the legal notices still live on housie."); for (const g of ["tambola", "bingo", "luckydraw"]) assert.ok(t.includes("https://console.corporatetambola.com/?from=home&amp;visit=first&amp;demo=" + g), f + ": " + g + " is reached through the console");
+  assert.match(t, /href="\/terms#(terms|privacy|payments|processors)"/, f + ": legal links open the one document at /terms"); assert.doesNotMatch(t, /housie\.corporatetambola\.com\/(terms|refund-policy|subprocessors|dpa)/, f + ": no legal link to a game site"); for (const g of ["tambola", "bingo", "luckydraw"]) assert.ok(t.includes("https://console.corporatetambola.com/?from=home&amp;visit=first&amp;demo=" + g), f + ": " + g + " is reached through the console");
 }
 assert.equal((read(on, "games.html").match(/<article class="row g-/g) || []).length, 3); assert.equal((read(on, "index.html").match(/<article class="card g-/g) || []).length, 3);
 assert.match(read(on, "games.html"), /<h1>Three games for your people\.<\/h1>/);

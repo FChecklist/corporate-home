@@ -1,9 +1,10 @@
 {
   "product": "corporate-games-home",
-  "version": "2.6.10",
+  "version": "2.6.11",
   "commit": "filled in by tools/build.mjs",
   "builtAt": "filled in by tools/build.mjs",
   "changes": [
+    {"id": "2.6.11-01", "what": "The legal links at the foot of every page now open the one document, Terms, Policies and Game Rules, at the right part."},
     {"id": "2.6.9-01", "what": "The Terms page is now the one legal document for every Corporate Games site. It has nine parts: the terms, payments, Privacy and Data, how long data is kept, cookies, the companies that help run the service, grievance and contact, acceptable use, and the game rules. The addresses of the older legal pages now open the right part of it.", "where": "terms, old legal addresses", "pr": "pending"},
     {"id": "2.6.8-01", "what": "The Terms page now carries the one payment sentence that every Corporate Games site uses. The phone number now shows only on the Contact page; the other pages and the footer show the e-mail address.", "where": "terms, all footers, home, games, pricing, how it works, for HR, privacy, what is new, llms.txt", "pr": "pending"},
     { "id": "2.6.7-01", "what": "The games bar at the top of every page is now the same as on the game sites. It lists Corporate Housie (Tambola), Bingo and Lucky Draw, and each one opens in the console. The fairness line now also says that each number comes from a public random value that is digitally signed. Under the main button of the front page, three small links open the Terms and Conditions, Privacy and Data, and Game rules. The very small mark at the top of every page is now never changed by a browser's translate button. In 2.6.5: The button in the top bar, once you are signed in, now reads Open Console, with a capital C and a clear space between the two words. Before, some screens showed it squeezed together as Openconsole. The same words now show on every Open Console button, and are read out the same way.", "where": "all pages, games bar, llms.txt", "pr": "pending" },
