@@ -35,6 +35,7 @@ export const REFUND_TALK = /\b(refund\w*|money back|repaid|repay\w*|reimburs\w*|
 export const POINTERS = [
   "Refunds and terms",
   "The refund policy is kept on the Corporate Housie (Tambola) site.",
+  "The refund policy is part of the one document, Terms, Policies and Game Rules.",
   "Refund policy",
   "See the prices or read the refund policy.",
   "The Terms page now says in plain words what happens to your payment if you cancel a paid game before it starts.",

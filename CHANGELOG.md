@@ -2,7 +2,12 @@
 
 Reconstructed on 20 Nov 2026 from git history, tags and the live `/version.json` (https://home.corporatetambola.com/version.json). Before this file there was no changelog and no version policy; entries below the live one are approximate (dates from tags and commits). Unknown values are written "unknown", not guessed. From now on follow the standard: marketing-ledger plans/VERSION-AND-KNOWLEDGE-STANDARD-2026-11-20.md section 2.2 (newest first; Added/Changed/Fixed; what, where, PR, two audit PASS ids, rollback id).
 
-## 2.6.10 (25 Dec 2026) - NOT deployed, branch `home-2.6.10-version-bump` (cut from `home-bar-qa` at `945dd7b`, the merge of PR #34)
+## 2.6.11 (26 Dec 2026) - NOT deployed, branch `fix/legal-links-one-document-2026-12-26` (cut from `home-bar-qa` at `5b5d556`)
+- Changed (REG-S0494, REG-S1500, REG-S1323): legal links that pointed at the Housie site now open the one document at /terms#terms, #privacy, #processors and #payments; the footer note about the Housie site is removed. The per-game privacy notice list on /privacy is unchanged.
+- Changed: the offline copy name is `home-v24`; tests/visible-games.mjs now expects the /terms links.
+- Docs (AUD-HOM-03): 2.6.10 is live. Read 26 Dec 2026 from `/version.json`: 2.6.10, commit `5b5d55695f47d8bbb0b389f7031eb4df1cea5fa6`, built 2026-12-26T06:54:29Z. The "not deployed" words in the entries for 2.6.10 and before it were true when written.
+
+## 2.6.10 (25 Dec 2026) - live since 26 Dec 2026 (was "not deployed" when written), branch `home-2.6.10-version-bump` (cut from `home-bar-qa` at `945dd7b`, the merge of PR #34)
 Version number only. PR #33 and PR #34 both carried version 2.6.9, so the number is now 2.6.10 wherever it is written.
 - Changed: version 2.6.10 in `version.json`, `package.json`, `package-lock.json`, README and docs/KNOWLEDGE.md. No new note in `version.json`, so the /changes list stays the same. `sw.js` cache unchanged.
 - Audits: none (number-only change, no page or wording change).
