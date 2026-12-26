@@ -23,7 +23,6 @@
     { "id": "2.2.0-04", "what": "The Sign in button keeps the same width when it turns into Open console, so nothing on the page moves. On a small laptop it says Console, to fit.", "where": "site.css", "pr": "#7" },
     { "id": "2.1.0-01", "what": "If your browser sends a privacy signal (Global Privacy Control or Do Not Track), it now counts as No. Nothing is asked and nothing is stored until you press Yes yourself.", "where": "consent.js, site.js, privacy page", "pr": "#6" },
     { "id": "2.1.0-02", "what": "Saying No now removes the offline copy of the pages for good, even a copy made by an older version of this website, and it does not come back.", "where": "sw.js, site.js", "pr": "#6" },
-    { "id": "2.1.0-03", "what": "The offline copy now starts only after you say Yes, never on its own.", "where": "sw.js, site.js", "pr": "#6" },
-    { "id": "2.1.0-04", "what": "The fair-play line about numbers now sits only with Tambola and Bingo, where it is true.", "where": "index", "pr": "#6" }
+    { "id": "2.1.0-03", "what": "The offline copy now starts only after you say Yes, never on its own.", "where": "sw.js, site.js", "pr": "#6" }
   ]
 }
