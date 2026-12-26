@@ -2,7 +2,11 @@
 
 Reconstructed on 20 Nov 2026 from git history, tags and the live `/version.json` (https://home.corporatetambola.com/version.json). Before this file there was no changelog and no version policy; entries below the live one are approximate (dates from tags and commits). Unknown values are written "unknown", not guessed. From now on follow the standard: marketing-ledger plans/VERSION-AND-KNOWLEDGE-STANDARD-2026-11-20.md section 2.2 (newest first; Added/Changed/Fixed; what, where, PR, two audit PASS ids, rollback id).
 
-## 2.6.11 (26 Dec 2026) - NOT deployed, branch `fix/legal-links-one-document-2026-12-26` (cut from `home-bar-qa` at `5b5d556`)
+## Not yet numbered (not deployed)
+- Changed (REG-S0482): the three reading links under the home page buttons are 44 px high for touch.
+- Docs (REG-S0629): 2.6.11 is live. Read 26 Dec 2026 from `/version.json`: 2.6.11, commit `88c272ca731e16589f4e1ba2df3b303256716d6b`, built 2026-12-26T12:56:06Z.
+
+## 2.6.11 (26 Dec 2026) - live since 26 Dec 2026 (was "NOT deployed" when written), branch `fix/legal-links-one-document-2026-12-26` (cut from `home-bar-qa` at `5b5d556`)
 - Changed (REG-S0494, REG-S1500, REG-S1323): legal links that pointed at the Housie site now open the one document at /terms#terms, #privacy, #processors and #payments; the footer note about the Housie site is removed. The per-game privacy notice list on /privacy is unchanged.
 - Changed: the offline copy name is `home-v24`; tests/visible-games.mjs now expects the /terms links.
 - Docs (AUD-HOM-03): 2.6.10 is live. Read 26 Dec 2026 from `/version.json`: 2.6.10, commit `5b5d55695f47d8bbb0b389f7031eb4df1cea5fa6`, built 2026-12-26T06:54:29Z. The "not deployed" words in the entries for 2.6.10 and before it were true when written.
