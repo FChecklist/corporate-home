@@ -2,7 +2,7 @@
 
 The one page that shows all Corporate Games products. Plain HTML, CSS and a little JavaScript. One small build step (`tools/build.mjs`, plain Node, no packages) copies the site to `dist/` and writes `version.json`. No framework, no outside request, no cookie unless the visitor says yes (cookie choice, `consent.js`). Design brief and the list of every claim with its source: `C:\ct\test-sites\docs-games\HOME_SITE_DESIGN.md`.
 
-Current version: 2.6.11 (26 Dec 2026, not deployed: legal links open the one document at /terms). Live: 2.6.10 (commit `5b5d556`, read from /version.json on 26 Dec 2026). 2.6.10 (25 Dec 2026, version number only; PR #33 and PR #34 both used 2.6.9). Before it, 2.6.9 (24 Dec 2026, not deployed: /terms is the ONE legal document for every Corporate Games site, with its nine parts at stable addresses, and the old legal addresses answer 301 to their part, work order WO-06; plain checks: `node tests/legal-document-2026-12-24.mjs`). Before it, 2.6.8 (23 Dec 2026, not deployed: the owner's one refund sentence on /terms, the mobile only on the contact page; stacked on 2.6.7: games bar v6, fairness line, reading links, the mark never translated; live is 2.6.6; see version.json and CHANGELOG.md). Plain checks for the 23 Dec 2026 audit rows: `node tests/audit-fails-2026-12-23.mjs`.
+Current version: 2.6.12 (27 Dec 2026; plain privacy promise lines, report time, version records). Live before this release: 2.6.11, commit `e6bb1471` (read from `/version.json` on 27 Dec 2026).
 
 ## Files
 - `index.html`, `games.html`, `how-it-works.html`, `for-hr.html`, `pricing.html`, `privacy.html`, `contact.html`, `404.html`, `offline.html`
@@ -19,7 +19,7 @@ node tools/contrast-pairs.mjs   # text contrast of every look x light/dark, from
 ```
 
 ## Language system (version 2.4.0, off by default)
-`i18n.js`, `i18n.css`, `lang/en.json` and `functions/lang-country.js` are a small module meant to be copied unchanged to other Corporate Games sites: a language dropdown at the top right of every page (saved choice, then visitor country, then English; only English is real so far). It is behind one switch that is OFF: `LANG_ON=1` (a Cloudflare Pages variable, or `LANG_ON=1 node tools/build.mjs`) switches it on; see `tools/language-flag.mjs` and `docs/KNOWLEDGE.md`. Test: `node tests/language.mjs` (and `--falsify`).
+`i18n.js`, `i18n.css`, `lang/en.json` and `functions/lang-country.js` are a small module meant to be copied unchanged to other Corporate Games sites: a language dropdown at the top right of every page (saved choice, then visitor country, then English; only English is real so far). It is behind one switch that is OFF: `LANG_ON=1` (a Cloudflare Pages variable, or `LANG_ON=1 node tools/build.mjs`) switches it on; see `tools/language-flag.mjs` and `KNOWLEDGE.md`. Test: `node tests/language.mjs` (and `--falsify`).
 
 ## Look at it
 ```
@@ -65,4 +65,4 @@ npm run links       # every link, anchor and file; outside links only on the all
 npm test            # T01-T32 in real Chromium, on dist/ (T31, version 2.6.3: paying is open, the one pay line, only "Free up to 10 people", no Rs, prices = the games' price table)
 npm run falsify     # breaks each behaviour on purpose; each test must go red
 ```
-CI: `.github/workflows/ci.yml`. Knowledge file for the next person: `docs/KNOWLEDGE.md`. Sign-in is on console.corporatetambola.com only; this site links there and has no login or payment.
+CI: `.github/workflows/ci.yml`. Knowledge file for the next person: `KNOWLEDGE.md`. Sign-in is on console.corporatetambola.com only; this site links there and has no login or payment.

@@ -286,10 +286,10 @@ export const CASES_V2 = [
     c.check("version.json keeps at most the last 20 changes, each with id, what, where, pr", v.changes.length >= 1 && v.changes.length <= 20 && v.changes.every((x) => x.id && x.what && x.where && x.pr), v.changes.length);
     const log = readFileSync(join(repo, "CHANGELOG.md"), "utf8");
     c.check("CHANGELOG.md has an entry for this version with Added/Changed, PR and audit lines", new RegExp("^## " + v.version.replace(/\./g, "\\.") + "\\b", "m").test(log) && /- Added:/.test(log) && /- Changed:/.test(log) && /PR #\d+/.test(log) && /Audits:/.test(log), "entry missing");
-    c.check("docs/KNOWLEDGE.md exists and is not published", existsSync(join(repo, "docs", "KNOWLEDGE.md")) && !existsSync(join(root, "docs")) && !existsSync(join(root, "KNOWLEDGE.md")), "published or missing");
+    c.check("KNOWLEDGE.md exists and is not published", existsSync(join(repo, "KNOWLEDGE.md")) && !existsSync(join(root, "docs")) && !existsSync(join(root, "KNOWLEDGE.md")), "published or missing");
     for (const f of listFiles(root)) {
       const html = read(root, f);
-      c.check(`${f}: footer shows v${v.version} and links to /changes`, new RegExp(`Version <a href="/changes"><!--ver-->v${v.version.replace(/\./g, "\\.")}<!--/ver--></a>`).test(html), (html.match(/Version <a[^>]*>[^<]*<!--ver-->[^<]*/) || ["no version line"])[0]);
+      c.check(`${f}: footer shows "Version ${v.version}, released <date IST>" and links to /changes`, new RegExp(`Version <a href="/changes"><!--ver-->${v.version.replace(/\./g, "\\.")}, released \\d{1,2} \\w{3} \\d{4}[^<]*IST<!--/ver--></a>`).test(html), (html.match(/Version <a[^>]*>[^<]*<!--ver-->[^<]*/) || ["no version line"])[0]);
     }
     const o = await openPage(browser, base + "/changes", { w: 390 });
     const items = await o.page.evaluate(() => [...document.querySelectorAll("main .prose li")].map((l) => l.textContent));
@@ -334,11 +334,11 @@ export const CASES_V2 = [
       return o;
     };
     // 1. the helper of this version
-    const a = await yesThenNo("this version's helper", base, "home-v24");
+    const a = await yesThenNo("this version's helper", base, "home-v25");
     // changing your mind again works: Yes after No brings the copy back
     await a.page.locator("[data-consent-open]").first().click();
     await a.page.locator("#consent button[data-consent=yes]").click();
-    c.check("this version's helper: Yes after No brings the offline copy back", (await waitCopy(a.page, "home-v24")) >= 12, JSON.stringify(await state(a.page)));
+    c.check("this version's helper: Yes after No brings the offline copy back", (await waitCopy(a.page, "home-v25")) >= 12, JSON.stringify(await state(a.page)));
     await a.close();
     // 2. an older helper (version 2.0.0), which saves files by itself and does not know about a No: a copy of the built site that carries it
     const tmp = mkdtempSync(join(tmpdir(), "home-older-helper-"));

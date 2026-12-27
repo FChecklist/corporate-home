@@ -17,7 +17,7 @@ import { HIDDEN_GAMES, hideInHtml, hideInGamesBar, barHas, hiddenOf, leftovers, 
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "dist");
-const SKIP = new Set([".git", ".gitignore", ".github", "node_modules", "dist", "tests", "tools", "docs", "functions", "package.json", "package-lock.json", "README.md", "KNOWLEDGE-MAP.md", "CHANGELOG.md", "tsconfig.json", "tsconfig.tools.json", "types.d.ts", "version.json"]);
+const SKIP = new Set([".git", ".gitignore", ".github", "node_modules", "dist", "tests", "tools", "docs", "functions", "package.json", "package-lock.json", "README.md", "KNOWLEDGE-MAP.md", "KNOWLEDGE.md", "CHANGELOG.md", "tsconfig.json", "tsconfig.tools.json", "types.d.ts", "version.json"]);
 const LANG_ON = langOn(); // the language switch (tools/language-flag.mjs): OFF by default; off means dist/ is the site without the language system, byte for byte
 const fail = (m) => { console.error("BUILD FAILED: " + m); process.exit(1); };
 const git = (...a) => { try { return execFileSync("git", a, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return null; } };
@@ -44,9 +44,12 @@ const dirty = status === null ? true : status.split("\n").filter((l) => l && !/^
 const epoch = process.env.SOURCE_DATE_EPOCH ? Number(process.env.SOURCE_DATE_EPOCH) * 1000 : Date.now();
 const shown = src.changes.filter((c) => !c.onlyWhen || (c.onlyWhen === "LANG_ON" && LANG_ON)); // a change marked onlyWhen LANG_ON is told to visitors only while the language switch is on (off = what they see is unchanged)
 if (!shown.length) fail("version.json: no change is left to show");
-const version = { product: src.product, version: src.version, commit, dirty, builtAt: new Date(epoch).toISOString(), game: "corporate-games-home", changes: shown };
+const version = { product: src.product, version: src.version, releasedIST: src.releasedIST, commit, dirty, builtAt: new Date(epoch).toISOString(), game: "corporate-games-home", changes: shown };
 writeFileSync(join(out, "version.json"), JSON.stringify(version, null, 2) + "\n");
 const shortV = "v" + src.version;
+// the footer line (owner rule, 27 Dec 2026): "Version X.Y.Z, released <date IST>"; the date is hand-kept in version.json
+if (!/^\d{1,2} [A-Z][a-z]{2} \d{4}( |, \d\d:\d\d )IST$/.test(src.releasedIST || "")) fail("version.json: releasedIST must look like 27 Dec 2026 IST");
+const footerV = src.version + ", released " + src.releasedIST;
 const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const changesHtml = '<ul class="plainlist">' + shown.slice(0, 10).map((c) => "<li>" + esc(c.what) + "</li>").join("") + "</ul>";
 
@@ -66,7 +69,8 @@ for (const f of pages) {
   let s = readFileSync(join(out, f), "utf8");
   s = hideInHtml(s, hidden, f);
   if (!/<!--ver-->[^<]*<!--\/ver-->/.test(s)) fail(f + " has no <!--ver--> marker in the footer");
-  s = s.replace(/<!--ver-->[^<]*<!--\/ver-->/g, "<!--ver-->" + shortV + "<!--/ver-->");
+  // the footer link gets version and release date; any other marker (the /changes intro) keeps the short number
+  s = s.replace(/(<a href="\/changes">)<!--ver-->[^<]*<!--\/ver-->/g, "$1<!--ver-->" + footerV + "<!--/ver-->").replace(/<!--ver-->v0\.0\.0<!--\/ver-->/g, "<!--ver-->" + shortV + "<!--/ver-->");
   if (f === "changes.html") { if (!/<!--changes-->[\s\S]*<!--\/changes-->/.test(s)) fail("changes.html has no <!--changes--> marker"); s = s.replace(/<!--changes-->[\s\S]*<!--\/changes-->/, "<!--changes-->" + changesHtml + "<!--/changes-->"); }
   if (!/<link[^>]+href="\/gamesbar\.css[^"]*"/.test(s)) s = s.replace("</head>", '<link rel="stylesheet" href="/gamesbar.css">\n</head>');
   if (!/<script[^>]+src="\/gamesbar\.js[^"]*"[^>]*data-game="home"/.test(s)) s = s.replace("</body>", '<script src="/gamesbar.js" data-game="home" defer></script>\n</body>');
