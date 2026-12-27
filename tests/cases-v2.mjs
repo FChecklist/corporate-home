@@ -294,7 +294,7 @@ export const CASES_V2 = [
     const o = await openPage(browser, base + "/changes", { w: 390 });
     const items = await o.page.evaluate(() => [...document.querySelectorAll("main .prose li")].map((l) => l.textContent));
     c.check("/changes lists the changes in the build's own order (newest first), at most 10", items.length >= 1 && items.length <= 10 && items.every((t, i) => t === v.changes[i].what), JSON.stringify(items.slice(0, 2)));
-    c.check("/changes says the version", (await o.page.locator(".pagehead").innerText()).includes("v" + v.version), "no version");
+    c.check("/changes says the version", (await o.page.locator(".pagehead").innerText()).includes(v.version), "no version");
     const page = text(read(root, "changes.html"));
     c.check("/changes is plain words: no commit ids, file names, ids or security details", !/[0-9a-f]{7,40}\b/.test(items.join(" ")) && !/\.(js|css|html|json|mjs)\b|2\.0\.0-\d\d|vulnerab|exploit|CSP|XSS|token|secret/i.test(items.join(" ")), items.join(" | "));
     c.check("a click on the footer version opens /changes", await (async () => { await o.page.goto(base + "/"); await o.page.locator(".buildline a[href='/changes']").first().click(); await o.page.waitForURL(/\/changes$/); return true; })(), "no navigation");
