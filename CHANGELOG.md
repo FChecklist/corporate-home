@@ -2,6 +2,10 @@
 
 Reconstructed on 20 Nov 2026 from git history, tags and the live `/version.json` (https://home.corporatetambola.com/version.json). Before this file there was no changelog and no version policy; entries below the live one are approximate (dates from tags and commits). Unknown values are written "unknown", not guessed. From now on follow the standard: marketing-ledger plans/VERSION-AND-KNOWLEDGE-STANDARD-2026-11-20.md section 2.2 (newest first; Added/Changed/Fixed; what, where, PR, two audit PASS ids, rollback id).
 
+## Not yet numbered: health address (not deployed)
+
+- Added (REG-S0018, REG-S0027): /health answers ok and the product name.
+
 ## Not yet numbered (not deployed)
 - Changed (REG-S0482): the three reading links under the home page buttons are 44 px high for touch.
 - Docs (REG-S0629): 2.6.11 is live. Read 26 Dec 2026 from `/version.json`: 2.6.11, commit `88c272ca731e16589f4e1ba2df3b303256716d6b`, built 2026-12-26T12:56:06Z.
