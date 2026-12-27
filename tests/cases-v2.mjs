@@ -289,7 +289,7 @@ export const CASES_V2 = [
     c.check("KNOWLEDGE.md exists and is not published", existsSync(join(repo, "KNOWLEDGE.md")) && !existsSync(join(root, "docs")) && !existsSync(join(root, "KNOWLEDGE.md")), "published or missing");
     for (const f of listFiles(root)) {
       const html = read(root, f);
-      c.check(`${f}: footer shows v${v.version} and links to /changes`, new RegExp(`Version <a href="/changes"><!--ver-->v${v.version.replace(/\./g, "\\.")}<!--/ver--></a>`).test(html), (html.match(/Version <a[^>]*>[^<]*<!--ver-->[^<]*/) || ["no version line"])[0]);
+      c.check(`${f}: footer shows "Version ${v.version}, released <date IST>" and links to /changes`, new RegExp(`Version <a href="/changes"><!--ver-->${v.version.replace(/\./g, "\\.")}, released \\d{1,2} \\w{3} \\d{4}[^<]*IST<!--/ver--></a>`).test(html), (html.match(/Version <a[^>]*>[^<]*<!--ver-->[^<]*/) || ["no version line"])[0]);
     }
     const o = await openPage(browser, base + "/changes", { w: 390 });
     const items = await o.page.evaluate(() => [...document.querySelectorAll("main .prose li")].map((l) => l.textContent));

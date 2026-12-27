@@ -8,6 +8,7 @@ Reconstructed on 20 Nov 2026 from git history, tags and the live `/version.json`
 - Changed (REG-S1503): the "Write to the team" button is excluded from Cloudflare e-mail rewriting.
 - Changed (REG-S0657): the knowledge file is now `KNOWLEDGE.md` at the repo root.
 - Changed (AUD-HOM-03): README and knowledge file give the live version read on 27 Dec 2026 (2.6.11, `e6bb1471`).
+- Changed (REG-S0486, owner answer 27 Dec 2026): the footer of every page says "Version X.Y.Z, released <date> IST" and links /changes.
 - Changed: the offline copy name is `home-v25`.
 
 ## Changes released with 2.6.11 (live)
