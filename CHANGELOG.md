@@ -2,7 +2,7 @@
 
 Reconstructed on 20 Nov 2026 from git history, tags and the live `/version.json` (https://home.corporatetambola.com/version.json). Before this file there was no changelog and no version policy; entries below the live one are approximate (dates from tags and commits). Unknown values are written "unknown", not guessed. From now on follow the standard: marketing-ledger plans/VERSION-AND-KNOWLEDGE-STANDARD-2026-11-20.md section 2.2 (newest first; Added/Changed/Fixed; what, where, PR, two audit PASS ids, rollback id).
 
-## 2.6.12 (27 Dec 2026) - live since 27 Dec 2026 (commit `b167262`), branch `fix/home-points-2026-12-27` (cut from `home-bar-qa` at `e6bb1471`)
+## 2.6.12 (27 Dec 2026) - live since 27 Dec 2026 (commit `b167262`, then `aded1a2` with the sitemap dates the same day), branch `fix/home-points-2026-12-27` (cut from `home-bar-qa` at `e6bb1471`)
 - Changed (REG-S1346): /privacy says "Personal data is never sold"; the "train an AI" line is removed.
 - Changed (REG-S1331): the report e-mail time is "within 3 hours" (as on /terms); llms.txt says eight sizes in rupees and US dollars; the stale page date on /privacy is replaced.
 - Changed (REG-S1503): the "Write to the team" button is excluded from Cloudflare e-mail rewriting.
