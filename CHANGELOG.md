@@ -2,7 +2,15 @@
 
 Reconstructed on 20 Nov 2026 from git history, tags and the live `/version.json` (https://home.corporatetambola.com/version.json). Before this file there was no changelog and no version policy; entries below the live one are approximate (dates from tags and commits). Unknown values are written "unknown", not guessed. From now on follow the standard: marketing-ledger plans/VERSION-AND-KNOWLEDGE-STANDARD-2026-11-20.md section 2.2 (newest first; Added/Changed/Fixed; what, where, PR, two audit PASS ids, rollback id).
 
-## Not yet numbered (not deployed)
+## 2.6.12 (27 Dec 2026), branch `fix/home-points-2026-12-27` (cut from `home-bar-qa` at `e6bb1471`)
+- Changed (REG-S1346): /privacy says "Personal data is never sold" and "Participants' data is not shown to other participants"; the "train an AI" line is removed.
+- Changed (REG-S1331): the report e-mail time is "within 3 hours" (as on /terms); llms.txt says eight sizes in rupees and US dollars; the stale page date on /privacy is replaced.
+- Changed (REG-S1503): the "Write to the team" button is excluded from Cloudflare e-mail rewriting.
+- Changed (REG-S0657): the knowledge file is now `KNOWLEDGE.md` at the repo root.
+- Changed (AUD-HOM-03): README and knowledge file give the live version read on 27 Dec 2026 (2.6.11, `e6bb1471`).
+- Changed: the offline copy name is `home-v25`.
+
+## Changes released with 2.6.11 (live)
 - Changed (REG-S0482): the three reading links under the home page buttons are 44 px high for touch.
 - Docs (REG-S0629): 2.6.11 is live. Read 26 Dec 2026 from `/version.json`: 2.6.11, commit `88c272ca731e16589f4e1ba2df3b303256716d6b`, built 2026-12-26T12:56:06Z.
 
