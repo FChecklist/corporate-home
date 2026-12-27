@@ -11,6 +11,7 @@ Reconstructed on 20 Nov 2026 from git history, tags and the live `/version.json`
 - Changed (REG-S0486, owner answer 27 Dec 2026): the footer of every page says "Version X.Y.Z, released <date> IST" and links /changes.
 - Added (REG-S0018, REG-S0027): /health answers ok and the product name.
 - Changed: the offline copy name is `home-v25`.
+- Changed (REG-S1503, after the release): sitemap dates are the dates the pages last changed.
 
 ## Changes released with 2.6.11 (live)
 - Changed (REG-S0482): the three reading links under the home page buttons are 44 px high for touch.

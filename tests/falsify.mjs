@@ -70,7 +70,7 @@ export const MUTATIONS = {
   T18: [{ file: "index.html", find: '<link rel="canonical" href="https://home.corporatetambola.com/">', replace: "", why: "the home page loses its canonical address" },
         { file: "games.html", find: "<h1", replace: "<h1 data-x=1>Second heading</h1><h1", why: "a second H1 on the games page" },
         { file: "contact.html", find: '<meta property="og:image" content="https://home.corporatetambola.com/og-image.png">', replace: "", why: "the share picture is gone from the contact page" },
-        { file: "sitemap.xml", find: "<url><loc>https://home.corporatetambola.com/pricing</loc><lastmod>2026-11-22</lastmod></url>\n", replace: "", why: "the pricing page falls out of the sitemap" },
+        { file: "sitemap.xml", find: "<url><loc>https://home.corporatetambola.com/pricing</loc><lastmod>2026-12-26</lastmod></url>\n", replace: "", why: "the pricing page falls out of the sitemap" },
         { file: "index.html", find: '"@type": "Organization",', replace: '"@type": "Organization"', why: "the structured data on the home page is broken (missing comma)" },
         { file: "robots.txt", find: "User-agent: *\nAllow: /", replace: "User-agent: *\nDisallow: /", why: "robots.txt blocks every crawler" },
         { file: "privacy.html", find: '<meta name="description" content="What is auto-deleted and when', replace: '<meta name="description" content="Erased', why: "the privacy description is far too short" }],
