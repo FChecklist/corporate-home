@@ -69,7 +69,8 @@ for (const f of pages) {
   let s = readFileSync(join(out, f), "utf8");
   s = hideInHtml(s, hidden, f);
   if (!/<!--ver-->[^<]*<!--\/ver-->/.test(s)) fail(f + " has no <!--ver--> marker in the footer");
-  s = s.replace(/<!--ver-->[^<]*<!--\/ver-->/g, "<!--ver-->" + footerV + "<!--/ver-->");
+  // the footer link gets version and release date; any other marker (the /changes intro) keeps the short number
+  s = s.replace(/(<a href="\/changes">)<!--ver-->[^<]*<!--\/ver-->/g, "$1<!--ver-->" + footerV + "<!--/ver-->").replace(/<!--ver-->v0\.0\.0<!--\/ver-->/g, "<!--ver-->" + shortV + "<!--/ver-->");
   if (f === "changes.html") { if (!/<!--changes-->[\s\S]*<!--\/changes-->/.test(s)) fail("changes.html has no <!--changes--> marker"); s = s.replace(/<!--changes-->[\s\S]*<!--\/changes-->/, "<!--changes-->" + changesHtml + "<!--/changes-->"); }
   if (!/<link[^>]+href="\/gamesbar\.css[^"]*"/.test(s)) s = s.replace("</head>", '<link rel="stylesheet" href="/gamesbar.css">\n</head>');
   if (!/<script[^>]+src="\/gamesbar\.js[^"]*"[^>]*data-game="home"/.test(s)) s = s.replace("</body>", '<script src="/gamesbar.js" data-game="home" defer></script>\n</body>');
