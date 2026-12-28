@@ -5,7 +5,9 @@ Written 20 Nov 2026, updated 28 Dec 2026 for version 2.6.14, commit `66cdc33`, d
 ## 1. What this is
 The one page that shows all Corporate Games products, plus the front door that sends organizers to the one sign-in on the console. Plain HTML, CSS and a little JavaScript. A small build step (`tools/build.mjs`) writes `dist/`. No framework. No cookie unless the visitor says yes (see 4).
 - Live site: https://home.corporatetambola.com (Cloudflare Pages project `corporatetambola-home`). Live version: **2.6.14**, commit `66cdc33`, deployed 28 Dec 2026 (the version before it: 2.6.13, commit `3f5686a`).
-- Version **2.6.15** (28 Dec 2026, branch `feat/default-a-2026-12-28`, not deployed when written): default-A wording (REG-S1328, S1331, S1334, S1338, S1355); offline copy name `home-v28`.
+- Version **2.6.18** (28 Dec 2026, branch `feat/help-chat-2026-12-28`, PR #52, not deployed when written): the Moneypenny Help chat is switched ON for the home site; offline copy name `home-v31`.
+- Version **2.6.17** (28 Dec 2026, branch `feat/open-rows-2026-12-28`, not deployed when written): a comment in `consent.js` corrected (21 Dec review point) and the record that 2.6.15 is live; offline copy name `home-v30`. 2.6.16 was kept for the Help chat (PR #52), which became 2.6.18.
+- Version **2.6.15** (28 Dec 2026, commit `60176ae`, live; read from /version.json 28 Dec 2026): default-A wording (REG-S1328, S1331, S1334, S1338, S1355); offline copy name `home-v28`.
 - Version **2.6.14** (28 Dec 2026, branch `release/home-2.6.14-2026-12-28`, live since 28 Dec 2026, commit `66cdc33`): refund wording on /terms ("comes back as Moneypenny Credits"; a stopped game returns no payment automatically), PR #47; records, PR #48; offline copy name `home-v27`.
 - Version **2.6.12** (27 Dec 2026, branch `fix/home-points-2026-12-27` cut from `home-bar-qa` at `e6bb1471`): privacy promise lines (REG-S1346, part), report time "within 3 hours" (REG-S1331), e-mail button kept readable (REG-S1503), this file moved to the repo root (REG-S0657). 2.6.12 (commit `aded1a2`) was live from 27 Dec 2026 until 2.6.13 replaced it on 28 Dec 2026 (commit `3f5686a`); older "live is" and "not deployed" sentences below were true when written.
 - Version **2.6.11** (26 Dec 2026, branch `fix/legal-links-one-document-2026-12-26`, not deployed when written): legal links open the one document at /terms. Live then: 2.6.10, commit `5b5d556` (read from /version.json on 26 Dec 2026); older "live is" and "not deployed when written" sentences below were true when written.
@@ -116,7 +118,7 @@ Cloudflare build settings (6), merging PR #6 (and deciding on #2 and #5), deploy
 
 The test server (`tests/lib.mjs`, `startServer`) closes every connection when it closes. Without that, a failed browser check leaves a connection open, `close()` never finishes and the job hangs until CI cancels it (this happened to the language falsification). `node tests/server-close.mjs` checks it.
 
-## Help chat (2.6.16, built and OFF)
+## Help chat (2.6.18, ON)
 - Switch: `HOME_CHAT` in `tools/chat-flag.mjs` (one line). The environment variable `HOME_CHAT` = 1 or 0 overrides it and is meant for tests only; do not set it in Cloudflare Pages.
-- Before switching on: correct `chat/kb.json` in the moneypenny repo (lines 170, 182, 206: credit wording; line 685: 30 days against this site's 7), then refresh the copies in `tests/fixtures/mpc/`.
+- Switched ON 28 Dec 2026 (owner: home first). The published help list (Moneypenny 0.5.15) was checked against this site; the copies in `tests/fixtures/mpc/` are those live files. Refresh them when the live chat files change.
 - The chat reads the `cg_c` cookie and the `mpc_c` local value; with no journey or AI address set, as here, it saves and sends nothing typed.
