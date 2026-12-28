@@ -2,6 +2,12 @@
 
 Reconstructed on 20 Nov 2026 from git history, tags and the live `/version.json` (https://home.corporatetambola.com/version.json). Before this file there was no changelog and no version policy; entries below the live one are approximate (dates from tags and commits). Unknown values are written "unknown", not guessed. From now on follow the standard: marketing-ledger plans/VERSION-AND-KNOWLEDGE-STANDARD-2026-11-20.md section 2.2 (newest first; Added/Changed/Fixed; what, where, PR, two audit PASS ids, rollback id).
 
+## 2.6.19 (28 Dec 2026) - not deployed when written; branch `fix/terms-housie-tie-2026-12-28` (cut from `home-bar-qa` at `08421bb`)
+Audits: pending (one independent PASS on the exact head). Rollback: at deploy time, note the live Cloudflare Pages deployment id of 2.6.18 first.
+- Added: `/terms` 9.2, the Housie (Tambola) tie rule, as corporate-tambola `d52d495` behaves (`packages/beacon/src/game.ts` `winnersOfHouse`).
+- Changed: version 2.6.19 (`version.json`, `package.json`, `package-lock.json`); offline copy name `home-v32`; no new note in `version.json`. Terms version date stays 2026-12-28.
+- Record: 2.6.18 is live (commit `08421bb`).
+
 ## 2.6.18 (28 Dec 2026) - not deployed when written; branch `feat/help-chat-2026-12-28` (cut from `home-bar-qa` at `60176ae`; `home-bar-qa` with 2.6.17 merged in). PR #52. First versioned 2.6.16, which was never released
 Change id CHG-HOME-20261228-003. Audits: pending (one independent PASS on the exact head). Rollback: at deploy time, note the live Cloudflare Pages deployment id first.
 - Added: the Moneypenny Help chat for this site, SWITCHED ON for the home site only (owner answer of 28 Dec 2026). One switch: `HOME_CHAT` in `tools/chat-flag.mjs`. Off, no page loads it and the content policy and the words are unchanged. On, every page but the offline page loads the chat, `script-src`, `style-src` and `connect-src` gain `https://moneypenny.corporatetambola.com` only, and `/privacy` and `/terms` 5.3 say so.
