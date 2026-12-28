@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { checker, startServer, launchChrome, openPage, PAGES, pageUrl, LAYOUT_PROBE, COLOR_PROBE, contrastRatio, ME_URL, isMain } from "./lib.mjs";
 
+process.env.HOME_CHAT = "0"; // the language tests compare builds with the source; tests/chat.mjs covers the Help chat
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REAL = resolve(HERE, "..");
 const CSV = join(REAL, "tests", "fixtures", "country-office-language.csv");

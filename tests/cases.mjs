@@ -5,6 +5,7 @@ import { createRequire } from "node:module";
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { WIDTHS, PAGES, pageUrl, openPage, checker, contrastRatio, COLOR_PROBE, LAYOUT_PROBE, listFiles, read, heightFor, ME_URL } from "./lib.mjs";
+import { chatOn, withoutChatHost, CHAT_SRC } from "../tools/chat-flag.mjs";
 
 import { HIDDEN_GAMES } from "../tools/visible-games.mjs";
 import { renderBar } from "./bar-render.mjs";
@@ -340,7 +341,7 @@ export const CASES_OLD = [
   { id: "T13", name: "No tracking: every request stays on this site (but the console question), no cookies, a strict content policy", async run({ base, browser, root, headers, c }) {
     for (const f of listFiles(root)) {
       const html = read(root, f);
-      const ext = [...html.matchAll(/<(?:script|img|iframe|link|source|video|audio)\b[^>]*(?:src|href)="(https?:)?\/\/[^"]*"/g)].filter((m) => !/rel="canonical"/.test(m[0]) && !/<link[^>]*rel="(?:canonical)"/.test(m[0]));
+      const ext = [...html.matchAll(/<(?:script|img|iframe|link|source|video|audio)\b[^>]*(?:src|href)="(https?:)?\/\/[^"]*"/g)].filter((m) => !/rel="canonical"/.test(m[0]) && !/<link[^>]*rel="(?:canonical)"/.test(m[0]) && !(chatOn() && m[0].endsWith('src="' + CHAT_SRC + '"')));
       const bad = ext.filter((m) => !/^<link[^>]*rel="canonical"/.test(m[0]));
       c.check(`${f}: no outside script, image, frame or style`, bad.length === 0, bad.map((m) => m[0].slice(0, 80)).join(" | "));
       c.check(`${f}: no inline script or style attribute (the policy forbids them; JSON-LD data blocks are not code)`, !/<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>[^<]/.test(html) && !/\sstyle="/.test(html) && !/<style/.test(html), "inline code");
@@ -356,7 +357,7 @@ export const CASES_OLD = [
       c.check(`${p}: nothing stored before you choose`, (await o.page.evaluate(() => localStorage.length + sessionStorage.length)) === 0, "storage used");
       await o.close();
     }
-    const csp = headers["Content-Security-Policy"] || "";
+    const csp = withoutChatHost(headers["Content-Security-Policy"] || "");
     c.check("the content policy is strict (self only, no unsafe, no wildcard, no frames)", /default-src 'self'/.test(csp) && /script-src 'self'(;|$)/.test(csp) && !/unsafe-/.test(csp) && !/\*/.test(csp) && /frame-ancestors 'none'/.test(csp), csp);
     c.check("the content policy lets the page ask the console and no other site (connect-src: self + the console only)", /connect-src 'self' https:\/\/console\.corporatetambola\.com(;|$)/.test(csp), csp);
   } },

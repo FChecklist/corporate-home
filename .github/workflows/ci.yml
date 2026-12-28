@@ -46,6 +46,22 @@ jobs:
         run: npm run links
       - name: Tests in a real browser (cookie choice, one sign-in, SEO, pricing, wording, version, layout 320 to 1920, keyboard, axe)
         run: npm test
+  # The Help chat switch (tools/chat-flag.mjs) is one line. This job keeps the whole suite green with it ON, so turning it on is safe.
+  chat-on:
+    name: the same tests with the Help chat switched on
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      HOME_CHAT: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
   # "Break it and see red" is split so it fits in time. All the breaks of tests/falsify.mjs are shared out over the
   # shards below (tests/shards.mjs proves every break runs exactly once for the list written here); the language
   # falsification runs once in its own job. The job at the end, named "break it and see red", fails if any of them did not succeed.

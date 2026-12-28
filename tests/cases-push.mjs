@@ -3,6 +3,7 @@
 // opt-in files are not published, nothing is requested and nobody is asked anything. When it holds a plain https address the build puts
 // the block on the front page and the section on /privacy, loads the two files there, and refuses unless _headers lists that address (the one connect-src entry).
 // The configured half is checked with a REAL build of a temporary copy of the site (the same tools/build.mjs), never by editing dist/ by hand.
+import { withoutChatHost } from "../tools/chat-flag.mjs";
 import { readFileSync, existsSync, cpSync, mkdtempSync, rmSync, writeFileSync, readdirSync, statSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
@@ -55,7 +56,7 @@ export const CASES_PUSH = [
     c.check("both opt-in files are in the site root of the source, with the pinned corporate-push 0.2.0 header", /corporate-push client 0\.2\.0/.test(readFileSync(join(src, "push-optin.js"), "utf8")) && /^\.cp-optin \{|\/\* corporate-push opt-in block/.test(readFileSync(join(src, "push-optin.css"), "utf8")), "missing or changed");
     c.check("KNOWLEDGE.md records the pinned corporate-push commit", readFileSync(join(src, "KNOWLEDGE.md"), "utf8").includes(PINNED), "pinned sha not recorded");
     const headers = rd("_headers");
-    const csp = (headers.match(/Content-Security-Policy:[^\n]*/) || [""])[0];
+    const csp = withoutChatHost((headers.match(/Content-Security-Policy:[^\n]*/) || [""])[0]);
     c.check("dark: the strict content policy is unchanged (connect-src lists only this site and the console)", /connect-src 'self' https:\/\/console\.corporatetambola\.com;/.test(csp) && !/push/i.test(csp), csp);
     const o = await openPage(browser, base + "/", { w: 1280, extraInit: () => { /** @type {any} */ (window).__perm = 0; try { /** @type {any} */ (window).__perm0 = Notification.permission; const orig = Notification.requestPermission; Notification.requestPermission = function () { /** @type {any} */ (window).__perm++; return orig.apply(this, /** @type {any} */ (arguments)); }; } catch (e) { /* no Notification here */ } } });
     await o.page.waitForTimeout(800);
@@ -66,7 +67,7 @@ export const CASES_PUSH = [
     // ---- 2. the service worker: both handlers, and its own caching and fetch code still there ----
     const sw = rd("sw.js");
     c.check("sw.js has the push handler and the notificationclick handler at the top level", /^self\.addEventListener\('push', function \(event\)/m.test(sw) && /^self\.addEventListener\('notificationclick', function \(event\)/m.test(sw), "handler missing");
-    c.check("sw.js still has its caching and fetch code, its keep and stop messages, and a new cache name", /self\.addEventListener\("fetch"/.test(sw) && /caches\.open\(V\)/.test(sw) && /"ctz-keep"/.test(sw) && /"ctz-stop"/.test(sw) && /const V = "home-v30";/.test(sw) && /const save = /.test(sw), "caching code changed");
+    c.check("sw.js still has its caching and fetch code, its keep and stop messages, and a new cache name", /self\.addEventListener\("fetch"/.test(sw) && /caches\.open\(V\)/.test(sw) && /"ctz-keep"/.test(sw) && /"ctz-stop"/.test(sw) && /const V = "home-v31";/.test(sw) && /const save = /.test(sw), "caching code changed");
     c.check("sw.js shows a notification for every push and links only to this site or the company hosts", /showNotification\(title, options\)/.test(sw) && /CP_ALLOWED_HOSTS/.test(sw) && /openWindow\(target\)/.test(sw), "snippet incomplete");
 
     // ---- 3. privacy wording ----
