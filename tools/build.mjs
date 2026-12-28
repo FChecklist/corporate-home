@@ -4,6 +4,9 @@
 //   2. writes dist/version.json from the hand-kept version.json (product, version, changes) plus commit, dirty and builtAt
 //   3. puts vX.Y.Z in the footer of every page (between <!--ver--> and <!--/ver-->, links to /changes) and fills the /changes page with the last 10 changes
 //   4. makes sure every page loads the shared Corporate Games bar (gamesbar.css + gamesbar.js data-game="home"), adding the two tags if a page lacks them
+//   4b. notify me (corporate-push opt-in), built and OFF: push-config.json holds ONE value, "api". Empty = the marked blocks, push-optin.js and
+//       push-optin.css are left out of dist/ completely. A plain https address = the blocks are shown and the two files are loaded on the front page,
+//       and the build refuses unless _headers connect-src lists that address.
 //   5. checks: version agrees in version.json, package.json and CHANGELOG.md; _redirects never touches /version.json or leaves the site; every page is in sitemap.xml (except 404 and offline); no obfuscated e-mail; docs/ and tests/ are not published
 //   5b. llms.txt (version 2.4.1): the short summary for AI assistants is copied to dist/llms.txt; the build FAILS if it is missing or empty
 //   6. language system (version 2.4.0): only when the switch in tools/language-flag.mjs is on (LANG_ON=1): adds the language row, i18n.js, i18n.css and lang/ to dist/; off = none of it is published
@@ -17,12 +20,28 @@ import { HIDDEN_GAMES, hideInHtml, hideInGamesBar, barHas, hiddenOf, leftovers, 
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "dist");
-const SKIP = new Set([".git", ".gitignore", ".github", "node_modules", "dist", "tests", "tools", "docs", "functions", "package.json", "package-lock.json", "README.md", "KNOWLEDGE-MAP.md", "KNOWLEDGE.md", "CHANGELOG.md", "tsconfig.json", "tsconfig.tools.json", "types.d.ts", "version.json"]);
+const SKIP = new Set([".git", ".gitignore", ".github", "node_modules", "dist", "tests", "tools", "docs", "functions", "package.json", "package-lock.json", "README.md", "KNOWLEDGE-MAP.md", "KNOWLEDGE.md", "CHANGELOG.md", "tsconfig.json", "tsconfig.tools.json", "types.d.ts", "version.json", "push-config.json"]);
 const LANG_ON = langOn(); // the language switch (tools/language-flag.mjs): OFF by default; off means dist/ is the site without the language system, byte for byte
 const fail = (m) => { console.error("BUILD FAILED: " + m); process.exit(1); };
 const git = (...a) => { try { return execFileSync("git", a, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return null; } };
 
+// notify me: the one switch, read before anything is copied (REG-S0656: built, switched off)
+let pushApi = "";
+if (existsSync(join(root, "push-config.json"))) {
+  let pc;
+  try { pc = JSON.parse(readFileSync(join(root, "push-config.json"), "utf8")); } catch { fail("push-config.json is not valid JSON"); }
+  if (!pc || typeof pc.api !== "string") fail('push-config.json must look like { "api": "" }');
+  pushApi = pc.api.trim().toLowerCase();
+}
+if (pushApi && !/^https:\/\/[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+(:\d{1,5})?$/.test(pushApi)) fail('push-config.json "api" must be empty (off) or a plain https address such as https://push.example.com (no path, no slash at the end)');
+if (pushApi) {
+  const connect = ((readFileSync(join(root, "_headers"), "utf8").match(/connect-src([^;]*)/) || [])[1] || "").split(/\s+/).filter(Boolean);
+  if (!connect.includes(pushApi)) fail('push-config.json sets "' + pushApi + '" but _headers connect-src does not list it. Add that one address to connect-src first (see KNOWLEDGE.md, Notify me)');
+}
+const PUSH_BLOCK = /<!--push-optin-->[\s\S]*?<!--\/push-optin-->\r?\n?/g; // the marked blocks in index.html and privacy.html
+
 // 1. copy
+if (!pushApi) for (const f of ["push-optin.js", "push-optin.css"]) SKIP.add(f); // off: the two files are not published
 if (!LANG_ON) for (const f of LANG_FILES) SKIP.add(f); // switch off: the language files are not published
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
@@ -68,6 +87,13 @@ const pages = readdirSync(out).filter((f) => f.endsWith(".html"));
 for (const f of pages) {
   let s = readFileSync(join(out, f), "utf8");
   s = hideInHtml(s, hidden, f);
+  // notify me: off = the marked block leaves no trace; on = it is shown, and the front page alone loads the two files
+  if (!pushApi) s = s.replace(PUSH_BLOCK, "");
+  else {
+    if ((f === "index.html" || f === "privacy.html") && !s.includes("<!--push-optin-->")) fail(f + " has no <!--push-optin--> block");
+    s = s.replace(/<!--\/?push-optin-->/g, "").replace("@PUSH_API@", () => pushApi).replace(/(<section id="notify"[^>]*?) hidden>/, "$1>");
+    if (f === "index.html") s = s.replace("</head>", () => '<link rel="stylesheet" href="/push-optin.css?v=1">\n</head>').replace("</body>", () => '<script src="/push-optin.js?v=1" defer></script>\n</body>');
+  }
   if (!/<!--ver-->[^<]*<!--\/ver-->/.test(s)) fail(f + " has no <!--ver--> marker in the footer");
   // the footer link gets version and release date; any other marker (the /changes intro) keeps the short number
   s = s.replace(/(<a href="\/changes">)<!--ver-->[^<]*<!--\/ver-->/g, "$1<!--ver-->" + footerV + "<!--/ver-->").replace(/<!--ver-->v0\.0\.0<!--\/ver-->/g, "<!--ver-->" + shortV + "<!--/ver-->");

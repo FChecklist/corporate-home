@@ -17,7 +17,7 @@ const CSV = join(REAL, "tests", "fixtures", "country-office-language.csv");
 const walk = (d) => readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? walk(join(d, n)) : [join(d, n)]));
 const rel = (d, p) => p.slice(d.length + 1).replace(/\\/g, "/");
 const read = (d, f) => readFileSync(join(d, f), "utf8");
-const KEEP_OUT = new Set([".git", ".gitignore", ".github", "node_modules", "dist", "tests", "tools", "docs", "functions", "package.json", "package-lock.json", "README.md", "KNOWLEDGE-MAP.md", "KNOWLEDGE.md", "CHANGELOG.md", "tsconfig.json", "tsconfig.tools.json", "types.d.ts", "version.json", "og-image-3.png", "og-image-3.svg", "i18n.js", "i18n.css", "lang"]);
+const KEEP_OUT = new Set([".git", ".gitignore", ".github", "node_modules", "dist", "tests", "tools", "docs", "functions", "package.json", "package-lock.json", "README.md", "KNOWLEDGE-MAP.md", "KNOWLEDGE.md", "CHANGELOG.md", "tsconfig.json", "tsconfig.tools.json", "types.d.ts", "version.json", "og-image-3.png", "og-image-3.svg", "i18n.js", "i18n.css", "lang", "push-config.json", "push-optin.js", "push-optin.css"]); // the notify-me files are not published while that switch is off
 const csvRows = () => readFileSync(CSV, "utf8").trim().split(/\r?\n/).slice(1).map((l) => { const [country, iso2, office, code] = l.split(","); return { country, iso2, office, code }; });
 
 /** builds src into src/dist with the given extra environment; returns a snapshot folder of dist/ */
@@ -31,7 +31,7 @@ function build(src, env) {
   cpSync(join(src, "dist"), to, { recursive: true });
   return to;
 }
-const norm = (html) => html.replace(/<!--ver-->[^<]*<!--\/ver-->/g, "<!--ver-->V<!--/ver-->").replace(/<!--changes-->[\s\S]*<!--\/changes-->/, "<!--changes-->C<!--/changes-->");
+const norm = (html) => html.replace(/<!--push-optin-->[\s\S]*?<!--\/push-optin-->\r?\n?/g, "").replace(/<!--ver-->[^<]*<!--\/ver-->/g, "<!--ver-->V<!--/ver-->").replace(/<!--changes-->[\s\S]*<!--\/changes-->/, "<!--changes-->C<!--/changes-->");
 /** the language additions taken out of a switched-ON page again */
 const unlang = (html) => html.replace('<link rel="stylesheet" href="/i18n.css?v=1">\n</head>', "</head>").replace('<div class="ctz-langbar" data-lang-box></div>\n<header class="top">', '<header class="top">').replace('<script src="/i18n.js?v=1" defer></script>\n</body>', "</body>").replace(/<li><b>When you pick a language:<\/b>[\s\S]*?<\/li>/, "");
 const codeOnly = (js) => js.split("\n").filter((l) => !/^\s*(\/\/|\/\*|\*)/.test(l)).join("\n").replace(/\/\*[\s\S]*?\*\//g, "");

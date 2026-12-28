@@ -2,6 +2,15 @@
 
 Reconstructed on 20 Nov 2026 from git history, tags and the live `/version.json` (https://home.corporatetambola.com/version.json). Before this file there was no changelog and no version policy; entries below the live one are approximate (dates from tags and commits). Unknown values are written "unknown", not guessed. From now on follow the standard: marketing-ledger plans/VERSION-AND-KNOWLEDGE-STANDARD-2026-11-20.md section 2.2 (newest first; Added/Changed/Fixed; what, where, PR, two audit PASS ids, rollback id).
 
+## 2.6.13 (28 Dec 2026) - not deployed, branch `feat/priority-home-2026-12-28` (cut from `home-bar-qa` at `b13aacf`)
+Change id CHG-HOME-20261228-001. PR #PRNUM. Audits: pending (one independent PASS on the exact head). Rollback: nothing is deployed; at deploy time, note the live Cloudflare Pages deployment id of 2.6.12 first.
+- Added (REG-S0656, CL-HOME-09): the notify-me opt-in, built and SWITCHED OFF, ported from closed PR #8. `push-config.json` `api` is empty, so no page has the block, `push-optin.js` and `push-optin.css` are not published and nothing is requested. `sw.js` carries the two handlers of PR #8 (`push`, `notificationclick`); they do nothing without a subscription. Test T33 (it also proves the published files are byte for byte those of the site without the notify-me pieces).
+- Added (REG-S1355): `docs/WORDING-REVIEW-2026-12-28.md`, blunt lines with suggested rewrites (none applied, not published).
+- Changed (REG-S0449, REG-S0591, home part): no bare "ID" in shown words: "Employee, Associate, Vendor or Member ID", and "Game ID" in the retention table.
+- Changed (REG-S1328): word-for-word repeats removed (two lines of the home list, "Free up to 10 people." under two game cards, "Pick the size of your game." on /pricing, "The mail log: 3 days." on /privacy).
+- Changed (REG-S1331, REG-S1500, part): /privacy no longer lists separate Housie, Bingo and Lucky Draw privacy pages or says each game has its own notice; those three addresses forward to /terms#privacy (read 28 Dec 2026). The note now names only the three hidden games, so the build leaves it out.
+- Changed: the offline copy name is `home-v26`; sitemap dates for the changed pages. No new note in `version.json`, so /changes lists the same notes.
+
 ## 2.6.12 (27 Dec 2026) - live since 27 Dec 2026 (commit `b167262`, then `aded1a2` with the sitemap dates the same day), branch `fix/home-points-2026-12-27` (cut from `home-bar-qa` at `e6bb1471`)
 - Changed (REG-S1346): /privacy says "Personal data is never sold"; the "train an AI" line is removed.
 - Changed (REG-S1331): the report e-mail time is "within 3 hours" (as on /terms); llms.txt says eight sizes in rupees and US dollars; the stale page date on /privacy is replaced.

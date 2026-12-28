@@ -79,7 +79,8 @@ export const MUTATIONS = {
         { file: "pricing.html", find: '<li data-participants="10000">', replace: '<li data-participants="10001">', why: "the 10,000 size is missing from the list" },
         { file: "pricing.html", find: "The only way to pay is Razorpay.", replace: "You can pay through Moneypenny.", why: "the payment chain is described wrongly and the backend is named" },
         { file: "pricing.html", find: "no GST is added", replace: "GST is extra", why: "GST appears" }],
-  T20: [{ file: "index.html", find: "No one knows the next number: not the organizer, not the host, not even the software.", replace: "Fair play, always.", why: "the fairness line is gone" },
+  T20: [{ file: "index.html", find: "including each invited Employee, Associate, Vendor or Member ID", replace: "including invited IDs", why: "a bare ID comes back" },
+        { file: "index.html", find: "No one knows the next number: not the organizer, not the host, not even the software.", replace: "Fair play, always.", why: "the fairness line is gone" },
         { file: "index.html", find: "Designed to follow US privacy laws, EU GDPR and India&rsquo;s DPDP.", replace: "Designed to be 100% secure.", why: "an unproven security claim replaces the privacy line" },
         { file: "privacy.html", find: "Billing records are kept as the law requires.", replace: "We keep billing records forever.", why: "the billing sentence says forever" },
         { file: "how-it-works.html", find: "You (the company) give the prizes directly to the winners.", replace: "We never hold or pay prize money.", why: "the old prize sentence comes back" },
@@ -202,9 +203,20 @@ export const MUTATIONS = {
         { file: "llms.txt", find: "₹4,699 / US$67", replace: "₹4,699 / US$76", why: "a dollar price in llms.txt differs from the table" },
         { file: "pricing.html", find: "<p>Nobody else is paid through Corporate Games.", replace: "<p>Packs from 2,872 to 7,882. Nobody else is paid through Corporate Games.", why: "the old 2,872 / 7,882 figures reappear" },
         { file: "terms.html", find: "with Moneypenny Credits.", replace: "with the Moneypenny wallet.", why: "the backend is named in another way" },
-        { file: "privacy.html", find: '<li><a href="https://luckydraw.corporatetambola.com/privacy">Lucky Draw</a></li>', replace: "", why: "Lucky Draw is missing from the privacy notice list" },
+        { file: "privacy.html", find: '<li><a href="https://tictactoe.corporatetambola.com/privacy">', replace: '<li><a href="https://luckydraw.corporatetambola.com/privacy">Lucky Draw</a></li><li><a href="https://tictactoe.corporatetambola.com/privacy">', why: "a forwarding Lucky Draw privacy address is listed again" },
         { file: "privacy.html", find: '<span class="lab">How long</span>As the law requires', replace: '<span class="lab">How long</span>Kept', why: "the billing row no longer says as the law requires" },
-        { file: "privacy.html", find: 'who won which prize place</td><td><span class="lab">How long</span>365 days', replace: 'who won which prize place</td><td><span class="lab">How long</span>730 days', why: "the winners and result record is kept longer than 365 days" }]
+        { file: "privacy.html", find: 'who won which prize place</td><td><span class="lab">How long</span>365 days', replace: 'who won which prize place</td><td><span class="lab">How long</span>730 days', why: "the winners and result record is kept longer than 365 days" }],
+  // ---- 2.6.13: notify me, built and switched off (T33) ----
+  T33: [{ file: "sw.js", find: "self.addEventListener('push', function (event) {", replace: "self.addEventListener('pushed', function (event) {", why: "sw.js loses its push handler" },
+        { file: "sw.js", find: "self.addEventListener('notificationclick', function (event) {", replace: "self.addEventListener('notificationclicked', function (event) {", why: "sw.js loses its notificationclick handler" },
+        { file: "privacy.html", find: "kept until you tap Stop notifications or your browser drops it", replace: "kept for ever", why: "the privacy page no longer says how long the browser address is kept" },
+        { file: "privacy.html", find: "a browser address, not your name, e-mail or phone", replace: "not personal data", why: "the privacy page says the address is not personal data" },
+        { file: "push-config.json", find: '"api": ""', replace: '"api": "https://push.example.test"', why: "the address is set while _headers does not list it (the build must refuse)" },
+        { file: "tools/build.mjs", find: 'if (!pushApi) s = s.replace(PUSH_BLOCK, "");', replace: 'if (!pushApi) s = s.replace(/<!--\\/?push-optin-->/g, "");', why: "the block is published even though the address is empty" },
+        { file: "push-optin.js", find: "function mountAll() {", replace: "function mountAll() { try { Notification.requestPermission(); } catch (e) { /* x */ }", why: "the permission prompt opens on page load" },
+        { file: "push-optin.js", find: "function mountAll() {", replace: "function mountAll() { try { fetch(document.querySelector('[data-push-optin]').getAttribute('data-push-api') + '/vapid-public'); } catch (e) { /* x */ }", why: "the page calls the notification service on load" },
+        { file: "push-optin.js", find: "stop.hidden = false; // M4: always available, in every state, no condition", replace: "stop.hidden = state === 'idle';", why: "Stop notifications is hidden until the button was used" },
+        { file: "index.html", find: 'data-push-site="home"', replace: 'data-push-site="console"', why: "the front page offers the console wording" }],
 };
 
 export const allPairs = (ids = Object.keys(MUTATIONS)) => ids.flatMap((id) => MUTATIONS[id].map((m, k) => ({ id, k, m })));

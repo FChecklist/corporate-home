@@ -72,7 +72,7 @@ assert.equal(existsSync(join(off, "og-image-3.png")), false);
 ok("OFF: all six cards, rows, links, privacy links, copy 'Six games', original games bar and share picture are back, byte for byte");
 // every source page, with the version stamp taken out, equals its built page when nothing is hidden
 for (const f of readdirSync(root).filter((x) => x.endsWith(".html"))) {
-  const strip = (t) => t.replace(/<!--ver-->[^<]*<!--\/ver-->/g, "<!--ver-->-<!--/ver-->").replace(/<!--changes-->[\s\S]*<!--\/changes-->/, "").replace(/\r\n/g, "\n");
+  const strip = (t) => t.replace(/<!--push-optin-->[\s\S]*?<!--\/push-optin-->\r?\n?/g, "").replace(/<!--ver-->[^<]*<!--\/ver-->/g, "<!--ver-->-<!--/ver-->").replace(/<!--changes-->[\s\S]*<!--\/changes-->/, "").replace(/\r\n/g, "\n");
   const src = strip(readFileSync(join(root, f), "utf8")), built = strip(read(off, f));
   const addedBar = built.replace('<link rel="stylesheet" href="/gamesbar.css">\n</head>', "</head>").replace('<script src="/gamesbar.js" data-game="home" defer></script>\n</body>', "</body>");
   assert.equal(addedBar, src, f + " is not the same as its source with the switch off");
