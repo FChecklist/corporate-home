@@ -30,6 +30,7 @@ const text = (html) => html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/
 const hrefs = (html) => [...html.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)].map((m) => m[1]);
 
 import { CASES_V2 } from "./cases-v2.mjs";
+import { CASES_PUSH } from "./cases-push.mjs";
 
 export const CASES_OLD = [
   { id: "T01", name: "Every link on every page works (pages, #anchors, icons, files)", async run({ base, root, c }) {
@@ -56,10 +57,9 @@ export const CASES_OLD = [
     for (const f of listFiles(root)) {
       const html = read(root, f);
       for (const h of hrefs(html)) if (/^(https?:|mailto:|tel:)/.test(h)) c.check(`${f}: ${h} is on the allowed list`, ALLOWED_EXTERNAL.some((re) => re.test(h)), "not allowed");
-      const LDP = "https://luckydraw.corporatetambola.com/privacy"; // the one legal page of Lucky Draw that may be linked (the privacy notice list, 2.6.3); every way IN stays the console
-      const drawLinks = [...html.matchAll(/<a\b[^>]*>(?:(?!<\/a>)[\s\S])*?<\/a>/g)].map((m) => m[0]).filter((a) => /Lucky Draw|#i-draw/.test(a) && !a.includes(`href="${LDP}"`));
+      const drawLinks = [...html.matchAll(/<a\b[^>]*>(?:(?!<\/a>)[\s\S])*?<\/a>/g)].map((m) => m[0]).filter((a) => /Lucky Draw|#i-draw/.test(a));
       const LD = CONSOLE_GAME("luckydraw");
-      c.check(`${f}: every Lucky Draw link goes to ${LD}, and no other Lucky Draw address appears`, drawLinks.every((a) => a.includes(`href="${LD}"`)) && [...html.matchAll(/https?:\/\/[^"\s<]*lucky[^"\s<]*/gi)].every((m) => m[0] === LD || m[0] === LDP), drawLinks.find((a) => !a.includes(`href="${LD}"`)) || "other lucky draw address");
+      c.check(`${f}: every Lucky Draw link goes to ${LD}, and no other Lucky Draw address appears`, drawLinks.every((a) => a.includes(`href="${LD}"`)) && [...html.matchAll(/https?:\/\/[^"\s<]*lucky[^"\s<]*/gi)].every((m) => m[0] === LD), drawLinks.find((a) => !a.includes(`href="${LD}"`)) || "other lucky draw address");
       c.check(`${f}: no "Coming soon" anywhere (Lucky Draw is live)`, !/coming soon/i.test(html), "coming soon text");
       // owner rule, 2 Dec 2026: Bingo, Housie (Tambola) and Lucky Draw are reached ONLY through the console; no link to their own sites except the legal pages
       const OWN = /^https:\/\/(housie|bingo|luckydraw)\.corporatetambola\.com\/?$/;
@@ -395,4 +395,4 @@ export const CASES_OLD = [
   } },
 ];
 
-export const CASES = [...CASES_OLD, ...CASES_V2];
+export const CASES = [...CASES_OLD, ...CASES_V2, ...CASES_PUSH];

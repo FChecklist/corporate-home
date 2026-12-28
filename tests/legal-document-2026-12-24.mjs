@@ -84,7 +84,7 @@ export function termsProblems(html) {
   const rows = [...table.matchAll(/<tr><td>([\s\S]*?)<\/tr>/g)].map((m) => [...("<td>" + m[1]).matchAll(/<td>(?:<span class="lab">[^<]*<\/span>)?([^<]*)<\/td>/g)].map((x) => x[1]));
   for (const r of D15) if (!rows.some((x) => JSON.stringify(x) === JSON.stringify(r))) bad.push("retention row missing: " + r[0]);
   if (/\bWithin 24 hours\b/.test(rows.filter((x) => /winner|game log/i.test(x[0])).map((x) => x[1]).join(" "))) bad.push("a winners or who-played row says 24 hours");
-  if (!rows.length || rows.some((x) => x[2] !== "Auto-deleted" && x[2] !== "Deleted" && x[2] !== "Billing records are kept as the law requires." && x[2] !== "Kept with the game ID")) bad.push("a row ends in a word other than Auto-deleted or Deleted");
+  if (!rows.length || rows.some((x) => x[2] !== "Auto-deleted" && x[2] !== "Deleted" && x[2] !== "Billing records are kept as the law requires." && x[2] !== "Kept with the Game ID")) bad.push("a row ends in a word other than Auto-deleted or Deleted");
   // the seat only in 1.5
   const law = (html.match(/<h3 id="terms-law">[\s\S]*?<h2 /) || [""])[0];
   if ((t.match(/New Delhi/g) || []).length !== 2 || (shown(law).match(/New Delhi/g) || []).length !== 2) bad.push('"New Delhi" is not exactly in 1.5 Law and disputes');

@@ -46,7 +46,7 @@ Corporate Housie (Tambola) and Bingo. No one knows the next number: not the orga
 
 ## Privacy
 
-- Participant data, including invited IDs, is auto-deleted within 24 hours after the game ends, except the details a winner confirms for a prize, which are kept longer. Billing records are kept as the law requires.
+- Participant data, including each invited Employee, Associate, Vendor or Member ID, is auto-deleted within 24 hours after the game ends, except the details a winner confirms for a prize, which are kept longer. Billing records are kept as the law requires.
 - The join page shows what a participant is asked for.
 - Data is encrypted in transit and at rest.
 - No advertising trackers. Personal data is never sold. Participants are never e-mailed.
