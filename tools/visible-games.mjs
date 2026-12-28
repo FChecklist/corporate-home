@@ -44,6 +44,7 @@ export function hideInHtml(html, hidden = HIDDEN_GAMES, file = "") {
     s = s.replace(new RegExp('<symbol id="(?:mk|i)-' + id + '"[\\s\\S]*?</symbol>\\r?\\n?', "g"), ""); // the unused badge drawings
     s = s.replace(new RegExp('<p class="fine note-line">[^<]*' + esc(GAMES[id].name) + '[^<]*</p>\r?\n?', "g"), ""); // a one-line note about that game only (privacy page)
   }
+  s = s.replace(/<ul class="plainlist">\s*<\/ul>\r?\n?/g, ""); // a list that held only hidden games (the privacy notices)
   for (const [from, to] of TEXT_SWAPS) s = s.split(from).join(to);
   return s;
 }

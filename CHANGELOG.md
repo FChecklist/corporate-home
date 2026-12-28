@@ -2,8 +2,17 @@
 
 Reconstructed on 20 Nov 2026 from git history, tags and the live `/version.json` (https://home.corporatetambola.com/version.json). Before this file there was no changelog and no version policy; entries below the live one are approximate (dates from tags and commits). Unknown values are written "unknown", not guessed. From now on follow the standard: marketing-ledger plans/VERSION-AND-KNOWLEDGE-STANDARD-2026-11-20.md section 2.2 (newest first; Added/Changed/Fixed; what, where, PR, two audit PASS ids, rollback id).
 
-## Not released yet
+## 2.6.13 (28 Dec 2026) - not deployed, release branch `release/home-2.6.13-2026-12-28` with PR #43, #44 and #45; work branch `feat/priority-home-2026-12-28` (cut from `home-bar-qa` at `b13aacf`)
+Change id CHG-HOME-20261228-001. PR #45. Audits: pending (one independent PASS on the exact head). Rollback: nothing is deployed; at deploy time, note the live Cloudflare Pages deployment id of 2.6.12 first.
+- Added (REG-S0656, CL-HOME-09): the notify-me opt-in, built and SWITCHED OFF, ported from closed PR #8. `push-config.json` `api` is empty, so no page has the block, `push-optin.js` and `push-optin.css` are not published and nothing is requested. `sw.js` carries the two handlers of PR #8 (`push`, `notificationclick`); they do nothing without a subscription. Test T33 (it also proves the published files are byte for byte those of the site without the notify-me pieces).
+- Added (REG-S1355): `docs/WORDING-REVIEW-2026-12-28.md`, blunt lines with suggested rewrites (none applied, not published).
+- Changed (REG-S0449, REG-S0591, home part): no bare "ID" in shown words: "Employee, Associate, Vendor or Member ID", and "Game ID" in the retention table.
+- Changed (REG-S1328): word-for-word repeats removed (two lines of the home list, "Free up to 10 people." under two game cards, "Pick the size of your game." on /pricing, "The mail log: 3 days." on /privacy).
+- Changed (REG-S1331, REG-S1500, part): /privacy no longer lists separate Housie, Bingo and Lucky Draw privacy pages or says each game has its own notice; those three addresses forward to /terms#privacy (read 28 Dec 2026). The note now names only the three hidden games, so the build leaves it out.
+- Changed: the offline copy name is `home-v26`; sitemap dates for the changed pages. No new note in `version.json`, so /changes lists the same notes.
 - Changed (owner decision 28 Dec 2026, REG-S0953): robots.txt no longer blocks AI crawlers (training crawlers included) and the `noai, noimageai` header is removed.
+- Changed (REG-S1151, PR #43): records only; 2.5.0 is marked as deployed and `version.json` names the real PR numbers.
+- Added (REG-S0587): `games-bar-source/` holds the source of the shared Corporate Games bar, copied from the canonical folder. It is not published; `tests/gamesbar-checksum.mjs` checks that its `gamesbar.js` and `gamesbar.css` equal the shipped ones.
 
 ## 2.6.12 (27 Dec 2026) - live since 27 Dec 2026 (commit `b167262`, then `aded1a2` with the sitemap dates the same day), branch `fix/home-points-2026-12-27` (cut from `home-bar-qa` at `e6bb1471`)
 - Changed (REG-S1346): /privacy says "Personal data is never sold"; the "train an AI" line is removed.

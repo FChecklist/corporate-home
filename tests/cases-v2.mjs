@@ -252,7 +252,7 @@ export const CASES_V2 = [
     const FAIR = "No one knows the next number: not the organizer, not the host, not even the software.";
     c.check("fairness line, word for word, on the home page, and only for the number games (Tambola and Bingo)", home.includes("Housie (Tambola) and Bingo. " + FAIR), "missing or not scoped");
     for (const f of listFiles(root).filter((x) => x !== "index.html")) c.check(`${f}: the fairness line is not claimed here (it is true only for the number games, and is said once on the home page)`, !text(read(root, f)).includes("No one knows the next number"), "claimed");
-    c.check("24-hour deletion with IDs on the home page, how it works and privacy", /auto-deleted within 24 hours after the game ends/.test(home) && /invited IDs|IDs/.test(home) && /auto-deleted within 24 hours after the game ends/.test(how) && /invited IDs/.test(how) && /IDs you invited/.test(priv) && /auto-deleted within 24 hours after the game ends/.test(priv), "missing");
+    c.check("24-hour deletion with IDs on the home page, how it works and privacy", /auto-deleted within 24 hours after the game ends/.test(home) && home.includes("invited Employee, Associate, Vendor or Member ID") && /auto-deleted within 24 hours after the game ends/.test(how) && how.includes("invited Employee, Associate, Vendor or Member ID") && priv.includes("Employee, Associate, Vendor or Member ID you invited") && /auto-deleted within 24 hours after the game ends/.test(priv), "missing");
     c.check("privacy line: designed to follow US privacy laws, EU GDPR and India\u2019s DPDP (home and privacy)", /Designed to follow US privacy laws, EU GDPR and India\u2019s DPDP\./.test(home), "missing");
     for (const [f, t] of [["index.html", home], ["how-it-works.html", how], ["for-hr.html", hr], ["pricing.html", pricing]]) c.check(`${f}: you (the company) give the prizes directly to the winners (owner's line)`, /You \(the company\) give the prizes directly to the winners/.test(t), "missing");
     c.check("billing: the one sentence (suite rules v1.2, no 'we'), word for word, on privacy, pricing and the home page", priv.includes(BILLING) && pricing.includes(BILLING) && home.includes(BILLING) && !/We keep billing/.test(priv + pricing + home), "missing");
@@ -265,6 +265,10 @@ export const CASES_V2 = [
         c.check(`${f}: no ${what}`, !re.test(t.split("Moneypenny Credits").join(" ")) || (what === "a 365-day line about players" && (f === "privacy.html" || f === "terms.html")), (t.split("Moneypenny Credits").join(" ").match(re) || [""])[0]);
     }
     c.check("privacy: the 365-day lines are only about the winners record by number, organizer settings and the fairness log", !/prize contact|Contact details a winner/i.test(priv), "winner contact details row is back");
+    // REG-S0449 (2.6.13): the identifier is never "ID" alone; only "Employee, Associate, Vendor or Member ID" and "Game ID"
+    const BARE_ID = /(?<!Member |Game )\bIDs?\b/;
+    c.check("the check can see a bare ID and lets the two approved names pass", BARE_ID.test("invited IDs") && BARE_ID.test("the game ID") && !BARE_ID.test("Employee, Associate, Vendor or Member ID and Game ID"), "the checker is blind");
+    for (const [f, t] of [...listFiles(root).map((x) => [x, text(read(root, x)) + " . " + [...read(root, x).matchAll(/\b(?:content|aria-label|alt|title)="([^"]*)"/g)].map((m) => m[1]).join(" . ")]), ["llms.txt", read(root, "llms.txt")]]) c.check(`${f}: no bare "ID"`, !BARE_ID.test(t), (t.match(/.{0,40}(?<!Member |Game )\bIDs?\b.{0,20}/) || [""])[0]);
     // simple English: short sentences and no jargon on the pages people read
     const JARGON = /\b(leverage|synergy|utilize|utilise|paradigm|holistic|stakeholders?|onboarding|scalable|robust|seamless|API|SaaS|B2B|KPI|ROI|omnichannel)\b/i;
     for (const f of ["index.html", "how-it-works.html", "for-hr.html", "pricing.html", "games.html", "contact.html"]) {
@@ -337,11 +341,11 @@ export const CASES_V2 = [
       return o;
     };
     // 1. the helper of this version
-    const a = await yesThenNo("this version's helper", base, "home-v25");
+    const a = await yesThenNo("this version's helper", base, "home-v26");
     // changing your mind again works: Yes after No brings the copy back
     await a.page.locator("[data-consent-open]").first().click();
     await a.page.locator("#consent button[data-consent=yes]").click();
-    c.check("this version's helper: Yes after No brings the offline copy back", (await waitCopy(a.page, "home-v25")) >= 12, JSON.stringify(await state(a.page)));
+    c.check("this version's helper: Yes after No brings the offline copy back", (await waitCopy(a.page, "home-v26")) >= 12, JSON.stringify(await state(a.page)));
     await a.close();
     // 2. an older helper (version 2.0.0), which saves files by itself and does not know about a No: a copy of the built site that carries it
     const tmp = mkdtempSync(join(tmpdir(), "home-older-helper-"));
@@ -731,14 +735,15 @@ export const CASES_V2 = [
     const old = allFiles(root).filter((f) => !/\.(png|woff2|ico)$/.test(f) && OLD_PRICES.test(readFileSync(join(root, f), "utf8")));
     c.check("2,872, 4,872 and 7,882 (also written without the comma) appear in no file of the build", old.length === 0, old.join(", "));
 
-    // 6. the privacy page (item 3): Lucky Draw is in the notice list; participant details 24 hours; winners and result record 365 days; billing records as the law requires
+    // 6. the privacy page (item 3): the one legal document; participant details 24 hours; winners and result record 365 days; billing records as the law requires
     const priv = read(root, "privacy.html");
     const rows = [...priv.matchAll(/<tr>[\s\S]*?<\/tr>/g)].map((m) => text(m[0]).replace(/\s+/g, " "));
-    c.check("privacy: the list of full notices names Lucky Draw and links to its privacy notice", /<a href="https:\/\/luckydraw\.corporatetambola\.com\/privacy">Lucky Draw<\/a>/.test(priv), "Lucky Draw missing from the list");
+    // REG-S1500 (2.6.13): the Housie, Bingo and Lucky Draw privacy addresses forward (301) to /terms#privacy, so home names no separate notice for them
+    c.check("privacy: names /terms as the one legal document and links no separate Housie, Bingo or Lucky Draw privacy page", priv.includes('href="/terms#privacy"') && !/\/\/(housie|bingo|luckydraw)\.corporatetambola\.com\/privacy/.test(priv), "a forwarding privacy address is listed");
     c.check("privacy: participant details row says within 24 hours after the game ends, auto-deleted", rows.some((r) => /^What Participant data, codes/.test(r) && /Within 24 hours after the game ends/.test(r) && /Auto-deleted/.test(r)), rows.join(" | ").slice(0, 200));
     c.check("privacy: the winners and the result record row says 365 days", rows.some((r) => /^What The winners.{1,8} record:/.test(r) && /How long 365 days/.test(r)), rows.join(" | ").slice(0, 200));
     c.check("privacy: the billing row says as the law requires, in the one sentence, with no we", rows.some((r) => /^What Payer details and invoices /.test(r) && /How long As the law requires/.test(r) && r.includes(BILLING)) && !/\bWe keep\b/.test(text(priv)), rows.join(" | ").slice(0, 200));
-    c.check("privacy: no other row keeps anything for a different time than the owner's rules (24 hours, 365 days, the law)", rows.slice(1).every((r) => /Within 24 hours|How long At once|365 days|As the law requires|Until 365 days|90 days|3 days|No end date Then Kept with the game ID/.test(r)), rows.join(" | ").slice(0, 200));
+    c.check("privacy: no other row keeps anything for a different time than the owner's rules (24 hours, 365 days, the law)", rows.slice(1).every((r) => /Within 24 hours|How long At once|365 days|As the law requires|Until 365 days|90 days|3 days|No end date Then Kept with the Game ID/.test(r)), rows.join(" | ").slice(0, 200));
   } },
   { id: "T27", name: "The small mark \u0967\u0969\u096F: exactly one at the top of every page (source and built), with the approved CSS, also in the share picture", async run({ c, root }) {
     // owner order of 25 Nov 2026, repeated 2 Dec 2026; markup and CSS are those of the open Mark 139 pull request (corporate-home #9)
