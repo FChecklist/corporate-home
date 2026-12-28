@@ -70,9 +70,9 @@
 <h3 id="payments-who">2.2 Who is paid</h3>
 <p>Payments go only to IT Services by Rajat Agarwal, through Razorpay. Card, UPI and bank details stay with Razorpay. The only payee is IT Services by Rajat Agarwal. The only way to pay is Razorpay. An invoice is issued for each payment. GST is not applicable.</p>
 <h3 id="payments-credit">2.3 Credit</h3>
-<!-- D-06 answer A (23 Dec 2026): the ONE refund sentence, word for word. The section 8 line after it is kept (owner answer A, WO-06). -->
-<p>A cancelled or unused amount stays with the game as credit for 365 days; a wrong or double charge is refunded in full.</p>
-<p>A game that is stopped because it is outside these terms (section 8): the payment stays as credit.</p>
+<!-- Owner, 28 Dec 2026, "All say credits" (supersedes D-06): the ONE refund sentence. Code: console cancel-credit.ts and Moneypenny refundOrder (returned_expiry_days 365, counted from the day of the return; same currency). Section 8 line: no game code returns a stopped game's payment by itself, so it promises none. -->
+<p>If a paid game is cancelled before its start, the payment comes back as Moneypenny Credits in the same currency, valid for at least 365 days from the day of cancellation; a wrong or double charge is refunded in full.</p>
+<p>A game that is stopped because it is outside these terms (section 8): no payment comes back automatically; any return is as Moneypenny Credits.</p>
 <h3 id="payments-wrong">2.4 A failed, wrong or double payment</h3>
 <p>Write to <!--email_off--><a href="mailto:hello@corporatetambola.com">hello@corporatetambola.com</a><!--/email_off--> with the subject Billing, the payment reference, the amount and the date.</p>
 <p><a href="/pricing">See the prices</a>.</p>
