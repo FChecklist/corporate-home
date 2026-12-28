@@ -4,8 +4,8 @@ Reconstructed on 20 Nov 2026 from git history, tags and the live `/version.json`
 
 ## 2.6.16 (28 Dec 2026) - not deployed when written; branch `feat/help-chat-2026-12-28` (cut from `home-bar-qa` at `60176ae`)
 Change id CHG-HOME-20261228-003. Audits: pending (one independent PASS on the exact head). Rollback: at deploy time, note the live Cloudflare Pages deployment id of 2.6.15 first.
-- Added: the Moneypenny Help chat for this site, built and SWITCHED OFF. One switch: `HOME_CHAT` in `tools/chat-flag.mjs`. Off, no page loads it and the content policy and the words are unchanged. On, every page but the offline page loads the chat, `script-src`, `style-src` and `connect-src` gain `https://moneypenny.corporatetambola.com` only, and `/privacy` and `/terms` 5.3 say so.
-- Not switched on: the chat's help list (moneypenny repo `chat/kb.json`) differs from the Terms. Lines 170, 182 and 206 say a credit is "valid for 365 days" and ends on the 365th day; `/terms` 2.3 says "at least 365 days". They also promise a credit (owner rule D-03). Line 685 says privacy replies come within 30 days; this site says 7 days.
+- Added: the Moneypenny Help chat for this site, SWITCHED ON for the home site only (owner answer of 28 Dec 2026). One switch: `HOME_CHAT` in `tools/chat-flag.mjs`. Off, no page loads it and the content policy and the words are unchanged. On, every page but the offline page loads the chat, `script-src`, `style-src` and `connect-src` gain `https://moneypenny.corporatetambola.com` only, and `/privacy` and `/terms` 5.3 say so.
+- Checked before switching on: the published help list (Moneypenny 0.5.14) now says the same as /terms on credits (at least 365 days) and on reply time (7 days).
 - Tests: `tests/chat.mjs` (off and on, with copies of the chat files of moneypenny commit `e2b6ea6` in `tests/fixtures/mpc/`); older policy and request checks allow that one host when the switch is on; a CI job runs the suite with the switch on.
 - Changed: version 2.6.16 (`version.json`, `package.json`, `package-lock.json`); offline copy name `home-v29`; no new note in `version.json`.
 
