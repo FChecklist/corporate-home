@@ -22,8 +22,8 @@ All games are reached only through the console at https://console.corporatetambo
 - Invite people. One link is shared by WhatsApp, e-mail or an intranet. Each person opens the link and enters what the join page asks for.
 - Play together. Participants open the link on their own phone. No app to install. Each ticket is unique. The software finds every winner.
 - After the game, the organizer gets a report by e-mail within 3 hours after the game ends.
-- The game starts only when it is paid for. Payment is made inside the console, once for each game. There is no subscription and nothing to download.
-- Participants never pay or stake money. The company gives the prizes directly to the winners. The software only runs the game.
+- The game starts only when it is paid for. Payment is made inside the console, once for each game. Each game is paid for on its own, and it runs in the browser.
+- Participants never pay. The company gives the prizes directly to the winners. The software only runs the game.
 
 ## Pricing
 
