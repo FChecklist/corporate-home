@@ -21,13 +21,13 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 /** the approved Terms 2.3 sentence, copied from Corporate Housie (Tambola) apps/web/public/terms.html:54; kept identical to tests/terms-2-3-sentence.mjs */
-export const TERMS_2_3 = "A game that is stopped because it is outside these terms (section 8): the payment stays as credit.";
-/** the owner's fixed refund sentence (decision pack D-06, answer A, 23 Dec 2026), word for word; home is a game site, so "with the game" */
-export const REFUND_LINE = "A cancelled or unused amount stays with the game as credit for 365 days; a wrong or double charge is refunded in full.";
+export const TERMS_2_3 = "A game that is stopped because it is outside these terms (section 8): no payment comes back automatically; any return is as Moneypenny Credits.";
+/** the one refund sentence (owner, 28 Dec 2026, "All say credits"; supersedes D-06 of 23 Dec), word for word */
+export const REFUND_LINE = "If a paid game is cancelled before its start, the payment comes back as Moneypenny Credits in the same currency, valid for at least 365 days from the day of cancellation; a wrong or double charge is refunded in full.";
 // merge 23 Dec 2026: the two older 5 Dec phrases stay banned too (they were added on the default branch on 21 Dec and do not clash with the live 2.6.6 text)
 // HOME 2.6.8: the owner's D-06 sentence itself says "stays with the game as credit for 365 days", so the two 21 Dec bans on those words are
 // narrowed to the 5 Dec line they were written for ("A cancelled paid game stays with the game ..."), and the 2.6.6 Housie 2.3 sentences are banned.
-export const OLD_WORDS = [/cancelled paid game stays with the game/i, /Moneypenny games credit/i, /comes back as Moneypenny Credits/i, /Unused credits end at the end/i,
+export const OLD_WORDS = [/cancelled paid game stays with the game/i, /Moneypenny games credit/i, /your payment comes back as Moneypenny Credits/i, /cancelled or unused amount stays/i, /payment stays as credit/i, /Unused credits end at the end/i,
   /can be cancelled until its start time/i, /stays with the Organizer as Moneypenny Credits/i, /lapse at the end of day 365/i];
 /** words that make a sentence a refund or credit sentence */
 export const REFUND_TALK = /\b(refund\w*|money back|repaid|repay\w*|reimburs\w*|cancel\w*|expir\w*|unused|valid for|returned to you|comes? back as|credits?)\b/i;
