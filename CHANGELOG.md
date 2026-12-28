@@ -2,6 +2,16 @@
 
 Reconstructed on 20 Nov 2026 from git history, tags and the live `/version.json` (https://home.corporatetambola.com/version.json). Before this file there was no changelog and no version policy; entries below the live one are approximate (dates from tags and commits). Unknown values are written "unknown", not guessed. From now on follow the standard: marketing-ledger plans/VERSION-AND-KNOWLEDGE-STANDARD-2026-11-20.md section 2.2 (newest first; Added/Changed/Fixed; what, where, PR, two audit PASS ids, rollback id).
 
+## 2.6.15 (28 Dec 2026) - not deployed when written; branch `feat/default-a-2026-12-28` (cut from `home-bar-qa`)
+PR #51. Audits: pending (one independent PASS on the exact head). Rollback: at deploy time, note the live Cloudflare Pages deployment id of 2.6.14 first.
+- Changed (REG-S1328): `/terms` 2.2 no longer has "Payments go only to IT Services by Rajat Agarwal, through Razorpay." (the next sentences say the same). The visit-record paragraph on `/terms` 5.2 and `/privacy` is a list: same items, same words.
+- Changed (REG-S1331): `/terms` 3.2 says only the records listed in the table are kept.
+- Changed (REG-S1338): `/privacy` opens with "The join page shows what a participant is asked for."
+- Changed (REG-S1355): gentler lines on Games, How it works, `llms.txt` and the not-found page descriptions.
+- Changed (REG-S1334): stake words removed from the home compliance list, `llms.txt` and the price page; `/terms` keeps them.
+- Not done: REG-S1346 (the sentence is not true for two hidden games).
+- Changed: version 2.6.15 (`version.json`, `package.json`, `package-lock.json`); offline copy name `home-v28`; sitemap date of `/changes`; the oldest note left `version.json` (20 kept). No price, payment or key change. Terms version date stays 2026-12-28.
+
 ## 2.6.14 (28 Dec 2026) - live since 28 Dec 2026 (commit `66cdc33`), release branch `release/home-2.6.14-2026-12-28` (cut from `home-bar-qa` at `3f5686a`)
 Change id CHG-HOME-20261228-002. PR #47 and PR #48. Audits: pending (one independent PASS on the exact head). Rollback: nothing is deployed; at deploy time, note the live Cloudflare Pages deployment id of 2.6.13 first.
 - Added: nothing new on the site. No new note in `version.json`, so /changes lists the same notes.

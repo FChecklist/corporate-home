@@ -1,7 +1,7 @@
 # Home wording review, 28 December 2026 (REG-S1355)
 
 Project CORP_TAMBOLA, home 2.6.13. Purpose: list each blunt line a visitor can read on this site, with a gentler rewrite.
-**Nothing here is applied.** The owner picks. This file is not published (the build does not copy `docs/`).
+Outcome of 28 December 2026 (2.6.15, default A) is at the end of this file; the other lines are unchanged. This file is not published (the build does not copy `docs/`).
 
 Scope: the pages, the cookie question and the not-found page of this repository. Not covered: the games bar (`gamesbar.js`, a shared copy that is not edited here), e-mails, console screens, PDFs, the AI manual and `brochure.pdf` (they are not in this repository).
 
@@ -39,3 +39,10 @@ Notes on the "Kind" column: **legal** lines are copied from approved legal text,
 - Home says the 24-hour deletion rule three times (the list under "What you can count on", the data deletion heading and the compliance list), each worded a little differently.
 - `/terms` 2.2 says who is paid twice ("Payments go only to ..." and "The only payee is ...").
 - `/privacy` repeats the retention table and the visit-record paragraph of `/terms`. A test holds the two tables equal.
+
+## Outcome, 28 December 2026 (version 2.6.15, default A: only unpinned, non-legal lines)
+
+- Applied: rows 8, 9 (also in `llms.txt`) and 23 (the three description tags of the not-found page; the heading "That page has wandered off." is pinned by a test and stays).
+- Rows 5 and 6, marketing lines only (REG-S1334): the stake words are gone from the home compliance list, `llms.txt` and the price page. The price page sentence was removed, not rewritten. `/terms` keeps its wording.
+- `/terms` 2.2 now names the payee once less (REG-S1328).
+- Not changed: every other legal or pinned row, and row 22 (REG-S1346), which was not built: "data is not shown to other participants" is not true for two hidden games.
