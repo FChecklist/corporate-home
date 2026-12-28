@@ -9,9 +9,9 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
-import { withoutChatHost } from "../tools/chat-flag.mjs";
 import { checker, startServer, launchChrome, openPage, PAGES, pageUrl, LAYOUT_PROBE, COLOR_PROBE, contrastRatio, ME_URL, isMain } from "./lib.mjs";
 
+process.env.HOME_CHAT = "0"; // the language tests compare builds with the source; tests/chat.mjs covers the Help chat
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REAL = resolve(HERE, "..");
 const CSV = join(REAL, "tests", "fixtures", "country-office-language.csv");
@@ -77,7 +77,7 @@ export async function partA(src, c) {
   c.check("ON: taking the language additions out of a page gives exactly the OFF page (nothing else changed)", pg.every((f) => unlang(read(on, f)) === read(off, f) || (f === "changes.html" && norm(unlang(read(on, f))) === norm(read(off, f)))), pg.filter((f) => unlang(read(on, f)) !== read(off, f)).join());
   c.check("ON: no new inline script in any page (the same inline scripts as OFF; i18n.js has a source)", pg.every((f) => { const cnt = (h) => (h.match(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>/g) || []).length; return cnt(read(on, f)) === cnt(read(off, f)); }), "inline script");
   const hOff = read(off, "_headers"), hOn = read(on, "_headers");
-  const csp = (h) => withoutChatHost(h.split("\n").find((l) => /Content-Security-Policy/.test(l)));
+  const csp = (h) => h.split("\n").find((l) => /Content-Security-Policy/.test(l));
   c.check("ON: the content policy line is untouched (script-src 'self', connect-src 'self' plus the console only)", csp(hOff) === csp(hOn) && /script-src 'self';/.test(csp(hOn)) && /connect-src 'self' https:\/\/console\.corporatetambola\.com;/.test(csp(hOn)) && !/unsafe/.test(hOn), csp(hOn));
   c.check("ON: _headers only gains no-cache rules for the three new addresses", hOn.startsWith(hOff.replace(/\s*$/, "\n")) && hOn.slice(hOff.replace(/\s*$/, "\n").length) === "/i18n.js\n  Cache-Control: no-cache\n/i18n.css\n  Cache-Control: no-cache\n/lang/*\n  Cache-Control: no-cache\n", hOn.slice(hOff.length));
   const swOff = read(off, "sw.js"), swOn = read(on, "sw.js");
