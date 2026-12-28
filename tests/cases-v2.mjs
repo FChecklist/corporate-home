@@ -1,7 +1,7 @@
 // Case T28 (2.6.0): owner ruling X8, only India. Case T27 (2.6.0): the small mark 139 on every page. Case T25 (2.4.1): llms.txt. Cases T16 to T24: the Home v2.0.0 behaviours (T16-T21) and the 2.1.0 honesty fixes (T22 offline copy and privacy signal, T23 360 px) and the 2.2.0 staying-signed-in call (T24). Each one has a break-it-and-see-red run in tests/falsify.mjs.
 //   T16 cookie choice   T17 one sign-in gate (first visit, repeat visit, hand-off)   T18 SEO   T19 pricing packs
 //   T20 the owner's wording rules (suite rules 1.1)   T21 version, footer, /changes
-import { withoutChatHost } from "../tools/chat-flag.mjs";
+import { withoutChatHost, withoutChatName } from "../tools/chat-flag.mjs";
 import { readFileSync, existsSync, statSync, cpSync, mkdtempSync, rmSync, copyFileSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
@@ -263,7 +263,7 @@ export const CASES_V2 = [
     for (const f of listFiles(root)) {
       const t = T(f);
       for (const [re, what] of /** @type {[RegExp, string][]} */ ([[/100% secure|most secure|bank-grade|military/i, "an unproven security claim"], [/played by (major|leading|top)/i, "played by major companies"], [/never hold or pay prize money|never hold or pay prizes/i, "the old prize sentence"], [/\bforever\b/i, "the word forever"], [/tick two boxes|tick a box/i, "tick boxes before joining"], [/PDF of all details/i, "PDF by e-mail claim"], [/Moneypenny|moneypenny/i, "the backend's name (only 'Moneypenny Credits' is allowed)"], [/\bAnyone with the link\b/i, "'Anyone with the link' audience"], [/365 days/i, "a 365-day line about players"]]))
-        c.check(`${f}: no ${what}`, !re.test(t.split("Moneypenny Credits").join(" ")) || (what === "a 365-day line about players" && (f === "privacy.html" || f === "terms.html")), (t.split("Moneypenny Credits").join(" ").match(re) || [""])[0]);
+        c.check(`${f}: no ${what}`, !re.test(withoutChatName(t).split("Moneypenny Credits").join(" ")) || (what === "a 365-day line about players" && (f === "privacy.html" || f === "terms.html")), (withoutChatName(t).split("Moneypenny Credits").join(" ").match(re) || [""])[0]);
     }
     c.check("privacy: the 365-day lines are only about the winners record by number, organizer settings and the fairness log", !/prize contact|Contact details a winner/i.test(priv), "winner contact details row is back");
     // REG-S0449 (2.6.13): the identifier is never "ID" alone; only "Employee, Associate, Vendor or Member ID" and "Game ID"
@@ -342,11 +342,11 @@ export const CASES_V2 = [
       return o;
     };
     // 1. the helper of this version
-    const a = await yesThenNo("this version's helper", base, "home-v28");
+    const a = await yesThenNo("this version's helper", base, "home-v29");
     // changing your mind again works: Yes after No brings the copy back
     await a.page.locator("[data-consent-open]").first().click();
     await a.page.locator("#consent button[data-consent=yes]").click();
-    c.check("this version's helper: Yes after No brings the offline copy back", (await waitCopy(a.page, "home-v28")) >= 12, JSON.stringify(await state(a.page)));
+    c.check("this version's helper: Yes after No brings the offline copy back", (await waitCopy(a.page, "home-v29")) >= 12, JSON.stringify(await state(a.page)));
     await a.close();
     // 2. an older helper (version 2.0.0), which saves files by itself and does not know about a No: a copy of the built site that carries it
     const tmp = mkdtempSync(join(tmpdir(), "home-older-helper-"));
@@ -694,7 +694,7 @@ export const CASES_V2 = [
     for (const f of ["index.html", "games.html", "pricing.html", "how-it-works.html", "terms.html"]) c.check(`${f}: carries the pay line word for word (up to 10 people needs no payment; bigger games with Moneypenny Credits; payment received by IT Services by Rajat Agarwal through Razorpay: UPI, card, net banking)`, shown(read(root, f)).includes(PAY_LINE), "missing or reworded");
     c.check("llms.txt carries the pay line word for word", llms.includes(PAY_LINE), "missing or reworded");
     c.check("the pay line itself has no we, our or us, no Rs and no tick box", !/\b(we|our|us)\b/i.test(PAY_LINE) && !/\bRs\b/.test(PAY_LINE) && !/tick/i.test(PAY_LINE), "pay line");
-    c.check("Moneypenny is named only as 'Moneypenny Credits' on every page and in llms.txt", sources.every(([, t]) => !/Moneypenny/i.test(t.split("Moneypenny Credits").join(" "))), "another way of naming it");
+    c.check("Moneypenny is named only as 'Moneypenny Credits' on every page and in llms.txt", sources.every(([, t]) => !/Moneypenny/i.test(withoutChatName(t).split("Moneypenny Credits").join(" "))), "another way of naming it");
 
     // 3. the only free wording is "Free up to 10 people" (the pay line's own words 'needs no payment' are allowed only inside the pay line)
     const FREEISH = /\bfree\b|\bgratis\b|\bcomplimentary\b|\bno cost\b|\bat no charge\b|\bno charge\b|\bwithout (any )?(charge|cost)\b|\bcosts? nothing\b|\bzero[- ]cost\b|\bno fee\b|\bfreebie\b|\b(needs?|requires?) no payment\b|\bno payment (is )?(needed|required)\b|\bnothing to pay\b|\bpay nothing\b/i;

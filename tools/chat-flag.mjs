@@ -45,3 +45,6 @@ export function addChatToHtml(html, file) {
   if (!s.includes("</body>")) throw new Error(file + " has no </body>");
   return s.replace("</body>", () => CHAT_TAG + "\n</body>");
 }
+
+// the site names Moneypenny only as "Moneypenny Credits"; the one exception, with the chat on, is the address its files load from
+export const withoutChatName = (text, on = chatOn()) => (on ? text.split(new URL(CHAT_HOST).host).join(" ") : text);
