@@ -39,7 +39,7 @@ export const OLD = { "/legal": "terms", "/legal-position": "acceptable-use", "/r
 /** sentences that must be on /terms word for word (owner's fixed lines and the approved Housie 1.17.0 clauses) */
 export const EXACT = {
   refund: "If a paid game is cancelled before its start, the payment comes back as Moneypenny Credits in the same currency, valid for at least 365 days from the day of cancellation; a wrong or double charge is refunded in full.",
-  section8: "A game that is stopped because it is outside these terms (section 8): the payment is not returned automatically; any return is as Moneypenny Credits.",
+  section8: "A game that is stopped because it is outside these terms (section 8): no payment comes back automatically; any return is as Moneypenny Credits.",
   gst: "An invoice is issued for each payment. GST is not applicable.",
   betting: "The Organizer follows the law that applies to the game, charges no participant anything, links no game to betting, pooling of money or side bets, shares game links only with the people invited, and does not interfere with the fairness, randomness or sealed data of the software.",
   seat: "Indian law applies. A dispute is first raised with the Grievance Officer (section 7). If it is not settled within 30 days, it goes to a sole arbitrator seated in New Delhi, India, in English, under the Arbitration and Conciliation Act, 1996. The courts in New Delhi, India have exclusive jurisdiction.",

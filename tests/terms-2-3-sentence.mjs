@@ -11,14 +11,14 @@ import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const TERMS_2_3 = "A game that is stopped because it is outside these terms (section 8): the payment is not returned automatically; any return is as Moneypenny Credits.";
+export const TERMS_2_3 = "A game that is stopped because it is outside these terms (section 8): no payment comes back automatically; any return is as Moneypenny Credits.";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 let n = 0;
 const ok = (name) => { n++; console.log("PASS " + name); };
 
 // self-check: a paraphrase of the sentence does not count as the exact sentence
-assert.equal("A game that is stopped because it is outside these terms (section 8): the payment is not returned automatically; any return is as Moneypenny Credits.".includes(TERMS_2_3), true);
+assert.equal("A game that is stopped because it is outside these terms (section 8): no payment comes back automatically; any return is as Moneypenny Credits.".includes(TERMS_2_3), true);
 assert.equal("A stopped game keeps the payment as credit.".includes(TERMS_2_3), false);
 ok("self-check: the exact-match test rejects a paraphrase");
 

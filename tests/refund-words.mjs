@@ -21,7 +21,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 /** the approved Terms 2.3 sentence, copied from Corporate Housie (Tambola) apps/web/public/terms.html:54; kept identical to tests/terms-2-3-sentence.mjs */
-export const TERMS_2_3 = "A game that is stopped because it is outside these terms (section 8): the payment is not returned automatically; any return is as Moneypenny Credits.";
+export const TERMS_2_3 = "A game that is stopped because it is outside these terms (section 8): no payment comes back automatically; any return is as Moneypenny Credits.";
 /** the one refund sentence (owner, 28 Dec 2026, "All say credits"; supersedes D-06 of 23 Dec), word for word */
 export const REFUND_LINE = "If a paid game is cancelled before its start, the payment comes back as Moneypenny Credits in the same currency, valid for at least 365 days from the day of cancellation; a wrong or double charge is refunded in full.";
 // merge 23 Dec 2026: the two older 5 Dec phrases stay banned too (they were added on the default branch on 21 Dec and do not clash with the live 2.6.6 text)
