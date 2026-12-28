@@ -10,7 +10,7 @@ import { HIDDEN_GAMES, GAMES, hideInGamesBar, hideInHtml, leftovers } from "../t
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
-const build = (hidden) => { execFileSync(process.execPath, [join(root, "tools/build.mjs")], { cwd: root, env: { ...process.env, ...(hidden === null ? {} : { HOME_HIDDEN_GAMES: hidden }) }, stdio: "pipe" }); };
+const build = (hidden) => { execFileSync(process.execPath, [join(root, "tools/build.mjs")], { cwd: root, env: { ...process.env, HOME_CHAT: "0", /* this test compares pages with their source; tests/chat.mjs covers the chat */ ...(hidden === null ? {} : { HOME_HIDDEN_GAMES: hidden }) }, stdio: "pipe" }); };
 const walk = (d) => readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? walk(join(d, n)) : [join(d, n)]));
 const snap = (name) => { const to = join(tmpdir(), "home-hide-" + name); rmSync(to, { recursive: true, force: true }); cpSync(dist, to, { recursive: true }); return to; };
 const read = (d, f) => readFileSync(join(d, f), "utf8");
