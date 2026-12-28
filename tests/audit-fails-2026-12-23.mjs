@@ -121,7 +121,7 @@ group("the mark १३९ on every page has lang=hi, translate=no and class notr
 });
 
 // ---------- HOME 2.6.8: the one refund sentence (P1-REFUND-ONE, REG-S1740; owner answer A on D-06) ----------
-export const REFUND_ONE = "A cancelled or unused amount stays with the game as credit for 365 days; a wrong or double charge is refunded in full.";
+export const REFUND_ONE = "If a paid game is cancelled before its start, the payment comes back as Moneypenny Credits in the same currency, valid for at least 365 days from the day of cancellation; a wrong or double charge is refunded in full.";
 const LIVE_266_CANCEL = /can be cancelled until its start time|stays with the Organizer as Moneypenny Credits|lapse at the end of day 365/i;
 const texts = (d) => [...pages(d).map((f) => [f, shown(read(d, f))]), ["llms.txt", read(root, "llms.txt")], ["version.json", JSON.parse(read(root, "version.json")).changes.map((c) => c.what).join(" ")]];
 /** what is wrong with the refund wording of one folder; [] when it is right */
