@@ -2,7 +2,7 @@
 
 Reconstructed on 20 Nov 2026 from git history, tags and the live `/version.json` (https://home.corporatetambola.com/version.json). Before this file there was no changelog and no version policy; entries below the live one are approximate (dates from tags and commits). Unknown values are written "unknown", not guessed. From now on follow the standard: marketing-ledger plans/VERSION-AND-KNOWLEDGE-STANDARD-2026-11-20.md section 2.2 (newest first; Added/Changed/Fixed; what, where, PR, two audit PASS ids, rollback id).
 
-## 2.6.14 (28 Dec 2026) - not deployed, release branch `release/home-2.6.14-2026-12-28` (cut from `home-bar-qa` at `3f5686a`)
+## 2.6.14 (28 Dec 2026) - live since 28 Dec 2026 (commit `66cdc33`), release branch `release/home-2.6.14-2026-12-28` (cut from `home-bar-qa` at `3f5686a`)
 Change id CHG-HOME-20261228-002. PR #47 and PR #48. Audits: pending (one independent PASS on the exact head). Rollback: nothing is deployed; at deploy time, note the live Cloudflare Pages deployment id of 2.6.13 first.
 - Added: nothing new on the site. No new note in `version.json`, so /changes lists the same notes.
 - Changed (PR #47): Owner, 28 Dec 2026, "All say credits" (supersedes D-06 of 23 Dec): `/terms` 2.3 now reads: "If a paid game is cancelled before its start, the payment comes back as Moneypenny Credits in the same currency, valid for at least 365 days from the day of cancellation; a wrong or double charge is refunded in full." The stopped-game line (section 8) no longer says the payment stays as credit, which no code does; it reads "no payment comes back automatically; any return is as Moneypenny Credits." The owner accepted the stopped-game wording (28 Dec 2026).
