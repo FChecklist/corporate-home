@@ -5,6 +5,7 @@ import { createServer } from "node:http";
 import { readFileSync, existsSync, statSync, writeFileSync, rmSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, extname, resolve } from "node:path";
+import { chatOn, CHAT_HOST } from "../tools/chat-flag.mjs";
 
 export const WIDTHS = [320, 360, 390, 414, 600, 768, 1024, 1280, 1440, 1920];
 export const heightFor = (w) => (w < 700 ? 800 : w < 1100 ? 900 : 1000);
@@ -107,12 +108,15 @@ export async function openPage(browser, url, { w, h, scheme = "light", extraInit
   if (extraInit) await ctx.addInitScript(extraInit);
   const meStub = await stubMe(ctx, me);
   if (cookie) await ctx.addCookies([{ name: "console_session", value: "opaque-test-value", domain: "console.corporatetambola.com", path: "/", secure: true, sameSite: "None" }]);
+  // Help chat switched on: its one host is answered here with empty files and left out of events.requests (tests/chat.mjs checks the chat itself)
+  const chat = chatOn();
+  if (chat) await ctx.route(CHAT_HOST + "/**", (r) => r.fulfill({ status: 200, headers: { "Access-Control-Allow-Origin": "*" }, contentType: r.request().url().endsWith(".css") ? "text/css" : "text/javascript", body: "" }));
   if (setup) await setup(ctx); // optional: routes or other set-up that must exist before the page opens (used by tests/language.mjs)
   const page = await ctx.newPage();
   const events = { console: [], requests: [], failed: [], bad: [] };
   page.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") events.console.push(m.type() + ": " + m.text()); });
   page.on("pageerror", (e) => events.console.push("pageerror: " + e.message));
-  page.on("request", (r) => events.requests.push(r.url()));
+  page.on("request", (r) => { if (!(chat && r.url().startsWith(CHAT_HOST + "/"))) events.requests.push(r.url()); });
   page.on("requestfailed", (r) => events.failed.push(r.url() + " " + (r.failure()?.errorText || "")));
   page.on("response", (r) => { if (r.status() >= 400 && !(record && record.allow404)) events.bad.push(r.status() + " " + r.url()); });
   await page.goto(url, { waitUntil: "load" });

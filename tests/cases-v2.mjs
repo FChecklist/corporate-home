@@ -1,6 +1,7 @@
 // Case T28 (2.6.0): owner ruling X8, only India. Case T27 (2.6.0): the small mark 139 on every page. Case T25 (2.4.1): llms.txt. Cases T16 to T24: the Home v2.0.0 behaviours (T16-T21) and the 2.1.0 honesty fixes (T22 offline copy and privacy signal, T23 360 px) and the 2.2.0 staying-signed-in call (T24). Each one has a break-it-and-see-red run in tests/falsify.mjs.
 //   T16 cookie choice   T17 one sign-in gate (first visit, repeat visit, hand-off)   T18 SEO   T19 pricing packs
 //   T20 the owner's wording rules (suite rules 1.1)   T21 version, footer, /changes
+import { withoutChatHost } from "../tools/chat-flag.mjs";
 import { readFileSync, existsSync, statSync, cpSync, mkdtempSync, rmSync, copyFileSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
@@ -441,7 +442,7 @@ export const CASES_V2 = [
     const fields = new Set([...gate.matchAll(/\bj\.([A-Za-z_]+)/g)].map((m) => m[1]));
     c.check("gate.js reads one field of the answer, signedIn, and nothing else (no identity)", fields.size === 1 && fields.has("signedIn"), [...fields].join(","));
     c.check("gate.js does not log, count or send the answer anywhere (no console, beacon, image, second request)", !/\bconsole\.(log|warn|error|info|debug|trace)/.test(gate) && !/sendBeacon|new Image|XMLHttpRequest/.test(gate) && (gate.match(/\bfetch\(/g) || []).length === 1, "reports");
-    const csp = (/** @type {string} */ (read(root, "_headers").match(/Content-Security-Policy:.*/)?.[0]) || "");
+    const csp = withoutChatHost((/** @type {string} */ (read(root, "_headers").match(/Content-Security-Policy:.*/)?.[0]) || ""));
     c.check("the content policy allows the console for connections and nothing else new", /connect-src 'self' https:\/\/console\.corporatetambola\.com;/.test(csp) && !/\*/.test(csp), csp);
     const priv = text(read(root, "privacy.html"));
     c.check("privacy page: one honest line on staying signed in and its limits (cookies, incognito window, installed phone app, Safari)", /Staying signed in\./.test(priv) && /clear your cookies/.test(priv) && /incognito window/.test(priv) && /installed phone app/.test(priv) && /Safari/.test(priv) && /sign in again/.test(priv), "line missing");

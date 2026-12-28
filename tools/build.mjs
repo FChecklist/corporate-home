@@ -7,6 +7,7 @@
 //   4b. notify me (corporate-push opt-in), built and OFF: push-config.json holds ONE value, "api". Empty = the marked blocks, push-optin.js and
 //       push-optin.css are left out of dist/ completely. A plain https address = the blocks are shown and the two files are loaded on the front page,
 //       and the build refuses unless _headers connect-src lists that address.
+//   4c. Help chat (tools/chat-flag.mjs, OFF): on = every page but offline loads the Moneypenny chat, _headers allows that one host, /privacy and /terms say so
 //   5. checks: version agrees in version.json, package.json and CHANGELOG.md; _redirects never touches /version.json or leaves the site; every page is in sitemap.xml (except 404 and offline); no obfuscated e-mail; docs/ and tests/ are not published
 //   5b. llms.txt (version 2.4.1): the short summary for AI assistants is copied to dist/llms.txt; the build FAILS if it is missing or empty
 //   6. language system (version 2.4.0): only when the switch in tools/language-flag.mjs is on (LANG_ON=1): adds the language row, i18n.js, i18n.css and lang/ to dist/; off = none of it is published
@@ -16,6 +17,7 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, write
 import { resolve, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { langOn, LANG_FILES, addLanguageToHtml, addLanguageToPrivacy, patchServiceWorker, patchHeaders } from "./language-flag.mjs";
+import { chatOn, addChatToHtml, addChatToHeaders, CHAT_CSS } from "./chat-flag.mjs";
 import { HIDDEN_GAMES, hideInHtml, hideInGamesBar, barHas, hiddenOf, leftovers, TEXT_SWAPS } from "./visible-games.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -23,6 +25,7 @@ const out = join(root, "dist");
 const SKIP = new Set([".git", ".gitignore", ".github", "node_modules", "dist", "tests", "tools", "docs", "functions", "games-bar-source", "package.json", "package-lock.json", "README.md", "KNOWLEDGE-MAP.md", "KNOWLEDGE.md", "CHANGELOG.md", "tsconfig.json", "tsconfig.tools.json", "types.d.ts", "version.json", "push-config.json"]);
 const LANG_ON = langOn(); // the language switch (tools/language-flag.mjs): OFF by default; off means dist/ is the site without the language system, byte for byte
 const fail = (m) => { console.error("BUILD FAILED: " + m); process.exit(1); };
+const CHAT_ON = chatOn(); // the Help chat switch: off = dist/ is the site without the chat
 const git = (...a) => { try { return execFileSync("git", a, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return null; } };
 
 // notify me: the one switch, read before anything is copied (REG-S0656: built, switched off)
@@ -102,12 +105,17 @@ for (const f of pages) {
   if (!/<script[^>]+src="\/gamesbar\.js[^"]*"[^>]*data-game="home"/.test(s)) s = s.replace("</body>", '<script src="/gamesbar.js" data-game="home" defer></script>\n</body>');
   if ((s.match(/src="\/gamesbar\.js/g) || []).length !== 1) fail(f + " must load gamesbar.js exactly once");
   if (LANG_ON) { try { s = addLanguageToHtml(s, f); if (f === "privacy.html") s = addLanguageToPrivacy(s); } catch (e) { fail(e.message); } }
+  if (CHAT_ON) { try { s = addChatToHtml(s, f); } catch (e) { fail(e.message); } }
   if (/cdn-cgi\/l\/email-protection|data-cfemail/.test(s)) fail(f + " has an obfuscated e-mail");
   writeFileSync(join(out, f), s);
 }
 if (LANG_ON) { // language switch ON: the offline helper skips the country answer, the new files are never served stale; the content policy line is not touched
   try { writeFileSync(join(out, "sw.js"), patchServiceWorker(readFileSync(join(out, "sw.js"), "utf8"))); writeFileSync(join(out, "_headers"), patchHeaders(readFileSync(join(out, "_headers"), "utf8"))); } catch (e) { fail(e.message); }
   for (const f of ["i18n.js", "i18n.css", "lang/en.json"]) if (!existsSync(join(out, f))) fail(f + " is missing from the output");
+}
+if (CHAT_ON) { // the one chat host, and the place of its button
+  try { writeFileSync(join(out, "_headers"), addChatToHeaders(readFileSync(join(out, "_headers"), "utf8"))); } catch (e) { fail(e.message); }
+  writeFileSync(join(out, "site.css"), readFileSync(join(out, "site.css"), "utf8") + CHAT_CSS);
 }
 for (const f of ["gamesbar.js", "gamesbar.css"]) if (!existsSync(join(out, f))) fail(f + " is missing from the output");
 

@@ -2,6 +2,13 @@
 
 Reconstructed on 20 Nov 2026 from git history, tags and the live `/version.json` (https://home.corporatetambola.com/version.json). Before this file there was no changelog and no version policy; entries below the live one are approximate (dates from tags and commits). Unknown values are written "unknown", not guessed. From now on follow the standard: marketing-ledger plans/VERSION-AND-KNOWLEDGE-STANDARD-2026-11-20.md section 2.2 (newest first; Added/Changed/Fixed; what, where, PR, two audit PASS ids, rollback id).
 
+## 2.6.16 (28 Dec 2026) - not deployed when written; branch `feat/help-chat-2026-12-28` (cut from `home-bar-qa` at `60176ae`)
+Change id CHG-HOME-20261228-003. Audits: pending (one independent PASS on the exact head). Rollback: at deploy time, note the live Cloudflare Pages deployment id of 2.6.15 first.
+- Added: the Moneypenny Help chat for this site, built and SWITCHED OFF. One switch: `HOME_CHAT` in `tools/chat-flag.mjs`. Off, no page loads it and the content policy and the words are unchanged. On, every page but the offline page loads the chat, `script-src`, `style-src` and `connect-src` gain `https://moneypenny.corporatetambola.com` only, and `/privacy` and `/terms` 5.3 say so.
+- Not switched on: the chat's help list (moneypenny repo `chat/kb.json`) differs from the Terms. Lines 170, 182 and 206 say a credit is "valid for 365 days" and ends on the 365th day; `/terms` 2.3 says "at least 365 days". They also promise a credit (owner rule D-03). Line 685 says privacy replies come within 30 days; this site says 7 days.
+- Tests: `tests/chat.mjs` (off and on, with copies of the chat files of moneypenny commit `e2b6ea6` in `tests/fixtures/mpc/`); older policy and request checks allow that one host when the switch is on; a CI job runs the suite with the switch on.
+- Changed: version 2.6.16 (`version.json`, `package.json`, `package-lock.json`); offline copy name `home-v29`; no new note in `version.json`.
+
 ## 2.6.15 (28 Dec 2026) - not deployed when written; branch `feat/default-a-2026-12-28` (cut from `home-bar-qa`)
 PR #51. Audits: pending (one independent PASS on the exact head). Rollback: at deploy time, note the live Cloudflare Pages deployment id of 2.6.14 first.
 - Changed (REG-S1328): `/terms` 2.2 no longer has "Payments go only to IT Services by Rajat Agarwal, through Razorpay." (the next sentences say the same). The visit-record paragraph on `/terms` 5.2 and `/privacy` is a list: same items, same words.

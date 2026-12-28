@@ -115,3 +115,8 @@ Cloudflare Pages project corporate-home. **Needs a settings change (owner only):
 Cloudflare build settings (6), merging PR #6 (and deciding on #2 and #5), deploy, domain, Rs 1 payment test (a game/console matter), which of console or home is the login in `docs/SUITE_RULES.md`, whether to allow AI search crawlers. Secrets and keys are the owner's.
 
 The test server (`tests/lib.mjs`, `startServer`) closes every connection when it closes. Without that, a failed browser check leaves a connection open, `close()` never finishes and the job hangs until CI cancels it (this happened to the language falsification). `node tests/server-close.mjs` checks it.
+
+## Help chat (2.6.16, built and OFF)
+- Switch: `HOME_CHAT` in `tools/chat-flag.mjs` (one line). The environment variable `HOME_CHAT` = 1 or 0 overrides it and is meant for tests only; do not set it in Cloudflare Pages.
+- Before switching on: correct `chat/kb.json` in the moneypenny repo (lines 170, 182, 206: credit wording; line 685: 30 days against this site's 7), then refresh the copies in `tests/fixtures/mpc/`.
+- The chat reads the `cg_c` cookie and the `mpc_c` local value; with no journey or AI address set, as here, it saves and sends nothing typed.
