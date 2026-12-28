@@ -20,7 +20,7 @@ import { HIDDEN_GAMES, hideInHtml, hideInGamesBar, barHas, hiddenOf, leftovers, 
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "dist");
-const SKIP = new Set([".git", ".gitignore", ".github", "node_modules", "dist", "tests", "tools", "docs", "functions", "package.json", "package-lock.json", "README.md", "KNOWLEDGE-MAP.md", "KNOWLEDGE.md", "CHANGELOG.md", "tsconfig.json", "tsconfig.tools.json", "types.d.ts", "version.json", "push-config.json"]);
+const SKIP = new Set([".git", ".gitignore", ".github", "node_modules", "dist", "tests", "tools", "docs", "functions", "games-bar-source", "package.json", "package-lock.json", "README.md", "KNOWLEDGE-MAP.md", "KNOWLEDGE.md", "CHANGELOG.md", "tsconfig.json", "tsconfig.tools.json", "types.d.ts", "version.json", "push-config.json"]);
 const LANG_ON = langOn(); // the language switch (tools/language-flag.mjs): OFF by default; off means dist/ is the site without the language system, byte for byte
 const fail = (m) => { console.error("BUILD FAILED: " + m); process.exit(1); };
 const git = (...a) => { try { return execFileSync("git", a, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return null; } };
@@ -132,6 +132,6 @@ for (const f of pages) {
 }
 if (!statSync(join(out, "version.json")).size) fail("version.json is empty");
 if (!existsSync(join(out, "llms.txt")) || !statSync(join(out, "llms.txt")).size) fail("llms.txt is missing or empty in the output (the summary file for AI assistants)");
-for (const bad of ["docs", "tests", "tools", "functions", "KNOWLEDGE.md", "CHANGELOG.md", "node_modules"]) if (existsSync(join(out, bad))) fail(bad + " must not be published");
+for (const bad of ["docs", "tests", "tools", "functions", "games-bar-source", "KNOWLEDGE.md", "CHANGELOG.md", "node_modules"]) if (existsSync(join(out, bad))) fail(bad + " must not be published");
 if (!LANG_ON) for (const f of LANG_FILES) if (existsSync(join(out, f))) fail(f + " must not be published while the language switch is off");
 console.log("built " + pages.length + " pages -> dist/   version " + shortV + " (" + commit.slice(0, 7) + ")" + (dirty ? " (working copy has changes)" : "") + (LANG_ON ? "   LANGUAGE SWITCH ON" : "") + "   " + version.builtAt);

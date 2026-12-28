@@ -7,6 +7,7 @@ Current version: 2.6.13 (28 Dec 2026, not deployed; notify-me is built and switc
 ## Files
 - `index.html`, `games.html`, `how-it-works.html`, `for-hr.html`, `pricing.html`, `privacy.html`, `contact.html`, `404.html`, `offline.html`
 - `site.css` (one stylesheet; two looks, Retro and Modern, each light and dark, as token sets at the top; phone design below 900 px with a tablet layer at 600-899 px, laptop design from 900 px), `theme.js` (runs first: look and light/dark), `site.js` (menu, light/dark button, look button, offline copy), `consent.js` (cookie choice), `gate.js` (Sign in / Start links to the one console), `version.json` (hand-kept version and what's new; `changes.html` is filled from it), `gamesbar.js/css` (the shared Corporate Games bar: never edit here, copy from the canonical folder), `sw.js` (offline copy)
+- `games-bar-source/` (source of the shared Corporate Games bar, a copy of the canonical folder; not published; `tests/gamesbar-checksum.mjs` checks that its `gamesbar.js` and `gamesbar.css` equal the shipped ones)
 - `fonts/` Fraunces and Inter, the same files the other Corporate sites carry
 - `_headers` (strict content policy, same file Cloudflare Pages reads), `robots.txt`, `sitemap.xml`, `favicon.svg`, `site.webmanifest`, `og-image.svg/png`, icons (`tools/make-assets.mjs` redraws the PNGs)
 
