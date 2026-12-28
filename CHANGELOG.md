@@ -2,6 +2,11 @@
 
 Reconstructed on 20 Nov 2026 from git history, tags and the live `/version.json` (https://home.corporatetambola.com/version.json). Before this file there was no changelog and no version policy; entries below the live one are approximate (dates from tags and commits). Unknown values are written "unknown", not guessed. From now on follow the standard: marketing-ledger plans/VERSION-AND-KNOWLEDGE-STANDARD-2026-11-20.md section 2.2 (newest first; Added/Changed/Fixed; what, where, PR, two audit PASS ids, rollback id).
 
+## 2.6.20 (29 Dec 2026) - not deployed when written
+Audits: pending (one independent PASS on the exact head). Rollback: the deploy live before it.
+- Changed: home, /privacy and llms.txt said "Participants are never e-mailed", which is not so: a Lucky Draw winner who gave an e-mail ID is e-mailed the result. It now says "The only e-mail to a participant is a Lucky Draw result sent to a winner." Default A applied (owner: "A is the my default choice"). No sending behaviour changed.
+- Version 2.6.20; offline copy name `home-v33`.
+
 ## 2.6.19 (28 Dec 2026) - not deployed when written; branch `fix/terms-housie-tie-2026-12-28` (cut from `home-bar-qa` at `08421bb`)
 Audits: pending (one independent PASS on the exact head). Rollback: at deploy time, note the live Cloudflare Pages deployment id of 2.6.18 first.
 - Added: `/terms` 9.2, the Housie (Tambola) tie rule, as corporate-tambola `d52d495` behaves (`packages/beacon/src/game.ts` `winnersOfHouse`).
