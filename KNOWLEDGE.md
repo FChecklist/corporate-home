@@ -4,7 +4,8 @@ Written 20 Nov 2026, updated 28 Dec 2026 for version 2.6.14, commit `66cdc33`, d
 
 ## 1. What this is
 The one page that shows all Corporate Games products, plus the front door that sends organizers to the one sign-in on the console. Plain HTML, CSS and a little JavaScript. A small build step (`tools/build.mjs`) writes `dist/`. No framework. No cookie unless the visitor says yes (see 4).
-- Live site: https://home.corporatetambola.com (Cloudflare Pages project `corporatetambola-home`). Live version: **2.6.18**, commit `08421bb` (older "live is" and "not deployed when written" sentences below were true when written).
+- Live site: https://home.corporatetambola.com (Cloudflare Pages project `corporatetambola-home`). Live version: **2.6.19**, commit `e499188` (older "live is" and "not deployed when written" sentences below were true when written).
+- Version **2.6.20** (29 Dec 2026): the participant e-mail promise corrected (Lucky Draw winner result); offline copy name `home-v33`.
 - Version **2.6.19** (28 Dec 2026, branch `fix/terms-housie-tie-2026-12-28`, not deployed when written): the Housie (Tambola) tie rule added to /terms 9.2; offline copy name `home-v32`.
 - Version **2.6.18** (28 Dec 2026, branch `feat/help-chat-2026-12-28`, PR #52, not deployed when written): the Moneypenny Help chat is switched ON for the home site; offline copy name `home-v31`.
 - Version **2.6.17** (28 Dec 2026, branch `feat/open-rows-2026-12-28`, not deployed when written): a comment in `consent.js` corrected (21 Dec review point) and the record that 2.6.15 is live; offline copy name `home-v30`. 2.6.16 was kept for the Help chat (PR #52), which became 2.6.18.

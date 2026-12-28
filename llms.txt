@@ -49,7 +49,7 @@ Corporate Housie (Tambola) and Bingo. No one knows the next number: not the orga
 - Participant data, including each invited Employee, Associate, Vendor or Member ID, is auto-deleted within 24 hours after the game ends, except the details a winner confirms for a prize, which are kept longer. Billing records are kept as the law requires.
 - The join page shows what a participant is asked for.
 - Data is encrypted in transit and at rest.
-- No advertising trackers. Personal data is never sold. Participants are never e-mailed.
+- No advertising trackers. Personal data is never sold. The only automatic e-mail to a participant is a Lucky Draw result sent to a winner.
 - A participant can leave, ask what is held, or ask for it to be deleted. Answers come within 7 days. A named Grievance Officer answers privacy complaints.
 - Designed to follow US privacy laws, EU GDPR and India's DPDP.
 - This website uses no advertising cookies, no trackers and no visit counting. Nothing is stored on a device until a button is pressed or the cookie question is answered, and No, thanks is always fine.
