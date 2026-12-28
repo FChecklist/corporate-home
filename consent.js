@@ -3,7 +3,8 @@
      - always (it is the thing you asked for): your light/dark and Retro/Modern choice, only when you press those buttons;
      - your answer to this question (so we do not ask on every page);
      - only if you say "Yes, remember me": a small note that you have visited, so the Sign in button can take you straight to your console.
-   No advertising, no tracking, no visit counting. Nothing is sent anywhere.
+   No advertising, no tracking, no visit counting. This script sends nothing anywhere. (gate.js, separately and before any answer, asks the
+   console one question, "am I signed in?"; the privacy page says so.)
    Privacy signals: if your browser sends Global Privacy Control (or the older Do Not Track), that counts as "No" until you press "Yes" yourself, and nothing is asked or stored before then.
    Other code asks window.ctzConsent.allows("comfort") before it stores anything that is not essential. */
 (function () {
