@@ -2,7 +2,7 @@
 
 The one page that shows all Corporate Games products. Plain HTML, CSS and a little JavaScript. One small build step (`tools/build.mjs`, plain Node, no packages) copies the site to `dist/` and writes `version.json`. No framework, no outside request, no cookie unless the visitor says yes (cookie choice, `consent.js`). Design brief and the list of every claim with its source: `C:\ct\test-sites\docs-games\HOME_SITE_DESIGN.md`.
 
-Current version: 2.6.18 (28 Dec 2026, not deployed when written; the Help chat is ON for this site). Live: 2.6.15 (commit `60176ae`; before it 2.6.14 and 2.6.13, commit `3f5686a`, deployed 28 Dec 2026; notify-me is built and switched off, see KNOWLEDGE.md).
+Current version: 2.6.19 (28 Dec 2026, not deployed when written; the Housie tie rule on /terms). Live: 2.6.18 (commit `08421bb`; notify-me is built and switched off, see KNOWLEDGE.md).
 
 ## Files
 - `index.html`, `games.html`, `how-it-works.html`, `for-hr.html`, `pricing.html`, `privacy.html`, `contact.html`, `404.html`, `offline.html`
