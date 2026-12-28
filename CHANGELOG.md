@@ -2,6 +2,13 @@
 
 Reconstructed on 20 Nov 2026 from git history, tags and the live `/version.json` (https://home.corporatetambola.com/version.json). Before this file there was no changelog and no version policy; entries below the live one are approximate (dates from tags and commits). Unknown values are written "unknown", not guessed. From now on follow the standard: marketing-ledger plans/VERSION-AND-KNOWLEDGE-STANDARD-2026-11-20.md section 2.2 (newest first; Added/Changed/Fixed; what, where, PR, two audit PASS ids, rollback id).
 
+## 2.6.17 (28 Dec 2026) - not deployed when written; branch `feat/open-rows-2026-12-28` (cut from `home-bar-qa`)
+PR #53. Audits: pending (one independent PASS on the exact head). Rollback: at deploy time, note the live Cloudflare Pages deployment id of 2.6.15 first.
+- Added: nothing.
+- Changed: the comment at the top of `consent.js` no longer says that nothing is sent anywhere without saying what `gate.js` does (21 Dec review, minor point).
+- Changed: version 2.6.17 (`version.json`, `package.json`, `package-lock.json`); offline copy name `home-v30`; no new note in `version.json`, so /changes lists the same notes. 2.6.16 is left for the Help chat (PR #52).
+- Record: 2.6.15 is live (`/version.json`, commit `60176ae`, not dirty, read 28 Dec 2026). No price, payment or key change.
+
 ## 2.6.15 (28 Dec 2026) - not deployed when written; branch `feat/default-a-2026-12-28` (cut from `home-bar-qa`)
 PR #51. Audits: pending (one independent PASS on the exact head). Rollback: at deploy time, note the live Cloudflare Pages deployment id of 2.6.14 first.
 - Changed (REG-S1328): `/terms` 2.2 no longer has "Payments go only to IT Services by Rajat Agarwal, through Razorpay." (the next sentences say the same). The visit-record paragraph on `/terms` 5.2 and `/privacy` is a list: same items, same words.
