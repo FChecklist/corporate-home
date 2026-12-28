@@ -183,7 +183,7 @@ export const MUTATIONS = {
         { file: "pricing.html", find: "Pick the size of your game. Free up to 10 people.</p>", replace: "Pick the size of your game. Building a game is free, and players never pay.</p>", why: "the old pricing lead sentence is back" },
         { file: "llms.txt", find: "Pick the day, the time and the size. Free up to 10 people.", replace: "Pick the day, the time and the size. Try it for free.", why: "'for free' slips into llms.txt" },
         { file: "index.html", find: "data-demo>Free up to 10 people</a>", replace: "data-demo>Start a free game</a>", why: "'free game' is back on a button" },
-        { file: "privacy.html", find: "<li>The only e-mail to a participant is a Lucky Draw result sent to a winner.</li>", replace: "<li>Players are never e-mailed.</li>", why: "the word players is back in a page text" },
+        { file: "privacy.html", find: "<li>The only automatic e-mail to a participant is a Lucky Draw result sent to a winner.</li>", replace: "<li>Players are never e-mailed.</li>", why: "the word players is back in a page text" },
         { file: "how-it-works.html", find: 'content="Choose a game, invite, play. Participant data', replace: 'content="Choose a game, invite, play. Player data', why: "the word player is back in a description" },
         { file: "index.html", find: "Every ticket on the participant&rsquo;s own phone", replace: "Every ticket on the player&rsquo;s own phone", why: "the old tagline is back" },
         { file: "llms.txt", find: "Every participant gets a ticket", replace: "Every player gets a ticket", why: "the word player is back in llms.txt" }],

@@ -4,7 +4,7 @@ Reconstructed on 20 Nov 2026 from git history, tags and the live `/version.json`
 
 ## 2.6.20 (29 Dec 2026) - not deployed when written
 Audits: pending (one independent PASS on the exact head). Rollback: the deploy live before it.
-- Changed: home, /privacy and llms.txt said "Participants are never e-mailed", which is not so: a Lucky Draw winner who gave an e-mail ID is e-mailed the result. It now says "The only e-mail to a participant is a Lucky Draw result sent to a winner." Default A applied (owner: "A is the my default choice"). No sending behaviour changed.
+- Changed: home, /privacy and llms.txt said "Participants are never e-mailed", which is not so: a Lucky Draw winner who gave an e-mail ID is e-mailed the result. It now says "The only automatic e-mail to a participant is a Lucky Draw result sent to a winner." Default A applied (owner: "A is the my default choice"). No sending behaviour changed.
 - Version 2.6.20; offline copy name `home-v33`.
 
 ## 2.6.19 (28 Dec 2026) - not deployed when written; branch `fix/terms-housie-tie-2026-12-28` (cut from `home-bar-qa` at `08421bb`)
