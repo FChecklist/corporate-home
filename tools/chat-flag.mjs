@@ -2,7 +2,7 @@
 // HOME_CHAT below is that switch: true = on, false = off (the site is published exactly as without the chat).
 // It is OFF until the chat's own help list (moneypenny repo, chat/kb.json) agrees with the Terms: see KNOWLEDGE.md, Help chat.
 // The environment variable HOME_CHAT (1 or 0) overrides it, for the tests only.
-export const HOME_CHAT = false;
+export const HOME_CHAT = true;
 export const chatOn = (env = process.env) => (env.HOME_CHAT === "1" ? true : env.HOME_CHAT === "0" ? false : HOME_CHAT);
 
 export const CHAT_HOST = "https://moneypenny.corporatetambola.com";
