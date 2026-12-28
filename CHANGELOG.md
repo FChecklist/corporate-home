@@ -10,7 +10,7 @@ PR #51. Audits: pending (one independent PASS on the exact head). Rollback: at d
 - Changed (REG-S1355): gentler lines on Games, How it works, `llms.txt` and the not-found page descriptions.
 - Changed (REG-S1334): stake words removed from the home compliance list, `llms.txt` and the price page; `/terms` keeps them.
 - Not done: REG-S1346 (the sentence is not true for two hidden games).
-- Changed: version 2.6.15 (`version.json`, `package.json`, `package-lock.json`); offline copy name `home-v28`; sitemap date of `/changes`; the oldest note left `version.json` (20 kept). No price, payment or key change. Terms version date stays 2026-12-28.
+- Changed: version 2.6.15 (`version.json`, `package.json`, `package-lock.json`); offline copy name `home-v28`; no new note in `version.json` (as in 2.6.14; a new one would push the language note off the first ten of /changes, which `tests/language.mjs` checks), so /changes lists the same notes. No price, payment or key change. Terms version date stays 2026-12-28.
 
 ## 2.6.14 (28 Dec 2026) - live since 28 Dec 2026 (commit `66cdc33`), release branch `release/home-2.6.14-2026-12-28` (cut from `home-bar-qa` at `3f5686a`)
 Change id CHG-HOME-20261228-002. PR #47 and PR #48. Audits: pending (one independent PASS on the exact head). Rollback: nothing is deployed; at deploy time, note the live Cloudflare Pages deployment id of 2.6.13 first.
