@@ -1,6 +1,6 @@
 // CORP_TAMBOLA home 2.6.16 (CHG-HOME-20261228-003, 28 Dec 2026). The Moneypenny Help chat on the home site, behind ONE switch.
 // HOME_CHAT below is that switch: true = on, false = off (the site is published exactly as without the chat).
-// It is OFF until the chat's own help list (moneypenny repo, chat/kb.json) agrees with the Terms: see KNOWLEDGE.md, Help chat.
+// Switched ON 28 Dec 2026 (owner: "A: home first"), once the chat's help list agreed with the Terms (Moneypenny 0.5.14).
 // The environment variable HOME_CHAT (1 or 0) overrides it, for the tests only.
 export const HOME_CHAT = true;
 export const chatOn = (env = process.env) => (env.HOME_CHAT === "1" ? true : env.HOME_CHAT === "0" ? false : HOME_CHAT);
