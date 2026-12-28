@@ -208,6 +208,9 @@ export const CASES_V2 = [
     const robotsTxt = read(root, "robots.txt");
     c.check("robots.txt: everyone may crawl, and it names the sitemap", /User-agent: \*\s+Allow: \//.test(robotsTxt) && /Sitemap: https:\/\/home\.corporatetambola\.com\/sitemap\.xml/.test(robotsTxt), robotsTxt.slice(0, 80));
     c.check("robots.txt: the page files are not blocked for ordinary crawlers", !/User-agent: \*[\s\S]{0,40}Disallow: \//.test(robotsTxt), "everything blocked");
+    // owner decision, 28 Dec 2026: search engines and AI crawlers, training crawlers included, may read the site
+    c.check("robots.txt: no crawler is named or shut out (one group for all, no Disallow)", (robotsTxt.match(/^User-agent:/gm) || []).length === 1 && !/^Disallow:\s*\S/m.test(robotsTxt), robotsTxt);
+    c.check("_headers: no header tells AI crawlers to stay away", !/noai|noimageai/i.test(readFileSync(join(root, "..", "_headers"), "utf8")), "noai header");
     // images: the og image is a real 1200x630 PNG and small; any <img> has size, alt and lazy loading
     const png = readFileSync(join(root, "og-image.png"));
     c.check("og-image.png is a PNG, 1200 x 630, under 150 KB", png.subarray(1, 4).toString() === "PNG" && png.readUInt32BE(16) === 1200 && png.readUInt32BE(20) === 630 && png.length < 150 * 1024, `${png.readUInt32BE(16)}x${png.readUInt32BE(20)} ${png.length}`);
