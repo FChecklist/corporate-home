@@ -4,7 +4,7 @@ Reconstructed on 20 Nov 2026 from git history, tags and the live `/version.json`
 
 ## 2.6.21 (29 Dec 2026) - not deployed when written
 Audits: pending (one independent PASS on the exact head). Rollback: the deploy live before it.
-- Changed, on the owner's word of 29 Dec 2026 ("A: new wording" for each sentence shown): /terms 5.1 (device storage, visitor identifier, Cloudflare visit statistics), 6.1 (who Resend e-mails), 9.3 (Bingo needs a Claim press), and what is kept of a winner's joining details (home, /terms, /privacy, llms.txt). Terms version 2026-12-29.
+- Changed, on the owner's word of 29 Dec 2026 ("A: new wording" for each sentence shown): /terms 6.1 (who Resend e-mails), 9.3 (Bingo needs a Claim press), and what is kept of a winner's joining details (home, /terms, /privacy, llms.txt). Terms version 2026-12-29.
 - Added, on the owner's wording rule of 29 Dec 2026: "drafted with AI and reviewed by the management of IT Services by Rajat Agarwal" on /terms and /privacy.
 - Version 2.6.21; offline copy name `home-v34`.
 
