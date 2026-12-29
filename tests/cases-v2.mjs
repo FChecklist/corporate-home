@@ -342,11 +342,11 @@ export const CASES_V2 = [
       return o;
     };
     // 1. the helper of this version
-    const a = await yesThenNo("this version's helper", base, "home-v34");
+    const a = await yesThenNo("this version's helper", base, "home-v35");
     // changing your mind again works: Yes after No brings the copy back
     await a.page.locator("[data-consent-open]").first().click();
     await a.page.locator("#consent button[data-consent=yes]").click();
-    c.check("this version's helper: Yes after No brings the offline copy back", (await waitCopy(a.page, "home-v34")) >= 12, JSON.stringify(await state(a.page)));
+    c.check("this version's helper: Yes after No brings the offline copy back", (await waitCopy(a.page, "home-v35")) >= 12, JSON.stringify(await state(a.page)));
     await a.close();
     // 2. an older helper (version 2.0.0), which saves files by itself and does not know about a No: a copy of the built site that carries it
     const tmp = mkdtempSync(join(tmpdir(), "home-older-helper-"));
@@ -641,11 +641,13 @@ export const CASES_V2 = [
     everyWhere(X8_RE_I, "G-7: no street, city, state or PIN");
     for (const f of files) c.check(`G-7: ${f} keeps the country only and no age line`, !X8_RE.test(read(root, f)) && !/\b18 or older\b|\b18\+|18 years/i.test(shown(read(root, f))), "address or age line");
     // G-8: no we / our / us (except the billing sentence), no erase, no Rs
-    everyWhere(/\b(we|We|WE|our|Our|ours|us|Us)\b/, "G-8: no we, our or us anywhere (suite rules v1.2: the billing sentence has none either)");
+    // Exceptions: legal sentences the owner approved word for word (29 Dec 2026). Only these exact words are set aside.
+    const OWNER_WORDS = ["Write to us within 7 days.", "we keep your name, a scrambled form", "Visit records from our sites are combined in one database."];
+    everyWhere(/\b(we|We|WE|our|Our|ours|us|Us)\b/, "G-8: no we, our or us anywhere (suite rules v1.2: the billing sentence has none either)", (t) => OWNER_WORDS.reduce((x, w) => x.split(w).join(" "), t));
     everyWhere(/\berase[ds]?\b|\berasing\b/i, "G-8: never erase or erased (auto-deleted or deleted)");
     everyWhere(/\bRs\b\.? ?\d?|\bRs\./, "G-8: money uses the rupee sign, never Rs");
     everyWhere(/\bseats?\b/i, "G-8: participants, never seats");
-    for (const f of files) c.check(`G-8: ${f} says Contact the team, not Talk to us`, !/Talk to us|Write to us/.test(read(root, f)), "old button");
+    for (const f of files) c.check(`G-8: ${f} says Contact the team, not Talk to us`, !/Talk to us|Write to us/.test(read(root, f).split("Write to us within 7 days.").join(" ")), "old button");
     // G-10: the three sizes, the old eight packs gone, no festive banner
     const price = text(read(root, "pricing.html"));
     c.check("G-10: pricing shows the three cups 100 / 250 (Most chosen) / 500 in order", /Up to 100 participants[\s\S]*?\u20B92,399 \/ US\$34[\s\S]*?Up to 250 participants Most chosen \u20B93,499 \/ US\$51[\s\S]*?Up to 500 participants[\s\S]*?\u20B94,699 \/ US\$67/.test(price), price.slice(0, 80));

@@ -72,6 +72,8 @@
 <h3 id="payments-credit">2.3 Credit</h3>
 <!-- Owner, 28 Dec 2026, "All say credits" (supersedes D-06): the ONE refund sentence. Code: console cancel-credit.ts and Moneypenny refundOrder (returned_expiry_days 365, counted from the day of the return; same currency). Section 8 line: no game code returns a stopped game's payment by itself, so it promises none. -->
 <p>If a paid game is cancelled before its start, the payment comes back as Moneypenny Credits in the same currency, valid for at least 365 days from the day of cancellation; a wrong or double charge is refunded in full.</p>
+<p>If a paid game cannot run or be completed because of a fault of the service, the payment comes back as Moneypenny Credits in the same currency, valid for at least 365 days. Write to us within 7 days.</p>
+<p>A paid game cannot be cancelled once its start time has passed, except as said for a fault of the service. No credit is given for people who do not join. Credit is not paid out in money.</p>
 <p>A game that is stopped because it is outside these terms (section 8): no payment comes back automatically; any return is as Moneypenny Credits.</p>
 <h3 id="payments-wrong">2.4 A failed, wrong or double payment</h3>
 <p>Write to <!--email_off--><a href="mailto:hello@corporatetambola.com">hello@corporatetambola.com</a><!--/email_off--> with the subject Billing, the payment reference, the amount and the date.</p>
@@ -82,12 +84,15 @@
 <p>What a participant is asked for depends on the game and on how the Organizer sets it up. The join page shows it.</p>
 <h3 id="privacy-kept">3.2 What is kept</h3>
 <p>The table below lists the game records that are kept and how long. Speed and error reports are covered in the note under it, and visit records in 5.2.</p>
+<p>If you join Refer &amp; earn, we keep your name, a scrambled form of your mobile number and e-mail address, and your commission records. When you close the partner account, your name and sign-in details are deleted; commission records are kept as accounting records and are no longer linked to you.</p>
 <h3 id="privacy-use">3.3 How a game uses data</h3>
 <p>The Organizer sets up the game and decides who can join. Participant data is used for that game only and is never shown to other participants.</p>
+<p>A person who is not on the invite list may be asked for a name and a location. These are deleted with the other participant data.</p>
 <p>The Organizer decides why participant data is used. IT Services handles it only for the Organizer, as the Organizer's data processor under the Digital Personal Data Protection Act, 2023 (sections 2 and 8), as set out in section 6.</p>
 <h3 id="privacy-after">3.4 After the game</h3>
 <p>An e-mail with a link to the game report is sent to the Organizer and the Hosts within 3 hours after the game. The report has the statistics, the game log, how the game was played and the winners in full. The Organizer and the Hosts receive it. Co-hosts do not.</p>
 <p>The Organizer can delete all participant data at any time from the console, once the game is over or if it was never published.</p>
+<p>An Organizer can close the account in the console; billing records are kept as the law requires.</p>
 <h3 id="privacy-rights">3.5 Participant rights</h3>
 <p>A participant can leave a game at any time, ask what data is held, ask for a correction or deletion (section 12 of the Act), or ask another person to use these rights for them (section 14).</p>
 <p>Write to <!--email_off--><a href="mailto:hello@corporatetambola.com?subject=Grievance">hello@corporatetambola.com</a><!--/email_off--> with the subject Grievance, or use the game page. A request is answered within 7 days. A complaint can also go to the Data Protection Board of India.</p>
@@ -112,6 +117,7 @@
 <tr><td><span class="lab">What</span>A record of each game&rsquo;s settings and counts, with no participant details</td><td><span class="lab">How long</span>No end date</td><td><span class="lab">Then</span>Kept with the Game ID</td></tr>
 <tr><td><span class="lab">What</span>Audit log of the game, without personal details</td><td><span class="lab">How long</span>365 days</td><td><span class="lab">Then</span>Auto-deleted</td></tr>
 <tr><td><span class="lab">What</span>Mail log</td><td><span class="lab">How long</span>3 days</td><td><span class="lab">Then</span>Auto-deleted</td></tr>
+<tr><td><span class="lab">What</span>Bounced or blocked address, shortened and scrambled</td><td><span class="lab">How long</span>Up to 365 days</td><td><span class="lab">Then</span>Auto-deleted</td></tr>
 </tbody></table>
 <p>Speed and error reports are not on a fixed timer. Those older than 90 days are cleared by a clean-up that runs from time to time. A short summary of each error stays until the error is marked fixed and has not come back for 90 days, and is then cleared the same way.</p>
 </div></section>
@@ -121,6 +127,7 @@
 <h3 id="cookies-navigation">5.2 Navigation data</h3>
 <p>Navigation data is collected to improve the games. On the public pages of the game websites, a visit record can hold:</p>
 <ul><li>the pages and sections viewed</li><li>clicks and other actions</li><li>time spent and how far a page was scrolled</li><li>how the visit arrived</li><li>the country, the city, the network name and network number</li><li>the device type, browser, operating system and language</li><li>a random visit identifier</li><li>the number of earlier visits</li><li>a shortened and a scrambled form of the network address (and the full address, if that setting is on)</li><li>the steps reached, such as sign-in or payment</li></ul>
+<p>Visit records from our sites are combined in one database.</p>
 <p>It holds no name, mobile number or e-mail address as typed. When an Organizer starts an account or signs in, earlier visits can be linked to that account and to a scrambled form (hash) of the e-mail address. Visit records are cleared by a clean-up that runs from time to time; no fixed period is promised. A visit from a browser that sends a Global Privacy Control or Do Not Track signal is counted in daily totals only.</p>
 <h3 id="cookies-this-website">5.3 This website: cookies and your device</h3>
 <p>This website uses no advertising cookies, no trackers and no visit counting. Its own code sends nothing anywhere, except one plain question to your console when a page opens: are you signed in? The answer only changes the Sign in button, and it is never saved on your device.</p>
@@ -161,7 +168,7 @@
 <p>Nobody may copy, change, resell or reverse-engineer the software, use automated access, or feed the pages, code, text, rules or designs to an AI system or another tool to copy or derive a similar product.</p>
 </div></div></section>
 <section class="alt"><div class="wrap two"><div><h2 id="game-rules">9. Game rules</h2></div><div class="prose">
-<p>The Organizer decides the game, the day, the time, who joins and the prizes. The software draws the numbers and finds every winner. IT Services is the software provider only. It does not organize, conduct or take part in any game, and it is not a party to any arrangement between an Organizer and a participant. Prizes, if any, are the Organizer's own.</p>
+<p>The Organizer decides the game, the day, the time, who joins and the prizes. The software draws the numbers and checks every claim; in Lucky Draw it draws the winners. IT Services is the software provider only. It does not organize, conduct or take part in any game, and it is not a party to any arrangement between an Organizer and a participant. Prizes, if any, are the Organizer's own.</p>
 <h3 id="game-rules-common">9.1 Rules common to all games</h3>
 <p>Each participant has one entry in a game. An Employee, Associate, Vendor or Member ID that already has an entry is not given a second one, and a full game does not take more people.</p>
 <p>A participant can bring family members, up to 4, so a family is the participant and at most 4 more.</p>
