@@ -5,6 +5,7 @@ Written 20 Nov 2026, updated 28 Dec 2026 for version 2.6.14, commit `66cdc33`, d
 ## 1. What this is
 The one page that shows all Corporate Games products, plus the front door that sends organizers to the one sign-in on the console. Plain HTML, CSS and a little JavaScript. A small build step (`tools/build.mjs`) writes `dist/`. No framework. No cookie unless the visitor says yes (see 4).
 - Live site: https://home.corporatetambola.com (Cloudflare Pages project `corporatetambola-home`). Live version: **2.6.19**, commit `e499188` (older "live is" and "not deployed when written" sentences below were true when written).
+- Version **2.6.25** (29 Dec 2026): IndexNow (`tools/indexnow.mjs`, run after a deploy); offline copy name `home-v38`.
 - Version **2.6.24** (29 Dec 2026): /terms legal hold and link records; offline copy name `home-v37`.
 - Version **2.6.23** (29 Dec 2026): /terms 3.3 and 5.1, owner-approved; offline copy name `home-v36`.
 - Version **2.6.22** (29 Dec 2026): owner answers G2-G11 added to /terms (and /privacy); offline copy name `home-v35`.
