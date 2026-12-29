@@ -50,7 +50,7 @@ export const EXACT = {
   tax: "under section 393(3), Table Sl. No. 1 of the Income-tax Act, 2025 (formerly section 194B of the Income-tax Act, 1961)",
   copyright: "The software (a computer programme under section 2(ffc) of the Copyright Act, 1957)",
   agree: "The agreement is electronic and is valid as such under section 10A of the Information Technology Act, 2000.",
-  helpers: "Cloudflare hosts the website and keeps the database in its Asia-Pacific region. Resend sends e-mail to Organizers and Hosts. Razorpay takes the Organizer's payment, and the IT Services payment service records each payment for the invoice.",
+  helpers: "Cloudflare hosts the website and keeps the database in its Asia-Pacific region. Resend sends the service's e-mail: to Organizers and Hosts, a Lucky Draw result to a winner, and messages to Refer &amp; earn partners and Help Desk invitees. Cloudflare's e-mail service may be used as a back-up. Razorpay takes the Organizer's payment, and the IT Services payment service records each payment for the invoice.",
   beacon: "A public source of random values is used for draws",
   // audit round 1 of PR 33 (24 Dec 2026): the merged Lucky Draw 1.7.2 sentences, word for word
   report: "An e-mail with a link to the game report is sent to the Organizer and the Hosts within 3 hours after the game.",
@@ -59,7 +59,7 @@ export const EXACT = {
 /** statements the games' code does not keep, or extra refund statements beside the owner's one sentence (audit of PR 33, round 1): never on /terms */
 export const NOT_TRUE = ["No other participant details are asked for", "No mobile number or e-mail address is taken or kept", "All information about participants is deleted within 24 hours", "and is not stored", "the report is not stored", "no row for any individual participant", "24, 36 and 72 hours", "after a bounce", "Game settings, prizes, time and the result summary", "Game pages are never tracked", "before paying", "played with only an employee ID", "joins with an employee ID", "Only the people invited can join", "join with an employee ID only", "The who-played record", "Credit instead of a refund", "An approved refund is started", "keeps its time", "section 2 applies", "You can change your answer"];
 /** the owner's retention table (D-15 answer A, rule v1.2): [what, how long, then] rows that must be in the table */
-export const D15 = [["Participant data, codes, invitation records and requests", "Within 24 hours after the game ends", "Auto-deleted"], ["The winners' record: who won which prize place", "365 days", "Auto-deleted"], ["Details a winner confirms to receive a prize", "365 days", "Auto-deleted"], ["The game log, by ticket or card number, with no names or mobile numbers", "365 days", "Auto-deleted"], ["Payer details and invoices", "As the law requires", "Billing records are kept as the law requires."]];
+export const D15 = [["Participant data, codes, invitation records and requests", "Within 24 hours after the game ends", "Auto-deleted"], ["The winners' record: who won which prize place", "365 days", "Auto-deleted"], ["A winner's joining details, and any the winner corrects or confirms", "365 days", "Auto-deleted"], ["The game log, by ticket or card number, with no names or mobile numbers", "365 days", "Auto-deleted"], ["Payer details and invoices", "As the law requires", "Billing records are kept as the law requires."]];
 
 /** what is wrong with one /terms page; [] when it is right */
 export function termsProblems(html) {
@@ -122,7 +122,7 @@ group("the one document: nine parts in order at stable addresses, every smaller 
   assert.ok(termsProblems(t.replace("<h3 id=\"terms-what\">", "<p>The seat is New Delhi.</p><h3 id=\"terms-what\">")).length >= 1, "blind: New Delhi outside 1.5");
   assert.ok(termsProblems(t.replace("GST is not applicable.", "No GST.")).length >= 1, "blind: GST line");
   assert.ok(termsProblems(t.replace("<p>The Organizer can delete", "<p>Game pages are never tracked. The Organizer can delete")).length >= 1, "blind: a withdrawn statement");
-  assert.ok(termsProblems(t.replace("Details a winner confirms to receive a prize", "Winner details")).length >= 1, "blind: the winner-details row");
+  assert.ok(termsProblems(t.replace("A winner's joining details, and any the winner corrects or confirms", "Winner details")).length >= 1, "blind: the winner-details row");
   assert.ok(termsProblems(t.replace("</main>", '<input type="checkbox"></main>')).length >= 1, "blind: tick box");
 });
 // 24 Dec 2026: /privacy is not a second legal document. Its table is the /terms table, row for row, and it names /terms as the one document.
