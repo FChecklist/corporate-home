@@ -2,6 +2,10 @@
 
 Reconstructed on 20 Nov 2026 from git history, tags and the live `/version.json` (https://home.corporatetambola.com/version.json). Before this file there was no changelog and no version policy; entries below the live one are approximate (dates from tags and commits). Unknown values are written "unknown", not guessed. From now on follow the standard: marketing-ledger plans/VERSION-AND-KNOWLEDGE-STANDARD-2026-11-20.md section 2.2 (newest first; Added/Changed/Fixed; what, where, PR, two audit PASS ids, rollback id).
 
+## 2.6.22 (29 Dec 2026) - not deployed when written
+Audits: pending. Rollback: the deploy live before it.
+- Added, owner answers G2-G11 of 29 Dec 2026: fault-of-service credit, payment taken but game not shown paid, no cancellation after start, legal hold, bounced addresses, access-link records, people not on the list, Refer & earn records, one visit database, closing an account. Table row on /terms and /privacy.
+
 ## 2.6.21 (29 Dec 2026) - not deployed when written
 Audits: pending (one independent PASS on the exact head). Rollback: the deploy live before it.
 - Changed, on the owner's word of 29 Dec 2026 ("A: new wording" for each sentence shown): /terms 5.1 (device storage, visitor identifier, Cloudflare visit statistics), 6.1 (who Resend e-mails), 9.3 (Bingo needs a Claim press), and what is kept of a winner's joining details (home, /terms, /privacy, llms.txt). Terms version 2026-12-29.
