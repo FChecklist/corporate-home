@@ -29,6 +29,13 @@ export const REFUND_LINE = "If a paid game is cancelled before its start, the pa
 // narrowed to the 5 Dec line they were written for ("A cancelled paid game stays with the game ..."), and the 2.6.6 Housie 2.3 sentences are banned.
 export const OLD_WORDS = [/cancelled paid game stays with the game/i, /Moneypenny games credit/i, /your payment comes back as Moneypenny Credits/i, /cancelled or unused amount stays/i, /payment stays as credit/i, /Unused credits end at the end/i,
   /can be cancelled until its start time/i, /stays with the Organizer as Moneypenny Credits/i, /lapse at the end of day 365/i];
+/** further sentences the owner approved word for word (29 Dec 2026, answers G2 and G4); only these exact sentences pass */
+export const OWNER_LINES = [
+  "If a paid game cannot run or be completed because of a fault of the service, the payment comes back as Moneypenny Credits in the same currency, valid for at least 365 days.",
+  "A paid game cannot be cancelled once its start time has passed, except as said for a fault of the service.",
+  "No credit is given for people who do not join.",
+  "Credit is not paid out in money.",
+];
 /** words that make a sentence a refund or credit sentence */
 export const REFUND_TALK = /\b(refund\w*|money back|repaid|repay\w*|reimburs\w*|cancel\w*|expir\w*|unused|valid for|returned to you|comes? back as|credits?)\b/i;
 /** sentences that only point to where the refund rule lives; they make no refund or credit promise of their own */
@@ -56,7 +63,7 @@ const payments = (html) => { const m = html.match(/<h2 id="payments">[\s\S]*?<\/
 const sentences = (text) => text.split(REFUND_LINE).flatMap((part, i, all) => [...part.split(/\n+|(?<=[.!?])\s+/), ...(i < all.length - 1 ? [REFUND_LINE] : [])]).map((s) => s.replace(/\s+/g, " ").trim()).filter(Boolean);
 /** the refund or credit sentences in a text that are neither the owner's line nor a listed pointer */
 // HOME 2.6.8 (D-06): the 2.6.6 Housie 2.3 cancelled-game sentences are gone; only the owner's one sentence (and the section 8 line) is allowed.
-export const strayRefundSentences = (text) => sentences(text).filter((s) => s !== REFUND_LINE && s !== TERMS_2_3 && !POINTERS.includes(s) && REFUND_TALK.test(s.split("Moneypenny Credits").join(" ")));
+export const strayRefundSentences = (text) => sentences(text).filter((s) => s !== REFUND_LINE && s !== TERMS_2_3 && !OWNER_LINES.includes(s) && !POINTERS.includes(s) && REFUND_TALK.test(s.split("Moneypenny Credits").join(" ")));
 let n = 0; const ok = (name) => { n++; console.log("PASS " + name); };
 
 /** problems in one folder (source root or dist) */

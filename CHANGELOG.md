@@ -4,7 +4,7 @@ Reconstructed on 20 Nov 2026 from git history, tags and the live `/version.json`
 
 ## 2.6.22 (29 Dec 2026) - not deployed when written
 Audits: pending. Rollback: the deploy live before it.
-- Added, owner answers G2-G11 of 29 Dec 2026: fault-of-service credit, payment taken but game not shown paid, no cancellation after start, legal hold, bounced addresses, access-link records, people not on the list, Refer & earn records, one visit database, closing an account. Table row on /terms and /privacy.
+- Added, owner answers of 29 Dec 2026: fault-of-service credit, no cancellation after start, bounced addresses, people not on the list, Refer & earn records, one visit database, closing an account. Table row on /terms and /privacy.
 - "finds every winner" is now "checks every claim" for Housie, Bingo and the general lines (owner answer); the Snakes and Ladders card keeps it, as there is no Claim press there.
 
 ## 2.6.21 (29 Dec 2026) - not deployed when written
