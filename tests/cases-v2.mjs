@@ -641,7 +641,9 @@ export const CASES_V2 = [
     everyWhere(X8_RE_I, "G-7: no street, city, state or PIN");
     for (const f of files) c.check(`G-7: ${f} keeps the country only and no age line`, !X8_RE.test(read(root, f)) && !/\b18 or older\b|\b18\+|18 years/i.test(shown(read(root, f))), "address or age line");
     // G-8: no we / our / us (except the billing sentence), no erase, no Rs
-    everyWhere(/\b(we|We|WE|our|Our|ours|us|Us)\b/, "G-8: no we, our or us anywhere (suite rules v1.2: the billing sentence has none either)");
+    // Exceptions: legal sentences the owner approved word for word (29 Dec 2026). Only these exact words are set aside.
+    const OWNER_WORDS = ["Write to us within 7 days.", "write to us. Within 7 days we apply it to the game", "we keep your name, a scrambled form", "Visit records from our sites are combined in one database."];
+    everyWhere(/\b(we|We|WE|our|Our|ours|us|Us)\b/, "G-8: no we, our or us anywhere (suite rules v1.2: the billing sentence has none either)", (t) => OWNER_WORDS.reduce((x, w) => x.split(w).join(" "), t));
     everyWhere(/\berase[ds]?\b|\berasing\b/i, "G-8: never erase or erased (auto-deleted or deleted)");
     everyWhere(/\bRs\b\.? ?\d?|\bRs\./, "G-8: money uses the rupee sign, never Rs");
     everyWhere(/\bseats?\b/i, "G-8: participants, never seats");

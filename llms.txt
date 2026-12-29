@@ -10,8 +10,8 @@
 
 ## The games shown
 
-- Corporate Housie (Tambola): the classic number game. Every participant gets a ticket on their phone, and the software finds every winner. Numbers 1 to 90 come from a public random source, so nobody can choose them. Free up to 10 people. Reached through the console: https://console.corporatetambola.com/
-- Corporate Bingo: numbers are called out loud. Every participant gets a card on their phone, and the software finds every winner. Classic 75-number bingo on a 5 by 5 card. The organizer chooses the winning patterns: Line, Four Corners, X, Frame or Blackout. Free up to 10 people. Reached through the console: https://console.corporatetambola.com/
+- Corporate Housie (Tambola): the classic number game. Every participant gets a ticket on their phone, and the software checks every claim. Numbers 1 to 90 come from a public random source, so nobody can choose them. Free up to 10 people. Reached through the console: https://console.corporatetambola.com/
+- Corporate Bingo: numbers are called out loud. Every participant gets a card on their phone, and the software checks every claim. Classic 75-number bingo on a 5 by 5 card. The organizer chooses the winning patterns: Line, Four Corners, X, Frame or Blackout. Free up to 10 people. Reached through the console: https://console.corporatetambola.com/
 - Corporate Lucky Draw: a live draw that picks the winners in front of everyone. Reached through the console: https://console.corporatetambola.com/
 
 All games are reached only through the console at https://console.corporatetambola.com/ . A game of up to 10 people needs no payment: Free up to 10 people. Bigger games are paid in the console with Moneypenny Credits. Payment is received by IT Services by Rajat Agarwal through Razorpay (UPI, card, net banking).
@@ -20,7 +20,7 @@ All games are reached only through the console at https://console.corporatetambo
 
 - Choose a game. Pick the day, the time and the size. Free up to 10 people.
 - Invite people. One link is shared by WhatsApp, e-mail or an intranet. Each person opens the link and enters what the join page asks for.
-- Play together. Participants open the link on their own phone. No app to install. Each ticket is unique. The software finds every winner.
+- Play together. Participants open the link on their own phone. No app to install. Each ticket is unique. The software checks every claim.
 - After the game, the organizer gets a report by e-mail within 3 hours after the game ends.
 - The game starts only when it is paid for. Payment is made inside the console, once for each game. Each game is paid for on its own, and it runs in the browser.
 - Participants never pay. The company gives the prizes directly to the winners. The software only runs the game.
