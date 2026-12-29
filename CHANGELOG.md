@@ -2,6 +2,10 @@
 
 Reconstructed on 20 Nov 2026 from git history, tags and the live `/version.json` (https://home.corporatetambola.com/version.json). Before this file there was no changelog and no version policy; entries below the live one are approximate (dates from tags and commits). Unknown values are written "unknown", not guessed. From now on follow the standard: marketing-ledger plans/VERSION-AND-KNOWLEDGE-STANDARD-2026-11-20.md section 2.2 (newest first; Added/Changed/Fixed; what, where, PR, two audit PASS ids, rollback id).
 
+## 2.6.26 (29 Dec 2026) - not deployed when written
+Audits: pending. Rollback: the deploy live before it.
+- REG-S1358, owner approved 29 Dec 2026: the fairness line on the home page and in llms.txt now also names a co-host and the AI assistant.
+
 ## 2.6.25 (29 Dec 2026) - not deployed when written
 Audits: pending. Rollback: the deploy live before it.
 - REG-S1389: IndexNow. A key file at the site root (public by design) and `tools/indexnow.mjs`, run after a release to send the sitemap addresses to search engines. No page wording changed.

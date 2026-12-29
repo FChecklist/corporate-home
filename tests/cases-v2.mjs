@@ -250,7 +250,7 @@ export const CASES_V2 = [
   { id: "T20", name: "The owner's wording rules v1.1: fairness, 24-hour deletion with IDs, privacy line, prizes, billing, no forbidden claims, no own login or payment, simple English", async run({ root, c }) {
     const T = (f) => text(read(root, f));
     const home = T("index.html"), priv = T("privacy.html"), how = T("how-it-works.html"), hr = T("for-hr.html"), pricing = T("pricing.html");
-    const FAIR = "No one knows the next number: not the organizer, not the host, not even the software.";
+    const FAIR = "No one knows the next number: not the organizer, a host, a co-host, the AI assistant or even the software.";
     c.check("fairness line, word for word, on the home page, and only for the number games (Tambola and Bingo)", home.includes("Housie (Tambola) and Bingo. " + FAIR), "missing or not scoped");
     for (const f of listFiles(root).filter((x) => x !== "index.html")) c.check(`${f}: the fairness line is not claimed here (it is true only for the number games, and is said once on the home page)`, !text(read(root, f)).includes("No one knows the next number"), "claimed");
     c.check("24-hour deletion with IDs on the home page, how it works and privacy", /auto-deleted within 24 hours after the game ends/.test(home) && home.includes("invited Employee, Associate, Vendor or Member ID") && /auto-deleted within 24 hours after the game ends/.test(how) && how.includes("invited Employee, Associate, Vendor or Member ID") && priv.includes("Employee, Associate, Vendor or Member ID you invited") && /auto-deleted within 24 hours after the game ends/.test(priv), "missing");
@@ -345,11 +345,11 @@ export const CASES_V2 = [
       return o;
     };
     // 1. the helper of this version
-    const a = await yesThenNo("this version's helper", base, "home-v38");
+    const a = await yesThenNo("this version's helper", base, "home-v39");
     // changing your mind again works: Yes after No brings the copy back
     await a.page.locator("[data-consent-open]").first().click();
     await a.page.locator("#consent button[data-consent=yes]").click();
-    c.check("this version's helper: Yes after No brings the offline copy back", (await waitCopy(a.page, "home-v38")) >= 12, JSON.stringify(await state(a.page)));
+    c.check("this version's helper: Yes after No brings the offline copy back", (await waitCopy(a.page, "home-v39")) >= 12, JSON.stringify(await state(a.page)));
     await a.close();
     // 2. an older helper (version 2.0.0), which saves files by itself and does not know about a No: a copy of the built site that carries it
     const tmp = mkdtempSync(join(tmpdir(), "home-older-helper-"));
@@ -607,7 +607,7 @@ export const CASES_V2 = [
     c.check("every rupee or dollar amount in llms.txt is a table price", [...t.matchAll(/(?:\u20B9|US\$)([\d,]+)/g)].every((m) => rows.some((r) => r.split("|").includes(m[1]))), "an amount that is no table price");
     // words the pages say
     const home = text(read(root, "index.html")).replace(/\s+/g, " ");
-    const fair = "No one knows the next number: not the organizer, not the host, not even the software.";
+    const fair = "No one knows the next number: not the organizer, a host, a co-host, the AI assistant or even the software.";
     c.check("the fairness line is word for word the site's own, and only claimed with Tambola and Bingo", home.includes("Housie (Tambola) and Bingo. " + fair) && t.includes("Housie (Tambola) and Bingo. " + fair) && t.split(fair).length === 2, "fairness wording");
     c.check("Lucky Draw is listed and reached through the console only (no own address); neither llms.txt nor pricing.html says coming soon or states a Lucky Draw price", /- Corporate Lucky Draw: [^\n]*https:\/\/console\.corporatetambola\.com\//.test(t) && !/\/\/(housie|bingo|luckydraw)\.corporatetambola\.com/.test(t) && !/coming soon/i.test(t) && !/coming soon/i.test(text(read(root, "pricing.html"))) && !/Lucky Draw[^\n]*(₹|\$|\bRs\b|price yet)/i.test(t), "lucky draw");
     c.check("no hidden game is named", !/tic[- ]?tac|snakes|ladders|luck by chance/i.test(t) && HIDDEN_GAMES.every((g) => !new RegExp("\\b" + g + "\\b", "i").test(t)), "hidden game");

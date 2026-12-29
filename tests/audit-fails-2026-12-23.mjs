@@ -76,7 +76,7 @@ group("games bar: canonical v6 (same bytes as the three game sites), only Housie
   assert.ok(barProblems(v6.replace('{ id: "draw",', '{ id: "tictactoe", name: "Tic Tac Toe", url: "https://tictactoe.corporatetambola.com/", badge: "cgb-ttt" },\n    { id: "draw",')).length > 0, "blind: a hidden game not caught");
 });
 // ---------- the fairness line (REG-S0450) ----------
-export const FAIR = "No one knows the next number: not the organizer, not the host, not even the software.";
+export const FAIR = "No one knows the next number: not the organizer, a host, a co-host, the AI assistant or even the software.";
 export const SIGNED = "Each number comes from a public random value that is digitally signed, unique to that game and created for that moment only.";
 const fairOk = (t) => t.includes("Corporate Housie (Tambola) and Bingo. " + FAIR + " " + SIGNED) && !/encrypt/i.test(t.slice(t.indexOf(FAIR), t.indexOf(FAIR) + FAIR.length + SIGNED.length + 2));
 group("fairness line: digitally signed, never encrypted (front page and llms.txt)", () => {

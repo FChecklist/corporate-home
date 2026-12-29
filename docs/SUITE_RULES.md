@@ -37,7 +37,7 @@ This repo: **home** (home / single login gate). This is a copy of the owner's ru
 - Console voice: "you", polite, simple English, never "I", not threatening; audience = organizer/host (cautious HR people). In the game the audience is the players.
 - Privacy line: "designed to follow US privacy laws, EU GDPR and India's DPDP"; all participant information including IDs deleted within 24 hours after the game. Billing: the only sentence is "We keep billing data for audit and tax reasons." Never "forever".
 - Prizes: "You (the company) give the prizes directly to the winners." Never "we never hold or pay prize money".
-- Fairness: "No one knows the next number: not the organizer, not the host, not even the software."
+- Fairness: "No one knows the next number: not the organizer, a host, a co-host, the AI assistant or even the software."
 - Prices use the rupee sign.
 - Tagline: "Every ticket on the player's own phone, nothing to install. Each ticket is unique."
 
