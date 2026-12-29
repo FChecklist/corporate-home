@@ -268,8 +268,11 @@ export const CASES_V2 = [
     c.check("privacy: the 365-day lines are only about the winners record by number, organizer settings and the fairness log", !/prize contact|Contact details a winner/i.test(priv), "winner contact details row is back");
     // REG-S0449 (2.6.13): the identifier is never "ID" alone; only "Employee, Associate, Vendor or Member ID" and "Game ID"
     const BARE_ID = /(?<!Member |Game )\bIDs?\b/;
+    // the owner approved /terms 3.3 word for word (29 Dec 2026); only these exact words are set aside
+    const OWNER_ID_WORDS = ["the last two characters of the ID", "the ID or e-mail ID is partly hidden (an e-mail ID keeps its domain)", "such as the ID, location or last four digits"];
+    const sansOwnerIds = (t) => OWNER_ID_WORDS.reduce((x, w) => x.split(w).join(" "), t);
     c.check("the check can see a bare ID and lets the two approved names pass", BARE_ID.test("invited IDs") && BARE_ID.test("the game ID") && !BARE_ID.test("Employee, Associate, Vendor or Member ID and Game ID"), "the checker is blind");
-    for (const [f, t] of [...listFiles(root).map((x) => [x, text(read(root, x)) + " . " + [...read(root, x).matchAll(/\b(?:content|aria-label|alt|title)="([^"]*)"/g)].map((m) => m[1]).join(" . ")]), ["llms.txt", read(root, "llms.txt")]]) c.check(`${f}: no bare "ID"`, !BARE_ID.test(t), (t.match(/.{0,40}(?<!Member |Game )\bIDs?\b.{0,20}/) || [""])[0]);
+    for (const [f, t] of [...listFiles(root).map((x) => [x, text(read(root, x)) + " . " + [...read(root, x).matchAll(/\b(?:content|aria-label|alt|title)="([^"]*)"/g)].map((m) => m[1]).join(" . ")]), ["llms.txt", read(root, "llms.txt")]]) c.check(`${f}: no bare "ID"`, !BARE_ID.test(sansOwnerIds(t)), (sansOwnerIds(t).match(/.{0,40}(?<!Member |Game )\bIDs?\b.{0,20}/) || [""])[0]);
     // simple English: short sentences and no jargon on the pages people read
     const JARGON = /\b(leverage|synergy|utilize|utilise|paradigm|holistic|stakeholders?|onboarding|scalable|robust|seamless|API|SaaS|B2B|KPI|ROI|omnichannel)\b/i;
     for (const f of ["index.html", "how-it-works.html", "for-hr.html", "pricing.html", "games.html", "contact.html"]) {
@@ -342,11 +345,11 @@ export const CASES_V2 = [
       return o;
     };
     // 1. the helper of this version
-    const a = await yesThenNo("this version's helper", base, "home-v35");
+    const a = await yesThenNo("this version's helper", base, "home-v36");
     // changing your mind again works: Yes after No brings the copy back
     await a.page.locator("[data-consent-open]").first().click();
     await a.page.locator("#consent button[data-consent=yes]").click();
-    c.check("this version's helper: Yes after No brings the offline copy back", (await waitCopy(a.page, "home-v35")) >= 12, JSON.stringify(await state(a.page)));
+    c.check("this version's helper: Yes after No brings the offline copy back", (await waitCopy(a.page, "home-v36")) >= 12, JSON.stringify(await state(a.page)));
     await a.close();
     // 2. an older helper (version 2.0.0), which saves files by itself and does not know about a No: a copy of the built site that carries it
     const tmp = mkdtempSync(join(tmpdir(), "home-older-helper-"));
@@ -642,7 +645,7 @@ export const CASES_V2 = [
     for (const f of files) c.check(`G-7: ${f} keeps the country only and no age line`, !X8_RE.test(read(root, f)) && !/\b18 or older\b|\b18\+|18 years/i.test(shown(read(root, f))), "address or age line");
     // G-8: no we / our / us (except the billing sentence), no erase, no Rs
     // Exceptions: legal sentences the owner approved word for word (29 Dec 2026). Only these exact words are set aside.
-    const OWNER_WORDS = ["Write to us within 7 days.", "we keep your name, a scrambled form", "Visit records from our sites are combined in one database."];
+    const OWNER_WORDS = ["Write to us within 7 days.", "we keep your name, a scrambled form", "Visit records from our sites are combined in one database.", "which may be carried between our own websites"];
     everyWhere(/\b(we|We|WE|our|Our|ours|us|Us)\b/, "G-8: no we, our or us anywhere (suite rules v1.2: the billing sentence has none either)", (t) => OWNER_WORDS.reduce((x, w) => x.split(w).join(" "), t));
     everyWhere(/\berase[ds]?\b|\berasing\b/i, "G-8: never erase or erased (auto-deleted or deleted)");
     everyWhere(/\bRs\b\.? ?\d?|\bRs\./, "G-8: money uses the rupee sign, never Rs");
