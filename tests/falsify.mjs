@@ -135,7 +135,7 @@ export const MUTATIONS = {
   // ---- 2.4.1: llms.txt (T25) ----
   T25: [{ file: "llms.txt", find: "- Up to 250 participants (most chosen): ₹3,499 / US$51", replace: "- Up to 250 participants (most chosen): ₹3,499 / US$50", why: "a price in llms.txt differs from the table" },
         { file: "llms.txt", find: "https://home.corporatetambola.com/for-hr)", replace: "https://home.corporatetambola.com/for-managers)", why: "a link points at a page that does not exist" },
-        { file: "llms.txt", find: "not even the software.", replace: "not even the system.", why: "the fairness line is reworded" },
+        { file: "llms.txt", find: "or even the software.", replace: "or even the system.", why: "the fairness line is reworded" },
         { file: "llms.txt", find: "Contact](", replace: "Contact, e-mail your team](", why: "the word your slips in" },
         { file: "llms.txt", find: "- Corporate Lucky Draw:", replace: "- Corporate Snakes and Ladders: a board game.\n- Corporate Lucky Draw:", why: "a hidden game is named" },
         { file: "_headers", find: "/llms.txt\n  Content-Type: text/plain; charset=utf-8\n", replace: "/llms.txt\n  Content-Type: text/html\n", why: "llms.txt is served as a web page, not plain text" }],
