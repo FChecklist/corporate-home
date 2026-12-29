@@ -245,7 +245,7 @@ export const CASES_OLD = [
     c.check("the owner's HR sentence is on the home page", home.includes(OWNER_LINE), "missing");
     c.check("the headline says what we do", home.includes("Which game will you use with your teams this week?"), "missing");
     c.check("data deletion: 'within 24 hours after the game ends'", home.includes("auto-deleted within 24 hours after the game ends"), "missing");
-    c.check("the fairness line, word for word", home.includes("No one knows the next number: not the organizer, not the host, not even the software."), "missing");
+    c.check("the fairness line, word for word", home.includes("No one knows the next number: not the organizer, a host, a co-host, the AI assistant or even the software."), "missing");
     c.check("the tagline, word for word", home.includes("Every ticket on the participant\u2019s own phone, nothing to install. Each ticket is unique."), "missing");
     c.check("compliance: 'Designed to follow US privacy laws, EU GDPR and India\u2019s DPDP'", /Designed to follow US privacy laws, EU GDPR and India\u2019s DPDP/.test(home), "missing");
     c.check("close group: 'Your game, your people.'", home.includes("Your game, your people.") && home.includes("You decide who joins"), "missing");
