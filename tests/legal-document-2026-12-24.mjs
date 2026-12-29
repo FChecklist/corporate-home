@@ -50,7 +50,7 @@ export const EXACT = {
   tax: "under section 393(3), Table Sl. No. 1 of the Income-tax Act, 2025 (formerly section 194B of the Income-tax Act, 1961)",
   copyright: "The software (a computer programme under section 2(ffc) of the Copyright Act, 1957)",
   agree: "The agreement is electronic and is valid as such under section 10A of the Information Technology Act, 2000.",
-  helpers: "Cloudflare hosts the website and keeps the database in its Asia-Pacific region. Resend sends the service's e-mail: to Organizers and Hosts, a Lucky Draw result to a winner, and messages to Refer &amp; earn partners and Help Desk invitees. Cloudflare's e-mail service may be used as a back-up. Razorpay takes the Organizer's payment, and the IT Services payment service records each payment for the invoice.",
+  helpers: "Cloudflare hosts the website and keeps the database in its Asia-Pacific region. Resend sends the service's e-mail: to Organizers and Hosts, a Lucky Draw result to a winner, and messages to Refer & earn partners and Help Desk invitees. Cloudflare's e-mail service may be used as a back-up. Razorpay takes the Organizer's payment, and the IT Services payment service records each payment for the invoice.",
   beacon: "A public source of random values is used for draws",
   // audit round 1 of PR 33 (24 Dec 2026): the merged Lucky Draw 1.7.2 sentences, word for word
   report: "An e-mail with a link to the game report is sent to the Organizer and the Hosts within 3 hours after the game.",
