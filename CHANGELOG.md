@@ -2,6 +2,10 @@
 
 Reconstructed on 20 Nov 2026 from git history, tags and the live `/version.json` (https://home.corporatetambola.com/version.json). Before this file there was no changelog and no version policy; entries below the live one are approximate (dates from tags and commits). Unknown values are written "unknown", not guessed. From now on follow the standard: marketing-ledger plans/VERSION-AND-KNOWLEDGE-STANDARD-2026-11-20.md section 2.2 (newest first; Added/Changed/Fixed; what, where, PR, two audit PASS ids, rollback id).
 
+## 2.6.23 (29 Dec 2026) - not deployed when written
+Audits: pending. Rollback: the deploy live before it.
+- Changed: /terms 3.3 (what other participants see) and 5.1 (storage, visitor identifier, Cloudflare visit statistics), the owner-approved texts, published now that Housie 1.17.37, Bingo 1.13.2 and Lucky Draw 1.7.16 are live; /privacy says the FULL mobile number is never shown.
+
 ## 2.6.22 (29 Dec 2026) - not deployed when written
 Audits: pending. Rollback: the deploy live before it.
 - Added, owner answers of 29 Dec 2026: fault-of-service credit, no cancellation after start, bounced addresses, people not on the list, Refer & earn records, one visit database, closing an account. Table row on /terms and /privacy.
