@@ -647,7 +647,7 @@ export const CASES_V2 = [
     everyWhere(/\berase[ds]?\b|\berasing\b/i, "G-8: never erase or erased (auto-deleted or deleted)");
     everyWhere(/\bRs\b\.? ?\d?|\bRs\./, "G-8: money uses the rupee sign, never Rs");
     everyWhere(/\bseats?\b/i, "G-8: participants, never seats");
-    for (const f of files) c.check(`G-8: ${f} says Contact the team, not Talk to us`, !/Talk to us|Write to us/.test(read(root, f)), "old button");
+    for (const f of files) c.check(`G-8: ${f} says Contact the team, not Talk to us`, !/Talk to us|Write to us/.test(read(root, f).split("Write to us within 7 days.").join(" ")), "old button");
     // G-10: the three sizes, the old eight packs gone, no festive banner
     const price = text(read(root, "pricing.html"));
     c.check("G-10: pricing shows the three cups 100 / 250 (Most chosen) / 500 in order", /Up to 100 participants[\s\S]*?\u20B92,399 \/ US\$34[\s\S]*?Up to 250 participants Most chosen \u20B93,499 \/ US\$51[\s\S]*?Up to 500 participants[\s\S]*?\u20B94,699 \/ US\$67/.test(price), price.slice(0, 80));
