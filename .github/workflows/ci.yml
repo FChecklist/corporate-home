@@ -34,6 +34,8 @@ jobs:
         run: node tests/gamesbar-checksum.mjs
       - name: Refund words (the owner's one refund sentence, decision D-06 answer A, 23 Dec 2026)
         run: node tests/refund-words.mjs
+      - name: KNOWLEDGE.md states one live version
+        run: node tests/live-version-line.mjs
       - name: Audit fails and decisions of 23 Dec 2026 (bar v6, fairness line, no age lines, reading links, mark, refund sentence, free wording, prices, auto-deleted, mobile only on contact)
         run: node tests/audit-fails-2026-12-23.mjs
       - name: The one legal document at /terms (nine parts and their addresses, old legal addresses 301, exact owner lines, D-15 table, court seat only there)
