@@ -1,5 +1,9 @@
 # Knowledge: Corporate Games home (corporate-home)
 
+## Central theme (29 Dec 2026)
+
+GAMES: Closed group, invited by link, corporate online games, where no subscription and no app download are needed. Pay per game.
+
 Written 20 Nov 2026, updated 28 Dec 2026 for version 2.6.14, commit `66cdc33`, deployed 28 Dec 2026, for a future AI session that has never seen this repo (standard: marketing-ledger plans/VERSION-AND-KNOWLEDGE-STANDARD-2026-11-20.md). It describes the CURRENT state only, from the code and existing docs. Anything not found is marked "unknown". Do not publish this file on the website (the build refuses to copy `docs/` and this file).
 
 ## 1. What this is
