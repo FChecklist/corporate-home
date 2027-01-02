@@ -2,6 +2,10 @@
 
 Reconstructed on 20 Nov 2026 from git history, tags and the live `/version.json` (https://home.corporatetambola.com/version.json). Before this file there was no changelog and no version policy; entries below the live one are approximate (dates from tags and commits). Unknown values are written "unknown", not guessed. From now on follow the standard: marketing-ledger plans/VERSION-AND-KNOWLEDGE-STANDARD-2026-11-20.md section 2.2 (newest first; Added/Changed/Fixed; what, where, PR, two audit PASS ids, rollback id).
 
+## 2.6.28 (3 Jan 2027)
+Change id CHG-CORP_TAMBOLA-20270103-HOMENAME. PR #65. Rollback: the deploy live before it.
+- The fallback title of a pushed message uses the Housie name. No price changed.
+
 ## 2.6.27 (2 Jan 2027)
 Change id CHG-CORP_TAMBOLA-20270102-REL1. PR #63. Rollback: the deploy live before it (Pages deployment eed99af6).
 - The hosting company's automatic bot check is no longer blocked by the page security policy: each page gets a fresh one-time code. No wording or price changed.
