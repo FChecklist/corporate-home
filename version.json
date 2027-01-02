@@ -1,7 +1,7 @@
 {
   "product": "corporate-games-home",
-  "version": "2.6.27",
-  "releasedIST": "2 Jan 2027 IST",
+  "version": "2.6.28",
+  "releasedIST": "3 Jan 2027 IST",
   "commit": "filled in by tools/build.mjs",
   "builtAt": "filled in by tools/build.mjs",
   "changes": [
