@@ -31,7 +31,7 @@ self.addEventListener('push', function (event) {
     data = {};
   }
   // A browser requires every push to show a notification, so there is always a safe fallback text.
-  var title = typeof data.title === 'string' && data.title ? data.title.slice(0, 80) : 'Corporate Tambola';
+  var title = typeof data.title === 'string' && data.title ? data.title.slice(0, 80) : 'Corporate Housie (Tambola)';
   var body = typeof data.body === 'string' ? data.body.slice(0, 200) : 'Open the app to see what is new.';
   var options = {
     body: body,
