@@ -67,7 +67,7 @@ export const CASES_PUSH = [
     // ---- 2. the service worker: both handlers, and its own caching and fetch code still there ----
     const sw = rd("sw.js");
     c.check("sw.js has the push handler and the notificationclick handler at the top level", /^self\.addEventListener\('push', function \(event\)/m.test(sw) && /^self\.addEventListener\('notificationclick', function \(event\)/m.test(sw), "handler missing");
-    c.check("sw.js still has its caching and fetch code, its keep and stop messages, and a new cache name", /self\.addEventListener\("fetch"/.test(sw) && /caches\.open\(V\)/.test(sw) && /"ctz-keep"/.test(sw) && /"ctz-stop"/.test(sw) && /const V = "home-v39";/.test(sw) && /const save = /.test(sw), "caching code changed");
+    c.check("sw.js still has its caching and fetch code, its keep and stop messages, and a new cache name", /self\.addEventListener\("fetch"/.test(sw) && /caches\.open\(V\)/.test(sw) && /"ctz-keep"/.test(sw) && /"ctz-stop"/.test(sw) && /const V = "home-v40";/.test(sw) && /const save = /.test(sw), "caching code changed");
     c.check("sw.js shows a notification for every push and links only to this site or the company hosts", /showNotification\(title, options\)/.test(sw) && /CP_ALLOWED_HOSTS/.test(sw) && /openWindow\(target\)/.test(sw), "snippet incomplete");
 
     // ---- 3. privacy wording ----
